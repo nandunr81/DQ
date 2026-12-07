@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Digi Quarters — Nav hover options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F4F5F3;--lede:#D6DADD;--meta:#7D858C;--coral:#FC3224;--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#121212;color:var(--paper);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:64px 3.6rem}
+  h1{font-weight:600;font-size:28px;margin:0 0 8px}
+  .intro{color:#A9B0B6;margin:0 0 48px;max-width:640px;line-height:1.5}
+  .opt{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:32px;padding:28px 0;border-top:1px solid rgba(244,245,243,.14)}
+  .label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--lede)}
+  .label small{display:block;margin-top:6px;font-family:'Inter Tight',sans-serif;text-transform:none;letter-spacing:0;font-size:14px;color:var(--meta);line-height:1.45}
+  .nav{position:relative;display:flex;align-items:center;gap:40px;height:60px;padding:0 28px;width:max-content}
+  .nav a{position:relative;color:var(--lede);text-decoration:none;font-size:16px;font-weight:300;display:inline-flex;align-items:center;min-height:44px}
+  .nav a:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+  @media (max-width:860px){.opt{grid-template-columns:1fr;gap:12px}body{padding:40px 1.25rem}.nav{gap:24px;padding:0}}
+
+  /* 1 · underline draws in from the left, leaves to the right */
+  .o1 a{transition:color 150ms ease}
+  .o1 a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 300ms var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){
+    .o1 a:hover{color:var(--paper)}
+    .o1 a:hover::after{transform:scaleX(1);transform-origin:left}
+  }
+
+  /* 2 · text roll: the word slides up and a copy rolls in from below */
+  .o2 .clip{display:block;overflow:hidden;line-height:1.25;height:1.25em}
+  .o2 .clip span{display:block;position:relative;transition:transform 380ms var(--ease-in-out)}
+  .o2 .clip span::after{content:attr(data-text);position:absolute;left:0;top:100%;color:var(--paper)}
+  @media (hover:hover) and (pointer:fine){.o2 a:hover .clip span{transform:translateY(-100%)}}
+
+  /* 3 · focus: the hovered link stays bright, the others dim */
+  .o3 a{transition:color 200ms ease,opacity 200ms ease}
+  @media (hover:hover) and (pointer:fine){
+    .o3:hover a{opacity:.4}
+    .o3 a:hover{opacity:1;color:var(--paper)}
+  }
+
+  /* 4 · brand dot fades in under the link */
+  .o4 a{transition:color 150ms ease}
+  .o4 a::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--coral);opacity:0;transform:translateY(4px) scale(.6);transition:opacity 200ms ease,transform 260ms var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){
+    .o4 a:hover{color:var(--paper)}
+    .o4 a:hover::after{opacity:1;transform:none}
+  }
+
+  /* 5 · a soft pill glides between links and follows the cursor */
+  .o5 .pill{position:absolute;top:50%;left:0;height:40px;margin-top:-20px;border-radius:999px;background:rgba(244,245,243,.1);opacity:0;pointer-events:none;
+    transition:transform 320ms var(--ease-out),width 320ms var(--ease-out),opacity 200ms ease}
+  .o5 a{z-index:1;transition:color 150ms ease}
+  @media (hover:hover) and (pointer:fine){.o5 a:hover{color:var(--paper)}}
+
+  @media (prefers-reduced-motion:reduce){
+    .o1 a::after,.o2 .clip span,.o4 a::after,.o5 .pill{transition-property:opacity,color}
+    .o2 .clip span{transition:none}
+  }
+</style>
+</head>
+<body>
+<h1>Nav hover options</h1>
+<p class="intro">Hover each row to try it. All five use the same type as the live nav (Inter Tight 300, 16px) and only run on devices with a mouse, so nothing sticks after a tap on a phone. Tell me the number you want and I'll put it on the home page.</p>
+
+<div class="opt">
+  <div class="label">1 · Underline draw<small>A thin line draws in from the left and leaves to the right. Clean and editorial.</small></div>
+  <nav class="nav o1" aria-label="Option 1"><a href="#">Services</a><a href="#">Process</a><a href="#">Work</a><a href="#">About</a></nav>
+</div>
+
+<div class="opt">
+  <div class="label">2 · Text roll<small>The word slides up and a brighter copy rolls in from below. The most "agency" feel.</small></div>
+  <nav class="nav o2" aria-label="Option 2">
+    <a href="#"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#"><span class="clip"><span data-text="Process">Process</span></span></a><a href="#"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#"><span class="clip"><span data-text="About">About</span></span></a>
+  </nav>
+</div>
+
+<div class="opt">
+  <div class="label">3 · Focus dim<small>The hovered link stays bright while the others fade back. Quiet and premium.</small></div>
+  <nav class="nav o3" aria-label="Option 3"><a href="#">Services</a><a href="#">Process</a><a href="#">Work</a><a href="#">About</a></nav>
+</div>
+
+<div class="opt">
+  <div class="label">4 · Brand dot<small>A small coral dot rises in under the link. Ties to the brand colour.</small></div>
+  <nav class="nav o4" aria-label="Option 4"><a href="#">Services</a><a href="#">Process</a><a href="#">Work</a><a href="#">About</a></nav>
+</div>
+
+<div class="opt">
+  <div class="label">5 · Gliding pill<small>A soft pill slides between links as you move. Echoes the Start a project pill.</small></div>
+  <nav class="nav o5" aria-label="Option 5"><span class="pill" aria-hidden="true"></span><a href="#">Services</a><a href="#">Process</a><a href="#">Work</a><a href="#">About</a></nav>
+</div>
+
+<script>
+{
+  // option 5: move one pill under whichever link is hovered
+  const nav = document.querySelector('.o5'), pill = nav.querySelector('.pill');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let shown = false;
+  if (fine) {
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('pointerenter', () => {
+      const pad = 18, x = a.offsetLeft - pad, w = a.offsetWidth + pad * 2;
+      if (!shown) { pill.style.transition = 'none'; pill.style.transform = `translateX(${x}px)`; pill.style.width = w + 'px'; pill.offsetWidth; pill.style.transition = ''; }
+      pill.style.transform = `translateX(${x}px)`; pill.style.width = w + 'px'; pill.style.opacity = 1; shown = true;
+    }));
+    nav.addEventListener('pointerleave', () => { pill.style.opacity = 0; shown = false; });
+  }
+}
+</script>
+</body>
+</html>
