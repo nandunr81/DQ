@@ -14,6 +14,7 @@
     --fs-h2:clamp(28px,2.65vw,38px); --fs-h3:clamp(22px,1.95vw,28px); --fs-h4:clamp(18px,1.46vw,21px);
     --fs-lede:clamp(17px,1.39vw,20px); --fs-body:16px; --fs-small:13px; --fs-label:12px;
     --c-head:#F4F5F3; --c-lede:#D6DADD; --c-body:#A9B0B6; --c-meta:#7D858C;
+    --ease-out:cubic-bezier(.23,1,.32,1);
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#121212;color:var(--paper);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -33,7 +34,8 @@
   .navlogo{display:block;height:40px;width:auto;overflow:visible}
   .navbar{display:flex;align-items:center;gap:40px;height:60px;padding:0 36px}
   .navbar a{text-decoration:none;color:#D6DADD;display:inline-flex;align-items:center;min-height:44px}
-  .navbar a:hover{color:var(--paper)}
+  .navbar a{transition:color 150ms ease}
+  @media (hover:hover) and (pointer:fine){.navbar a:hover{color:var(--paper)}}
   .navcta{justify-self:end;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:14px;height:60px;padding:0 10px 0 24px;border-radius:0;text-decoration:none;
     font-family:'Inter Tight',system-ui,sans-serif;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:#fff;background:transparent}
   .navcta:focus-visible,.navbar a:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
@@ -55,12 +57,13 @@
   .bb-group{display:flex;gap:10px clamp(24px,5vw,120px);align-items:center;flex-wrap:wrap}
   .bb-right{justify-self:end}
   .scrollcue{display:inline-flex;align-items:center;gap:14px;min-height:44px;color:var(--c-lede)!important}
-  .scrollcue:hover{color:var(--paper)!important}
+  .scrollcue{transition:color 150ms ease}
+  @media (hover:hover) and (pointer:fine){.scrollcue:hover{color:var(--paper)!important}}
   .cue{overflow:visible}
   @media (max-width:768px){.bottombar{grid-template-columns:1fr}.bb-right{justify-self:start}.bb-clock{display:none}
     .navlogo{height:28px}.navcta{height:48px;padding:0 6px 0 16px;font-size:15px}nav.topbar{padding-top:32px}}
   .bottombar a{color:var(--paper);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-  .bottombar a:hover{color:#FC3224}
+  @media (hover:hover) and (pointer:fine){.bottombar a:hover{color:#FC3224}}
   .muted{color:var(--c-meta)}
   .bb-clock{font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
   .dot{width:6px;height:6px;border-radius:50%;background:#FC3224;display:inline-block}
@@ -96,11 +99,20 @@
   nav.topbar{grid-template-columns:1fr auto auto;gap:8px}
   .navbar{justify-self:end;padding:0 28px}
   /* CTA: no fill at rest; on hover a white pill with black text and a black circle */
-  .navcta{--ic:32px;height:60px;padding:0 14px 0 24px;background:transparent;color:#F4F5F3;border-radius:999px;transition:background-color .3s ease,color .3s ease}
-  .navcta:hover,.navcta:focus-visible{background:#F4F5F3;color:#121212}
-  .cta-ic{display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#F4F5F3;color:#121212;flex:none;transition:background-color .3s ease,color .3s ease}
-  .navcta:hover .cta-ic,.navcta:focus-visible .cta-ic{background:#121212;color:#F4F5F3}
+  .navcta{--ic:32px;height:60px;padding:0 14px 0 24px;background:transparent;color:#F4F5F3;border-radius:999px;
+    transition:background-color 150ms ease,color 150ms ease,scale 160ms var(--ease-out)}
+  .cta-ic{display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#F4F5F3;color:#121212;flex:none;transition:background-color 150ms ease,color 150ms ease}
+  /* hover only on real pointers, so a tap on a phone doesn't leave the pill stuck white */
+  @media (hover:hover) and (pointer:fine){
+    .navcta:hover{background:#F4F5F3;color:#121212;transition-duration:200ms,200ms,160ms}
+    .navcta:hover .cta-ic{background:#121212;color:#F4F5F3;transition-duration:200ms}
+  }
+  .navcta:focus-visible{background:#F4F5F3;color:#121212}
+  .navcta:focus-visible .cta-ic{background:#121212;color:#F4F5F3}
+  /* press feedback; 'scale' composes with the intro's GSAP transform instead of fighting it */
+  .navcta:active{scale:.97}
   @media (max-width:768px){.navcta{font-size:15px;--ic:30px;height:48px;padding:0 9px 0 16px}}
+  @media (prefers-reduced-motion:reduce){.navcta:active{scale:1}}
 </style>
 </head>
 <body>
