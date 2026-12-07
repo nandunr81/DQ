@@ -14,7 +14,7 @@
     --fs-h2:clamp(28px,2.65vw,38px); --fs-h3:clamp(22px,1.95vw,28px); --fs-h4:clamp(18px,1.46vw,21px);
     --fs-lede:clamp(17px,1.39vw,20px); --fs-body:16px; --fs-small:13px; --fs-label:12px;
     --c-head:#F4F5F3; --c-lede:#D6DADD; --c-body:#A9B0B6; --c-meta:#7D858C;
-    --ease-out:cubic-bezier(.23,1,.32,1);
+    --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#121212;color:var(--paper);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -98,20 +98,26 @@
   /* nav sits top right, CTA last */
   nav.topbar{grid-template-columns:1fr auto auto;gap:8px}
   .navbar{justify-self:end;padding:0 28px}
-  /* CTA: no fill at rest; on hover a white pill with black text and a black circle */
-  .navcta{--ic:32px;height:60px;padding:0 14px 0 24px;background:transparent;color:#F4F5F3;border-radius:999px;
-    transition:background-color 150ms ease,color 150ms ease,scale 160ms var(--ease-out)}
-  .cta-ic{display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#F4F5F3;color:#121212;flex:none;transition:background-color 150ms ease,color 150ms ease}
-  /* hover only on real pointers, so a tap on a phone doesn't leave the pill stuck white */
+  /* CTA: no fill at rest. On hover the white circle swells into the full pill (clip-path tween),
+     the circle flips to black and the label inverts as the fill passes under it. */
+  .navcta{--ic:32px;--pr:14px;--cy:14px;height:60px;padding:0 var(--pr) 0 24px;background:transparent;color:#F4F5F3;border-radius:999px;
+    transition:scale 160ms var(--ease-out)}
+  .navcta::before{content:"";position:absolute;inset:0;z-index:-1;background:#F4F5F3;border-radius:999px;
+    clip-path:inset(var(--cy) var(--pr) var(--cy) calc(100% - var(--pr) - var(--ic)) round calc(var(--ic) / 2));
+    transition:clip-path 320ms var(--ease-in-out)}
+  /* the label inverts pixel by pixel where the white fill passes under it, so it stays readable mid-tween */
+  .navcta>span:first-child{color:#F4F5F3;mix-blend-mode:difference}
+  .cta-ic{display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#F4F5F3;color:#121212;flex:none;
+    transition:background-color 160ms ease,color 160ms ease}
+  .navcta:focus-visible::before{clip-path:inset(0 0 0 0 round 30px)}
+  .navcta:focus-visible .cta-ic{background:#121212;color:#F4F5F3}
   @media (hover:hover) and (pointer:fine){
-    .navcta:hover{background:#F4F5F3;color:#121212;transition-duration:200ms,200ms,160ms}
+    .navcta:hover::before{clip-path:inset(0 0 0 0 round 30px);transition:clip-path 520ms var(--ease-in-out)}
     .navcta:hover .cta-ic{background:#121212;color:#F4F5F3;transition-duration:200ms}
   }
-  .navcta:focus-visible{background:#F4F5F3;color:#121212}
-  .navcta:focus-visible .cta-ic{background:#121212;color:#F4F5F3}
   /* press feedback; 'scale' composes with the intro's GSAP transform instead of fighting it */
   .navcta:active{scale:.97}
-  @media (max-width:768px){.navcta{font-size:15px;--ic:30px;height:48px;padding:0 9px 0 16px}}
+  @media (max-width:768px){.navcta{font-size:15px;--ic:30px;--pr:9px;--cy:9px;height:48px;padding:0 var(--pr) 0 16px}}
   @media (prefers-reduced-motion:reduce){.navcta:active{scale:1}}
 </style>
 </head>
