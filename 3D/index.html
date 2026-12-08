@@ -82,13 +82,13 @@
   #orb{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;visibility:hidden}
 
   /* preloader */
-  #preloader{position:fixed;inset:0;z-index:100;background:#121212;color:var(--paper);clip-path:inset(0 0 0 0)}
-  #preloader .pl-count,#preloader .pl-label{position:absolute;top:50%;transform:translateY(-50%)}
-  #preloader .pl-count{left:calc(50% + 0.875rem);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;font-weight:500;letter-spacing:.04em;color:var(--paper);font-variant-numeric:tabular-nums;text-align:left;min-width:4ch}
-  #preloader .pl-label{right:calc(50% + 0.875rem);text-align:right;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#A9B0B6;white-space:nowrap}
-  #preloader .pl-bar{position:absolute;left:50%;top:0;bottom:0;width:0.125rem;transform:translateX(-50%);background:rgba(244,245,243,.12)}
-  #preloader .pl-fill{position:absolute;inset:0;clip-path:inset(100% 0 0 0);background:linear-gradient(0deg,#391C48 0%,#5A1740 12.5%,#A7112A 25%,#DF111D 37.5%,#E82529 50%,#BC6061 62.5%,#7B828A 75%,#497383 87.5%,#32667B 100%)}
-  @media (max-width:767px){#preloader .pl-count{left:calc(50% + 0.75rem)}#preloader .pl-label{right:calc(50% + 0.75rem)}}
+  #preloader{position:fixed;inset:0;z-index:100;background:#121212;color:var(--paper);overflow:hidden}
+  /* the track runs corner to corner, bottom-left to top-right; count and label ride the tip of the fill */
+  #preloader .pl-bar{position:absolute;left:0;bottom:0;height:0.125rem;width:var(--diag,141vmax);transform-origin:0 50%;transform:rotate(var(--ang,-45deg));background:rgba(244,245,243,.12)}
+  #preloader .pl-fill{position:absolute;inset:0;clip-path:inset(0 100% 0 0);background:linear-gradient(90deg,#391C48 0%,#5A1740 12.5%,#A7112A 25%,#DF111D 37.5%,#E82529 50%,#BC6061 62.5%,#7B828A 75%,#497383 87.5%,#32667B 100%)}
+  #preloader .pl-count,#preloader .pl-label{position:absolute;left:0;top:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;font-weight:500;letter-spacing:.04em;white-space:nowrap;will-change:transform}
+  #preloader .pl-count{color:var(--paper);font-variant-numeric:tabular-nums;min-width:4ch}
+  #preloader .pl-label{text-transform:uppercase;color:#A9B0B6}
   html.is-loading,html.is-loading body{overflow:hidden}
   @media (max-width:768px){.hbr{display:none}}
   @media (min-width:769px){#headline{max-width:none;white-space:nowrap}}
@@ -189,6 +189,25 @@
     labelEl.textContent = next ? 'Loading ' + labels[next].toLowerCase() : 'Ready';
   };
 
+  // diagonal geometry: the line spans the screen from the bottom-left corner to the top-right corner
+  const pre = document.getElementById('preloader');
+  let W = innerWidth, H = innerHeight, L = Math.hypot(W, H);
+  function geo(){ W = innerWidth; H = innerHeight; L = Math.hypot(W, H);
+    pre.style.setProperty('--diag', L + 'px'); pre.style.setProperty('--ang', (-Math.atan2(H, W)) + 'rad'); }
+  geo(); addEventListener('resize', geo);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function ride(p){                                    // p: 0..1 along the diagonal
+    const nx = H / L, ny = W / L, off = 18;            // unit normal pointing down-right of the line
+    const cw = countEl.offsetWidth, ch = countEl.offsetHeight, lw = labelEl.offsetWidth, lh = labelEl.offsetHeight, m = 16;
+    // the anchor follows the tip but stops short of the edges, so label and count always fit on opposite sides
+    const tx = clamp(p * W, m + lw + nx * off, W - m - cw - nx * off);
+    const ty = clamp(H - p * H, m + lh + ny * off, H - m - ch - ny * off);
+    const cx = tx + nx * off, cy = ty + ny * off;                    // count: below-right of the line
+    const lx = tx - nx * off - lw, ly = ty - ny * off - lh;          // label: above-left of the line
+    countEl.style.transform = `translate(${cx}px,${cy}px)`;
+    labelEl.style.transform = `translate(${lx}px,${ly}px)`;
+  }
+
   let last = performance.now();
   function frame(now){
     const dt = Math.min((now - last) / 1000, .1); last = now;
@@ -196,7 +215,8 @@
     if (target - shown < .4) shown = target;
     const v = Math.round(shown);
     countEl.textContent = v + '%';
-    fillEl.style.clipPath = 'inset(' + (100 - shown) + '% 0 0 0)';
+    fillEl.style.clipPath = 'inset(0 ' + (100 - shown) + '% 0 0)';
+    ride(shown / 100);
     if (v >= 100 && !finished) { finished = true; exit(); return; }
     requestAnimationFrame(frame);
   }
@@ -210,7 +230,12 @@
       document.documentElement.classList.remove('is-loading');
       resolveReady();
       if (window.gsap && !reduce) {
-        gsap.to(el, { clipPath: 'inset(0 0 100% 0)', duration: .9, ease: 'power3.inOut', onComplete: () => el.remove() });
+        // exit along the same diagonal: the page is revealed from the bottom-left corner towards the top-right
+        const w = { c: 0 };
+        const poly = c => c <= 100
+          ? `polygon(0% 0%,100% 0%,100% 100%,${c}% 100%,0% ${100 - c}%)`
+          : `polygon(${c - 100}% 0%,100% 0%,100% ${200 - c}%,100% ${200 - c}%,${c - 100}% 0%)`;
+        gsap.to(w, { c: 200, duration: 1.1, ease: 'power3.inOut', onUpdate: () => { el.style.clipPath = poly(w.c); }, onComplete: () => el.remove() });
       } else { el.remove(); }
     }, wait + 250);
   }
