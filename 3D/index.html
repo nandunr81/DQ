@@ -158,6 +158,9 @@
   .svc2-close{margin-top:20px}
   @media (max-width:999px){.svc2-grid{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){.roll span{transition:none}}
+  /* ===== Parallax: lines become their own layers so each can move at its own speed ===== */
+  @media (min-width:769px){.hl{display:inline-block}}
+  .sl{display:inline-block}
 </style>
 </head>
 <body>
@@ -250,7 +253,7 @@
   <div class="content wrap">
     <div class="herorow">
       <div class="herotitle">
-        <h1 id="headline">Your next website,<br class="hbr"> app or brand starts here,<br class="hbr"> and it starts properly</h1>
+        <h1 id="headline"><span class="hl">Your next website,</span><br class="hbr"> <span class="hl">app or brand starts here,</span><br class="hbr"> <span class="hl">and it starts properly</span></h1>
       </div>
       <p class="lede">Digi Quarters is a design and engineering studio in Colombo. AI speeds up the groundwork, and every pixel and line of code is checked by people with years of experience.</p>
     </div>
@@ -287,9 +290,11 @@
 <section class="svc2" id="services" aria-labelledby="services-title">
   <div class="wrap svc2-grid">
     <div>
-      <h2 class="svc2-statement" id="services-title">Built to work.<br> Designed to perform.<br> Branded to be remembered.</h2>
+      <h2 class="svc2-statement" id="services-title"><span class="sl">Built to work.</span><br> <span class="sl">Designed to perform.</span><br> <span class="sl">Branded to be remembered.</span></h2>
+      <div class="svc2-copy">
       <p class="svc2-body">Digi Quarters designs and builds websites, e-commerce stores, web and mobile apps, and brand identities where careful design meets solid engineering. AI-assisted planning and production mean shorter timelines and smarter budgets for you. Then people with 20+ years in design and development check and refine everything, because speed should never cost quality.</p>
       <p class="svc2-body svc2-close">We work with founders and teams who care about the details.</p>
+      </div>
     </div>
     <nav aria-label="Services">
       <ul class="svc2-list">
@@ -650,6 +655,44 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
       .from('.svc2-list li', { autoAlpha: 0, y: 26, duration: .8, stagger: .07, ease: 'power3.out' }, 0.15)
       .from('.svc2-all', { autoAlpha: 0, y: 12, duration: .7, ease: 'power3.out' }, '-=.4');
   });
+});
+</script>
+<script>
+// ===== Parallax with depth: background slowest, text layers faster, each line at its own speed
+(window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add({ desk: '(min-width: 769px) and (prefers-reduced-motion: no-preference)', mob: '(max-width: 768px) and (prefers-reduced-motion: no-preference)' }, ctx => {
+    const k = ctx.conditions.desk ? 1 : .55;           // gentler on phones
+    const hero = document.getElementById('hero');
+    const heroST = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+    // hero: the silk sinks back (moves with the page more slowly), text layers lift away at different rates
+    gsap.fromTo('#orb', { yPercent: 0 }, { yPercent: 22, ease: 'none', scrollTrigger: heroST });
+    if (ctx.conditions.desk) {
+      // top line lifts fastest, so the lines fan apart as you scroll instead of colliding
+      gsap.utils.toArray('#headline .hl').forEach((el, i, all) =>
+        gsap.fromTo(el, { y: 0 }, { y: -(60 + (all.length - 1 - i) * 45), ease: 'none', scrollTrigger: heroST }));
+    } else {
+      gsap.fromTo('#headline', { y: 0 }, { y: -80 * k, ease: 'none', scrollTrigger: heroST });
+    }
+    gsap.fromTo('.lede', { y: 0 }, { y: -120 * k, ease: 'none', scrollTrigger: heroST });
+    gsap.fromTo(['.bb-group', '.scrollcue'], { y: 0 }, { y: -40 * k, ease: 'none', scrollTrigger: heroST });
+
+    // services: everything drifts through the section, each layer at its own speed, both directions
+    const sec = document.getElementById('services');
+    const secST = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
+    gsap.utils.toArray('#services-title .sl').forEach((el, i) => {
+      const d = (40 + i * 18) * k;                     // small differences: the beats breathe without overlapping
+      gsap.fromTo(el, { y: d }, { y: -d, ease: 'none', scrollTrigger: secST });
+    });
+    gsap.fromTo('.svc2-copy', { y: 30 * k }, { y: -30 * k, ease: 'none', scrollTrigger: secST });
+    gsap.utils.toArray('.svc2-list li > a').forEach((el, i) => {
+      const d = (50 + i * 12) * k;                      // lower items travel a little further, so the list opens as it enters
+      gsap.fromTo(el, { y: d }, { y: -d, ease: 'none', scrollTrigger: secST });
+    });
+  });
+  ScrollTrigger.refresh();
 });
 </script>
 </body>
