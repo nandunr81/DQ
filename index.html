@@ -83,7 +83,7 @@
 
   /* preloader */
   #preloader{position:fixed;inset:0;z-index:100;background:#121212;color:var(--paper);overflow:hidden}
-  /* the track runs corner to corner, bottom-left to top-right; count and label ride the tip of the fill */
+  /* the track runs corner to corner; two fills grow from opposite corners and meet in the centre, where count and label sit */
   #preloader .pl-bar{position:absolute;left:0;bottom:0;height:0.125rem;width:var(--diag,141vmax);transform-origin:0 50%;transform:rotate(var(--ang,-45deg));background:rgba(244,245,243,.12)}
   #preloader .pl-fill{position:absolute;inset:0;clip-path:inset(0 100% 0 0);background:linear-gradient(90deg,#391C48 0%,#5A1740 12.5%,#A7112A 25%,#DF111D 37.5%,#E82529 50%,#BC6061 62.5%,#7B828A 75%,#497383 87.5%,#32667B 100%)}
   #preloader .pl-count,#preloader .pl-label{position:absolute;left:0;top:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;font-weight:500;letter-spacing:.04em;white-space:nowrap;will-change:transform}
@@ -165,7 +165,7 @@
 </head>
 <body>
 <div id="preloader" role="status" aria-live="polite" aria-label="Loading Digi Quarters">
-  <div class="pl-bar" aria-hidden="true"><div class="pl-fill" id="plFill"></div></div>
+  <div class="pl-bar" aria-hidden="true"><div class="pl-fill" id="plFill"></div><div class="pl-fill" id="plFill2"></div></div>
   <div class="pl-count" id="plCount">0%</div>
   <div class="pl-label" id="plLabel">Loading</div>
 </div>
@@ -178,7 +178,7 @@
   const done = {};
   let target = 0, shown = 0, finished = false, startedAt = performance.now();
   let resolveReady; window.DQ_READY = new Promise(r => resolveReady = r);
-  const countEl = document.getElementById('plCount'), fillEl = document.getElementById('plFill'), labelEl = document.getElementById('plLabel');
+  const countEl = document.getElementById('plCount'), fillEl = document.getElementById('plFill'), fillEl2 = document.getElementById('plFill2'), labelEl = document.getElementById('plLabel');
   const labels = { dom: 'Structure', fonts: 'Type', libs: 'Motion', background: '3D scene', page: 'Assets' };
 
   window.DQ_PRELOAD = function(name){
@@ -196,17 +196,14 @@
     pre.style.setProperty('--diag', L + 'px'); pre.style.setProperty('--ang', (-Math.atan2(H, W)) + 'rad'); }
   geo(); addEventListener('resize', geo);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  function ride(p){                                    // p: 0..1 along the diagonal
-    const nx = H / L, ny = W / L, off = 18;            // unit normal pointing down-right of the line
-    const cw = countEl.offsetWidth, ch = countEl.offsetHeight, lw = labelEl.offsetWidth, lh = labelEl.offsetHeight, m = 16;
-    // the anchor follows the tip but stops short of the edges, so label and count always fit on opposite sides
-    const tx = clamp(p * W, m + lw + nx * off, W - m - cw - nx * off);
-    const ty = clamp(H - p * H, m + lh + ny * off, H - m - ch - ny * off);
-    const cx = tx + nx * off, cy = ty + ny * off;                    // count: below-right of the line
-    const lx = tx - nx * off - lw, ly = ty - ny * off - lh;          // label: above-left of the line
+  function place(){                                   // count and label sit at the centre, either side of the line
+    const nx = H / L, ny = W / L, off = 22;            // unit normal pointing down-right of the line
+    const cx = W / 2 + nx * off, cy = H / 2 + ny * off;
+    const lx = W / 2 - nx * off - labelEl.offsetWidth, ly = H / 2 - ny * off - labelEl.offsetHeight;
     countEl.style.transform = `translate(${cx}px,${cy}px)`;
     labelEl.style.transform = `translate(${lx}px,${ly}px)`;
   }
+  place(); addEventListener('resize', place);
 
   let last = performance.now();
   function frame(now){
@@ -215,8 +212,10 @@
     if (target - shown < .4) shown = target;
     const v = Math.round(shown);
     countEl.textContent = v + '%';
-    fillEl.style.clipPath = 'inset(0 ' + (100 - shown) + '% 0 0)';
-    ride(shown / 100);
+    const half = 100 - shown / 2;                      // each fill covers half the line at 100%
+    fillEl.style.clipPath = 'inset(0 ' + half + '% 0 0)';
+    fillEl2.style.clipPath = 'inset(0 0 0 ' + half + '%)';
+    place();
     if (v >= 100 && !finished) { finished = true; exit(); return; }
     requestAnimationFrame(frame);
   }
