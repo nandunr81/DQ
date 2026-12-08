@@ -142,11 +142,11 @@
 
   /* ===== Section 2 · Services (white) ===== */
   .svc2{background:#fff;color:#16181B;padding-block:clamp(40px,6vh,72px) clamp(112px,16vh,200px)}
-  .svc2-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(48px,8vw,160px);row-gap:56px;align-items:start}
+  .svc2-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,8vw,160px);row-gap:56px;align-items:start}
   .svc2-statement{margin:0;font-weight:400;font-size:clamp(30px,3.3vw,52px);line-height:1.12;letter-spacing:-0.02em;color:#16181B;text-wrap:balance;max-width:17em}
   .svc2-body{margin:clamp(32px,5vh,56px) 0 0;font-size:clamp(17px,1.15vw,19px);line-height:1.6;color:#4A5056;max-width:38em;text-wrap:pretty}
   .svc2-list{list-style:none;margin:0;padding:0}
-  .svc2-list a{display:inline-flex;color:#16181B;text-decoration:none;font-size:clamp(28px,2.7vw,42px);font-weight:400;letter-spacing:-0.015em;padding-block:4px}
+  .svc2-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:min(clamp(28px,2.7vw,42px),6.6vw);font-weight:400;letter-spacing:-0.015em;padding-block:4px}
   .roll{display:block;overflow:hidden;line-height:1.25;height:1.25em}
   .roll span{display:block;position:relative;transition:transform 380ms var(--ease-in-out)}
   .roll span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:100%}
@@ -155,6 +155,9 @@
   .svc2-list a:focus-visible,.svc2-all:focus-visible{outline:2px solid #16181B;outline-offset:4px}
   .svc2-all{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(36px,5vh,56px);color:#16181B;text-decoration:none;font-size:16px;font-weight:400}
   .svc2-all .dot-ic{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#16181B;color:#fff;flex:none}
+  .svc2-close{margin-top:20px}
+  .svc2-close a{color:#16181B;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color 150ms ease}
+  @media (hover:hover) and (pointer:fine){.svc2-close a:hover{text-decoration-color:transparent}}
   @media (max-width:900px){.svc2-grid{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){.roll span{transition:none}}
 </style>
@@ -286,17 +289,15 @@
 <section class="svc2" id="services" aria-labelledby="services-title">
   <div class="wrap svc2-grid">
     <div>
-      <h2 class="svc2-statement" id="services-title">We design and build websites, web and mobile apps, and brand identities.</h2>
-      <p class="svc2-body">Having it all under one roof means fewer hand-offs for you and one standard across everything we make. Every project is designed in Figma, built in clean code and checked by people before it goes live.</p>
+      <h2 class="svc2-statement" id="services-title">Built to work.<br> Designed to be remembered.</h2>
+      <p class="svc2-body">Digi Quarters designs and builds websites, web and mobile apps, and brand identities where careful design meets solid engineering.</p>
+      <p class="svc2-body svc2-close">We work with founders and teams who care about the details. <a href="#">Let's start properly</a>.</p>
     </div>
     <nav aria-label="Services">
       <ul class="svc2-list">
-          <li><a href="#"><span class="roll"><span data-text="Web Design">Web Design</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="Web Development">Web Development</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="Web Apps">Web Apps</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="Mobile Apps">Mobile Apps</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="Logo Design">Logo Design</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="Brand Identity">Brand Identity</span></span></a></li>
+          <li><a href="#"><span class="roll"><span data-text="Web Design &amp; Development">Web Design &amp; Development</span></span></a></li>
+          <li><a href="#"><span class="roll"><span data-text="Web &amp; Mobile Apps">Web &amp; Mobile Apps</span></span></a></li>
+          <li><a href="#"><span class="roll"><span data-text="Logo &amp; Brand Identity">Logo &amp; Brand Identity</span></span></a></li>
       </ul>
       <a class="svc2-all" href="#"><span class="roll"><span data-text="All services">All services</span></span><span class="dot-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </nav>
@@ -646,7 +647,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const words = SplitText.create('#services-title', { type: 'words' }).words;
     gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 70%', once: true } })
       .from(words, { autoAlpha: 0, filter: 'blur(10px)', y: 10, duration: 1, stagger: .045, ease: 'power2.out' })
-      .from('.svc2-body', { autoAlpha: 0, y: 16, duration: .9, ease: 'power3.out' }, '-=.55')
+      .from('.svc2-body', { autoAlpha: 0, y: 16, duration: .9, stagger: .12, ease: 'power3.out' }, '-=.55')
       .from('.svc2-list li', { autoAlpha: 0, y: 26, duration: .8, stagger: .07, ease: 'power3.out' }, 0.15)
       .from('.svc2-all', { autoAlpha: 0, y: 12, duration: .7, ease: 'power3.out' }, '-=.4');
   });
