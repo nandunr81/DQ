@@ -159,7 +159,6 @@
   @media (max-width:999px){.svc2-grid{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){.roll span{transition:none}}
   /* ===== Parallax: lines become their own layers so each can move at its own speed ===== */
-  @media (min-width:769px){.hl{display:inline-block}}
   .sl{display:inline-block}
 </style>
 </head>
@@ -667,28 +666,27 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const k = ctx.conditions.desk ? 1 : .55;           // gentler on phones
     const hero = document.getElementById('hero');
     const heroST = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
-    // hero: the silk sinks back (moves with the page more slowly), text layers lift away at different rates
-    gsap.fromTo('#orb', { yPercent: 0 }, { yPercent: 22, ease: 'none', scrollTrigger: heroST });
-    if (ctx.conditions.desk) {
-      // top line lifts fastest, so the lines fan apart as you scroll instead of colliding
-      gsap.utils.toArray('#headline .hl').forEach((el, i, all) =>
-        gsap.fromTo(el, { y: 0 }, { y: -(60 + (all.length - 1 - i) * 45), ease: 'none', scrollTrigger: heroST }));
-    } else {
-      gsap.fromTo('#headline', { y: 0 }, { y: -80 * k, ease: 'none', scrollTrigger: heroST });
-    }
-    gsap.fromTo('.lede', { y: 0 }, { y: -120 * k, ease: 'none', scrollTrigger: heroST });
-    gsap.fromTo(['.bb-group', '.scrollcue'], { y: 0 }, { y: -40 * k, ease: 'none', scrollTrigger: heroST });
+    // hero, back to front. The silk sinks and slowly swells (camera pushing in); the headline is the
+    // closest layer: one solid block that lifts fastest and recedes a touch, so it feels like it passes the viewer
+    gsap.fromTo('#orb', { yPercent: 0, scale: 1 }, { yPercent: 34, scale: 1.14, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: heroST });
+    gsap.fromTo('#headline', { y: 0, scale: 1, autoAlpha: 1 },
+      { y: -300 * k, scale: .94, autoAlpha: .15, transformOrigin: '0% 100%', ease: 'none', scrollTrigger: heroST });
+    gsap.fromTo('.lede', { y: 0, autoAlpha: 1 }, { y: -190 * k, autoAlpha: .3, ease: 'none', scrollTrigger: heroST });
+    gsap.fromTo(['.bb-group', '.scrollcue'], { y: 0 }, { y: -70 * k, ease: 'none', scrollTrigger: heroST });
 
-    // services: everything drifts through the section, each layer at its own speed, both directions
+    // services: each column is one deep layer that drifts through the section; inside it, lines get small
+    // extra offsets of their own, so they breathe without ever running into each other
     const sec = document.getElementById('services');
     const secST = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
+    const [left, right] = sec.querySelectorAll('.svc2-grid > *');
+    gsap.fromTo(left,  { y: 90 * k },  { y: -90 * k,  ease: 'none', scrollTrigger: secST });
+    gsap.fromTo(right, { y: 150 * k }, { y: -150 * k, ease: 'none', scrollTrigger: secST });   // the list sits a layer closer
     gsap.utils.toArray('#services-title .sl').forEach((el, i) => {
-      const d = (40 + i * 18) * k;                     // small differences: the beats breathe without overlapping
+      const d = i * 12 * k;
       gsap.fromTo(el, { y: d }, { y: -d, ease: 'none', scrollTrigger: secST });
     });
-    gsap.fromTo('.svc2-copy', { y: 30 * k }, { y: -30 * k, ease: 'none', scrollTrigger: secST });
     gsap.utils.toArray('.svc2-list li > a').forEach((el, i) => {
-      const d = (50 + i * 12) * k;                      // lower items travel a little further, so the list opens as it enters
+      const d = i * 10 * k;
       gsap.fromTo(el, { y: d }, { y: -d, ease: 'none', scrollTrigger: secST });
     });
   });
