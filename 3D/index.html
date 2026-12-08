@@ -256,15 +256,17 @@
       </div>
       <p class="lede">Digi Quarters is a design and engineering studio in Colombo. AI speeds up the groundwork, and every pixel and line of code is checked by people with years of experience.</p>
     </div>
+    <div class="bb-wrap">
     <div class="bottombar" id="bottombar">
       <div class="bb-group" aria-label="Our services"><span>Web Design &amp; Development</span><span>E-commerce Stores</span><span>Mobile Apps</span><span>Logo &amp; Brand Identity</span></div>
-      <a class="scrollcue bb-right" href="#next" aria-label="Scroll down">
+      <a class="scrollcue bb-right" href="#services" aria-label="Scroll down to services">
         <span>Scroll</span>
         <svg class="cue" width="14" height="34" viewBox="0 0 14 34" fill="none" aria-hidden="true">
           <path class="cue-line" d="M7 1V32" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
           <path class="cue-head" d="M1.5 26.5L7 32l5.5-5.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
+    </div>
     </div>
   </div>
 
@@ -669,10 +671,10 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     // hero, back to front. The silk sinks and slowly swells (camera pushing in); the headline is the
     // closest layer: one solid block that lifts fastest and recedes a touch, so it feels like it passes the viewer
     gsap.fromTo('#orb', { yPercent: 0, scale: 1 }, { yPercent: 34, scale: 1.14, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: heroST });
-    gsap.fromTo('#headline', { y: 0, scale: 1, autoAlpha: 1 },
+    // headline + body text travel together as one layer; the separator line, services and Scroll as another
+    gsap.fromTo('.herorow', { y: 0, scale: 1, autoAlpha: 1 },
       { y: -300 * k, scale: .94, autoAlpha: .15, transformOrigin: '0% 100%', ease: 'none', scrollTrigger: heroST });
-    gsap.fromTo('.lede', { y: 0, autoAlpha: 1 }, { y: -190 * k, autoAlpha: .3, ease: 'none', scrollTrigger: heroST });
-    gsap.fromTo(['.bb-group', '.scrollcue'], { y: 0 }, { y: -70 * k, ease: 'none', scrollTrigger: heroST });
+    gsap.fromTo('.bb-wrap', { y: 0 }, { y: -90 * k, ease: 'none', scrollTrigger: heroST });
 
     // services: each column is one deep layer that drifts through the section; inside it, lines get small
     // extra offsets of their own, so they breathe without ever running into each other
