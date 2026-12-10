@@ -193,9 +193,10 @@
   .svc2{min-height:calc(100vh + var(--overlap));min-height:calc(100svh + var(--overlap))}
   .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;color:#F4F5F3;pointer-events:none;clip-path:inset(0% 50% 0% 50%);visibility:hidden;display:flex;align-items:center;justify-content:center}
   /* "Our Work" title + line: same sizes as the hero headline and lede; one copy sits in the black panel, the other starts the horizontal track */
-  .work-head{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding-inline:1.25rem}
+  .work-head{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;text-align:left;padding-inline:1.25rem}
   .work-head h2,.work-head .h2{margin:0;font-weight:700;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;white-space:nowrap}
-  .work-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;max-width:29.375rem;text-wrap:balance}
+  .work-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;white-space:nowrap}
+  @media (max-width:767px){.work-head p{white-space:normal;max-width:20rem}}
   .work-intro .work-head{visibility:hidden}
   .work-intro.on .work-head{visibility:visible}
   /* layers: services (1) < black veil (2) < work content and statement (3); the work section itself stays white under the veil */
@@ -207,7 +208,9 @@
   .work-card{flex:none;margin:0;width:min(58vw,calc(62vh * 1.6));width:min(58vw,calc(62svh * 1.6))}
   .work-shot{position:relative;overflow:hidden;aspect-ratio:16/10;background:#1A1A1A;border-radius:0.25rem}
   .work-shot picture,.work-shot img{display:block;width:100%;height:100%}
-  .work-shot img{object-fit:cover;transform:scale(1.12);will-change:transform}
+  .work-shot img{object-fit:cover;transform:scale(1.25);will-change:transform}
+  .work-dim{position:absolute;inset:0;background:#0B0B0B;opacity:.6;pointer-events:none}
+  .work-card{will-change:transform}.work-card figcaption{will-change:transform}
   .work-card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.25rem}
   .work-card h3{margin:0;font-weight:500;font-size:clamp(1.25rem,1.7vw,1.75rem);line-height:1.1;letter-spacing:-0.01em}
   .work-card p{margin:0;font-size:1rem;line-height:1.4;color:#A9AEB3;text-align:right}
@@ -319,6 +322,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
   setTimeout(() => Object.keys(tasks).forEach(k => DQ_PRELOAD(k)), 8000);
 })();
 </script>
+<div class="top-stack"><!-- (test page) hero + services, held together while services rests in the middle -->
 <section class="hero" id="hero">
   <canvas id="orb" aria-hidden="true"></canvas>
 
@@ -402,45 +406,47 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
   </div>
 </section>
 
+</div>
+
 <!-- ===== Section 3 · Selected work (test) ===== -->
-<div class="work-veil" aria-hidden="true"><div class="work-head"><p class="h2">Our Work</p><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
+<div class="work-veil" aria-hidden="true"><div class="work-head"><p class="h2">Work</p><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
 <section class="work" id="work" aria-labelledby="work-title">
   <div class="work-pin">
     <div class="work-track">
-      <div class="work-intro"><div class="work-head"><h2 id="work-title">Our Work</h2><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
+      <div class="work-intro"><div class="work-head"><h2 id="work-title">Work</h2><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
       <figure class="work-card">
         <div class="work-shot"><picture>
           <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
           <img src="img/sosl-website-1920.jpg" srcset="img/sosl-website-960.jpg 960w, img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="lazy" decoding="async">
-        </picture></div>
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
       </figure>
       <figure class="work-card">
         <div class="work-shot"><picture>
           <source type="image/webp" srcset="img/menik-co-website-960.webp 960w, img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
           <img src="img/menik-co-website-1920.jpg" srcset="img/menik-co-website-960.jpg 960w, img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async">
-        </picture></div>
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Menik &amp; Co.</h3><p>Website design &amp; development</p></figcaption>
       </figure>
       <figure class="work-card">
         <div class="work-shot"><picture>
           <source type="image/webp" srcset="img/sosl-brand-identity-960.webp 960w, img/sosl-brand-identity-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
           <img src="img/sosl-brand-identity-1920.jpg" srcset="img/sosl-brand-identity-960.jpg 960w, img/sosl-brand-identity-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka billboard showing Sigiriya rock at sunrise with the SOSL logo" loading="lazy" decoding="async">
-        </picture></div>
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Spirit of Sri Lanka</h3><p>Logo &amp; brand identity</p></figcaption>
       </figure>
       <figure class="work-card">
         <div class="work-shot"><picture>
           <source type="image/webp" srcset="img/menik-co-website-960.webp 960w, img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
           <img src="img/menik-co-website-1920.jpg" srcset="img/menik-co-website-960.jpg 960w, img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async">
-        </picture></div>
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Menik &amp; Co.</h3><p>Website design &amp; development</p></figcaption>
       </figure>
       <figure class="work-card">
         <div class="work-shot"><picture>
           <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
           <img src="img/sosl-website-1920.jpg" srcset="img/sosl-website-960.jpg 960w, img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="lazy" decoding="async">
-        </picture></div>
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
       </figure>
     </div>
@@ -844,31 +850,44 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    // 1 · services glides to a stop in the middle of the screen (eased, so it slows down into place rather than snapping),
-    //     holds, then the black opens from a vertical line in the centre, at full opacity, with the "Our Work" title already in it
-    const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.1, total = ease + hold + open;
-    const veil = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: '.svc2', anticipatePin: 1 } });
-    veil.to('.svc2', { y: -ease / 2, duration: ease, ease: 'power1.out' }, 0)              // keeps moving at scroll speed, then slows to rest
-        .to('.hero', { y: ease / 2, duration: ease, ease: 'power1.in' }, 0)                // the hero above it does exactly the same
-        .to('.hero', { y: ease / 2 + hold + open, duration: hold + open }, ease)           // and both stay still while held
-        .fromTo('.work-veil', { clipPath: 'inset(0% 50% 0% 50%)', visibility: 'visible' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: open, ease: 'power2.inOut' }, ease + hold);
+    // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
+    //     then the black opens from a vertical line in the centre, slowly, with the "Work" title already inside it
+    const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.6, total = ease + hold + open;
+    const opening = gsap.fromTo('.work-veil', { clipPath: 'inset(0% 50% 0% 50%)', visibility: 'visible' },
+      { clipPath: 'inset(0% 0% 0% 0%)', ease: 'sine.inOut', paused: true });
+    let seek;
+    const stay = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: '.top-stack', anticipatePin: 1,
+      // the opening (and closing, on the way back up) trails the scroll a little, so it always moves softly
+      onUpdate: self => {
+        const p = gsap.utils.clamp(0, 1, (self.progress * total - ease - hold) / open);
+        seek && seek.kill(); seek = gsap.to(opening, { progress: p, duration: 1.1, ease: 'power3.out' });
+      } } });
+    // hero and services keep moving at scroll speed, then slow to rest together; then everything holds
+    stay.to(['.hero', '.svc2'], { y: -ease / 2, duration: ease, ease: 'power1.out' }, 0)
+        .to({}, { duration: hold + open });
 
-    // 2 · horizontal scroll: the track (title, then the projects) moves left as you scroll down
+    // 2 · horizontal scroll: "Work", then the projects, travel left in one line and leave the screen before the statement arrives
     const track = document.querySelector('.work-track');
-    const dist = () => track.scrollWidth - innerWidth;
+    const dist = () => track.scrollWidth;
     const hz = gsap.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
+      scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist(), scrub: true, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
 
+    // the title in the black panel hands over to the identical one at the start of the track (same spot, so it never jumps)
     ScrollTrigger.create({ trigger: '.work-pin', start: 'top top', onEnter: () => swap(true), onLeaveBack: () => swap(false) });
     function swap(on) { document.querySelector('.work-intro').classList.toggle('on', on); gsap.set('.work-veil .work-head', { autoAlpha: on ? 0 : 1 }); }
 
-    // each screenshot drifts inside its frame as it passes, for depth
-    gsap.utils.toArray('.work-shot img').forEach(img => {
-      gsap.fromTo(img, { xPercent: -5 }, { xPercent: 5, ease: 'none',
-        scrollTrigger: { trigger: img.closest('.work-card'), containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
+    // depth: each project grows as it reaches the middle and shrinks as it leaves (always on the same line), brightens in the
+    // middle, its screenshot drifts the other way inside the frame, and its caption trails behind
+    gsap.utils.toArray('.work-card').forEach(card => {
+      const st = { trigger: card, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true };
+      gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
+        .fromTo(card, { scale: .8 }, { scale: 1, duration: 1 }).to(card, { scale: .8, duration: 1 })
+        .fromTo(card.querySelector('.work-dim'), { opacity: .65 }, { opacity: 0, duration: 1 }, 0).to(card.querySelector('.work-dim'), { opacity: .65, duration: 1 }, 1)
+        .fromTo(card.querySelector('img'), { xPercent: -9 }, { xPercent: 9, duration: 2, ease: 'none' }, 0)
+        .fromTo(card.querySelector('figcaption'), { x: 80 }, { x: -80, duration: 2, ease: 'none' }, 0);
     });
 
-    // (made after the pin so its position includes the pinned distance) the veil steps aside once the black statement section has taken over the screen
+    // (made after the pin so its position includes the pinned distance) the panel steps aside once the black statement section has the screen
     ScrollTrigger.create({ trigger: '.stmt-sec', start: 'top top', onEnter: () => gsap.set('.work-veil', { autoAlpha: 0 }), onLeaveBack: () => gsap.set('.work-veil', { autoAlpha: 1 }) });
 
     // 3 · statement: words brighten one by one as it scrolls up
