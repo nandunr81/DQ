@@ -191,14 +191,19 @@
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   /* services is at least a full screen of white, so no gap shows under it while it is held in place */
   .svc2{min-height:calc(100vh + var(--overlap));min-height:calc(100svh + var(--overlap))}
-  .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;pointer-events:none;clip-path:inset(0% 50% 0% 50%);opacity:0;visibility:hidden}
+  .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;color:#F4F5F3;pointer-events:none;clip-path:inset(0% 50% 0% 50%);visibility:hidden;display:flex;align-items:center;justify-content:center}
+  /* "Our Work" title + line: same sizes as the hero headline and lede; one copy sits in the black panel, the other starts the horizontal track */
+  .work-head{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding-inline:1.25rem}
+  .work-head h2,.work-head .h2{margin:0;font-weight:700;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;white-space:nowrap}
+  .work-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;max-width:29.375rem;text-wrap:balance}
+  .work-intro .work-head{visibility:hidden}
+  .work-intro.on .work-head{visibility:visible}
   /* layers: services (1) < black veil (2) < work content and statement (3); the work section itself stays white under the veil */
   .work{position:relative;background:#fff;color:#F4F5F3}
   .work-pin,.stmt-sec{position:relative;z-index:3}
   .work-pin{height:100vh;height:100svh;overflow:hidden}
   .work-track{display:flex;align-items:center;height:100%;width:max-content;gap:clamp(1.5rem,4vw,4rem);padding-right:clamp(1.5rem,6vw,6rem);will-change:transform}
   .work-intro{flex:none;width:100vw;margin-right:calc(-1 * clamp(1.5rem,4vw,4rem));display:flex;align-items:center;justify-content:center}
-  .work-intro h2{margin:0;font-weight:500;font-size:clamp(3rem,9vw,9rem);line-height:1;letter-spacing:-0.03em;white-space:nowrap}
   .work-card{flex:none;margin:0;width:min(58vw,calc(62vh * 1.6));width:min(58vw,calc(62svh * 1.6))}
   .work-shot{position:relative;overflow:hidden;aspect-ratio:16/10;background:#1A1A1A;border-radius:0.25rem}
   .work-shot picture,.work-shot img{display:block;width:100%;height:100%}
@@ -229,7 +234,8 @@
 </div>
 <script>
 // (test page) where services comes to rest: centred on screen, or bottom-aligned when it is taller than the screen (phones)
-window.DQ_SVC_HOLD = () => { const g = document.querySelector('.svc2-grid'); return g && g.offsetHeight > innerHeight * .8 ? 'bottom bottom-=48' : 'center center'; };
+window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = document.querySelector('.svc2-grid'); const o = n => (n >= 0 ? '-=' : '+=') + Math.abs(n);
+  return g && g.offsetHeight > innerHeight * .8 ? 'bottom bottom' + o(48 + off) : 'center center' + o(off); };
 </script>
 <script>
 /* Preloader: tracks what the hero really needs, then hands over to the intro.
@@ -397,11 +403,11 @@ window.DQ_SVC_HOLD = () => { const g = document.querySelector('.svc2-grid'); ret
 </section>
 
 <!-- ===== Section 3 · Selected work (test) ===== -->
-<div class="work-veil" aria-hidden="true"></div>
+<div class="work-veil" aria-hidden="true"><div class="work-head"><p class="h2">Our Work</p><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
 <section class="work" id="work" aria-labelledby="work-title">
   <div class="work-pin">
     <div class="work-track">
-      <div class="work-intro"><h2 id="work-title">Our Work</h2></div>
+      <div class="work-intro"><div class="work-head"><h2 id="work-title">Our Work</h2><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
       <figure class="work-card">
         <div class="work-shot"><picture>
           <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
@@ -818,15 +824,15 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     // (test page) the layers settle into place exactly when services comes to rest in the middle of the screen
     const sec = document.getElementById('services');
     const grid = sec.querySelector('.svc2-grid');
-    const secST = { trigger: grid, start: 'top bottom', end: window.DQ_SVC_HOLD, scrub: true };
+    const secST = { trigger: grid, start: 'top bottom', end: window.DQ_SVC_HOLD(.25), scrub: true };   // ends where services comes to rest
     const [left, right] = sec.querySelectorAll('.svc2-grid > *');
-    gsap.fromTo(left,  { y: 90 * k },  { y: 0, ease: 'none', scrollTrigger: secST });
-    gsap.fromTo(right, { y: 150 * k }, { y: 0, ease: 'none', scrollTrigger: secST });   // the list sits a layer closer
+    gsap.fromTo(left,  { y: 90 * k },  { y: 0, ease: 'power1.out', scrollTrigger: secST });
+    gsap.fromTo(right, { y: 150 * k }, { y: 0, ease: 'power1.out', scrollTrigger: secST });   // the list sits a layer closer
     gsap.utils.toArray('#services-title .sl').forEach((el, i) => {
-      gsap.fromTo(el, { y: i * 12 * k }, { y: 0, ease: 'none', scrollTrigger: secST });
+      gsap.fromTo(el, { y: i * 12 * k }, { y: 0, ease: 'power1.out', scrollTrigger: secST });
     });
     gsap.utils.toArray('.svc2-list li > a').forEach((el, i) => {
-      gsap.fromTo(el, { y: i * 10 * k }, { y: 0, ease: 'none', scrollTrigger: secST });
+      gsap.fromTo(el, { y: i * 10 * k }, { y: 0, ease: 'power1.out', scrollTrigger: secST });
     });
   });
   ScrollTrigger.refresh();
@@ -838,22 +844,23 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    // 1 · services comes to rest in the middle of the screen and holds; scrolling on, black fades in from a vertical line in the centre
-    const hold = innerHeight * .35, open = innerHeight * 1.1;
-    const veil = gsap.timeline({ scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD, end: () => '+=' + (hold + open), scrub: true, pin: '.svc2', anticipatePin: 1 } });
-    veil.to({}, { duration: hold / open })
-        .fromTo('.work-veil', { clipPath: 'inset(0% 50% 0% 50%)', autoAlpha: 0 }, { clipPath: 'inset(0% 0% 0% 0%)', autoAlpha: 1, duration: 1, ease: 'power2.inOut' })
-        // the hero behind the top of services is held still too, so nothing moves while services is pinned
-        .fromTo('.hero', { y: 0 }, { y: () => hold + open, duration: veil.duration(), ease: 'none', immediateRender: false }, 0);
-    // "Our Work" fades up as the work section reaches the middle
-    gsap.fromTo('.work-intro h2', { autoAlpha: 0, scale: .94 }, { autoAlpha: 1, scale: 1, ease: 'power2.out',
-      scrollTrigger: { trigger: '.work', start: 'top 60%', end: 'top top', scrub: true } });
+    // 1 · services glides to a stop in the middle of the screen (eased, so it slows down into place rather than snapping),
+    //     holds, then the black opens from a vertical line in the centre, at full opacity, with the "Our Work" title already in it
+    const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.1, total = ease + hold + open;
+    const veil = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: '.svc2', anticipatePin: 1 } });
+    veil.to('.svc2', { y: -ease / 2, duration: ease, ease: 'power1.out' }, 0)              // keeps moving at scroll speed, then slows to rest
+        .to('.hero', { y: ease / 2, duration: ease, ease: 'power1.in' }, 0)                // the hero above it does exactly the same
+        .to('.hero', { y: ease / 2 + hold + open, duration: hold + open }, ease)           // and both stay still while held
+        .fromTo('.work-veil', { clipPath: 'inset(0% 50% 0% 50%)', visibility: 'visible' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: open, ease: 'power2.inOut' }, ease + hold);
 
     // 2 · horizontal scroll: the track (title, then the projects) moves left as you scroll down
     const track = document.querySelector('.work-track');
     const dist = () => track.scrollWidth - innerWidth;
     const hz = gsap.to(track, { x: () => -dist(), ease: 'none',
       scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
+
+    ScrollTrigger.create({ trigger: '.work-pin', start: 'top top', onEnter: () => swap(true), onLeaveBack: () => swap(false) });
+    function swap(on) { document.querySelector('.work-intro').classList.toggle('on', on); gsap.set('.work-veil .work-head', { autoAlpha: on ? 0 : 1 }); }
 
     // each screenshot drifts inside its frame as it passes, for depth
     gsap.utils.toArray('.work-shot img').forEach(img => {
