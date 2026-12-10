@@ -189,7 +189,9 @@
 
   /* ===== Section 3 · Selected work: a black panel opens from a vertical line in the centre, over services; then a horizontal scroll ===== */
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;pointer-events:none;clip-path:inset(0% 50% 0% 50%);visibility:hidden}
+  /* services is at least a full screen of white, so no gap shows under it while it is held in place */
+  .svc2{min-height:calc(100vh + var(--overlap));min-height:calc(100svh + var(--overlap))}
+  .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;pointer-events:none;clip-path:inset(0% 50% 0% 50%);opacity:0;visibility:hidden}
   /* layers: services (1) < black veil (2) < work content and statement (3); the work section itself stays white under the veil */
   .work{position:relative;background:#fff;color:#F4F5F3}
   .work-pin,.stmt-sec{position:relative;z-index:3}
@@ -225,6 +227,10 @@
   <div class="pl-count" id="plCount">0%</div>
   <div class="pl-label" id="plLabel">Loading</div>
 </div>
+<script>
+// (test page) where services comes to rest: centred on screen, or bottom-aligned when it is taller than the screen (phones)
+window.DQ_SVC_HOLD = () => { const g = document.querySelector('.svc2-grid'); return g && g.offsetHeight > innerHeight * .8 ? 'bottom bottom-=48' : 'center center'; };
+</script>
 <script>
 /* Preloader: tracks what the hero really needs, then hands over to the intro.
    Progress only moves when a task finishes; the counter eases towards it so it never jumps. */
@@ -809,18 +815,18 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
 
     // services: each column is one deep layer that drifts through the section; inside it, lines get small
     // extra offsets of their own, so they breathe without ever running into each other
+    // (test page) the layers settle into place exactly when services comes to rest in the middle of the screen
     const sec = document.getElementById('services');
-    const secST = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
+    const grid = sec.querySelector('.svc2-grid');
+    const secST = { trigger: grid, start: 'top bottom', end: window.DQ_SVC_HOLD, scrub: true };
     const [left, right] = sec.querySelectorAll('.svc2-grid > *');
-    gsap.fromTo(left,  { y: 90 * k },  { y: -90 * k,  ease: 'none', scrollTrigger: secST });
-    gsap.fromTo(right, { y: 150 * k }, { y: -150 * k, ease: 'none', scrollTrigger: secST });   // the list sits a layer closer
+    gsap.fromTo(left,  { y: 90 * k },  { y: 0, ease: 'none', scrollTrigger: secST });
+    gsap.fromTo(right, { y: 150 * k }, { y: 0, ease: 'none', scrollTrigger: secST });   // the list sits a layer closer
     gsap.utils.toArray('#services-title .sl').forEach((el, i) => {
-      const d = i * 12 * k;
-      gsap.fromTo(el, { y: d }, { y: -d, ease: 'none', scrollTrigger: secST });
+      gsap.fromTo(el, { y: i * 12 * k }, { y: 0, ease: 'none', scrollTrigger: secST });
     });
     gsap.utils.toArray('.svc2-list li > a').forEach((el, i) => {
-      const d = i * 10 * k;
-      gsap.fromTo(el, { y: d }, { y: -d, ease: 'none', scrollTrigger: secST });
+      gsap.fromTo(el, { y: i * 10 * k }, { y: 0, ease: 'none', scrollTrigger: secST });
     });
   });
   ScrollTrigger.refresh();
@@ -832,10 +838,16 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    // 1 · once services is on screen, a vertical line in the centre widens over it until the screen is black; "Our Work" fades up in the middle
-    const veil = gsap.timeline({ scrollTrigger: { trigger: '#services', start: 'top 20%', endTrigger: '.work', end: 'top top', scrub: true } });
-    veil.fromTo('.work-veil', { clipPath: 'inset(0% 50% 0% 50%)', visibility: 'visible' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power1.inOut' })
-        .fromTo('.work-intro h2', { autoAlpha: 0, scale: .94 }, { autoAlpha: 1, scale: 1, duration: .35, ease: 'power2.out' }, .65);
+    // 1 · services comes to rest in the middle of the screen and holds; scrolling on, black fades in from a vertical line in the centre
+    const hold = innerHeight * .35, open = innerHeight * 1.1;
+    const veil = gsap.timeline({ scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD, end: () => '+=' + (hold + open), scrub: true, pin: '.svc2', anticipatePin: 1 } });
+    veil.to({}, { duration: hold / open })
+        .fromTo('.work-veil', { clipPath: 'inset(0% 50% 0% 50%)', autoAlpha: 0 }, { clipPath: 'inset(0% 0% 0% 0%)', autoAlpha: 1, duration: 1, ease: 'power2.inOut' })
+        // the hero behind the top of services is held still too, so nothing moves while services is pinned
+        .fromTo('.hero', { y: 0 }, { y: () => hold + open, duration: veil.duration(), ease: 'none', immediateRender: false }, 0);
+    // "Our Work" fades up as the work section reaches the middle
+    gsap.fromTo('.work-intro h2', { autoAlpha: 0, scale: .94 }, { autoAlpha: 1, scale: 1, ease: 'power2.out',
+      scrollTrigger: { trigger: '.work', start: 'top 60%', end: 'top top', scrub: true } });
 
     // 2 · horizontal scroll: the track (title, then the projects) moves left as you scroll down
     const track = document.querySelector('.work-track');
