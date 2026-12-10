@@ -93,11 +93,14 @@
   @media (max-width:768px){.hbr{display:none}}
   @media (min-width:769px){#headline{max-width:none;white-space:nowrap}}
   /* nav type: sentence case, Inter Tight 300 */
-  .navbar a,.navcta{font-family:'Inter Tight',system-ui,sans-serif;font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none}
+  .navbar a,.navcta{font-family:'Inter Tight',system-ui,sans-serif;font-size:1rem;font-weight:500;letter-spacing:0.026rem;text-transform:none}
+
   .navcta{white-space:nowrap}
   /* nav sits top right, CTA last */
-  nav.topbar{grid-template-columns:1fr auto auto;gap:0.5rem}
-  .navbar{justify-self:end;padding:0 1.75rem}
+  /* 'Start a project' label sits the same 2.5rem after 'About' as the links sit from each other:
+     0 nav padding + 1rem gap + 1.5rem pill padding = 2.5rem */
+  nav.topbar{grid-template-columns:1fr auto auto;gap:1rem}
+  .navbar{justify-self:end;padding:0 0 0 1.75rem}
   /* CTA: no fill at rest. On hover the white circle swells into the full pill (clip-path tween),
      the circle flips to black and the label inverts as the fill passes under it. */
   .navcta{--ic:2rem;--pr:0.875rem;--cy:0.875rem;height:3.75rem;padding:0 var(--pr) 0 1.5rem;background:transparent;color:#F4F5F3;border-radius:62.4375rem;
