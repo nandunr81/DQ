@@ -187,9 +187,12 @@
   /* ===== Parallax: lines become their own layers so each can move at its own speed ===== */
   .sl{display:inline-block}
 
-  /* ===== Section 3 · Selected work: the stage opens from a line across the middle of the screen ===== */
+  /* ===== Section 3 · Selected work: the stage opens from a vertical line in the centre, over the services content ===== */
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .work{position:relative;background:#fff}
+  .work{position:relative;z-index:2;background:transparent}
+  .work.over{margin-top:-100vh;margin-top:-100svh}
+  /* services fills at least a full screen of white, so nothing from the hero shows above it while the black opens */
+  .svc2{min-height:calc(100vh + var(--overlap));min-height:calc(100svh + var(--overlap))}
   .work-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
   .work-stage{position:absolute;inset:0;background:#0B0B0B;overflow:hidden}
   .work-slide{position:absolute;inset:0;overflow:hidden;background:#0B0B0B}
@@ -821,6 +824,9 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const shut = 'inset(50% 0% 50% 0%)', open = 'inset(0% 0% 0% 0%)';
+    const slit = 'inset(0% 50% 0% 50%)';
+    // the work section slides up under the last screen of services, so the black opens over that content
+    const work = document.querySelector('.work'); work.classList.add('over');
     const slides = gsap.utils.toArray('.work-slide');
     const imgs = slides.map(s => s.querySelector('img'));
     const caps = slides.map(s => s.querySelector('.work-cap'));
@@ -830,8 +836,12 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const tl = gsap.timeline({ defaults: { ease: 'none' },
       scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + innerHeight * (1.2 + slides.length * 1.1), scrub: 1, pin: true, anticipatePin: 1 } });
 
-    // 1 · the black stage splits open from a line across the middle of the screen; the first image settles from a zoom
-    tl.fromTo('.work-stage', { clipPath: shut }, { clipPath: open, duration: 1, ease: 'power3.inOut' })
+    // services holds still while the black opens over it (no gap shows behind it)
+    const unit = () => innerHeight * (1.2 + slides.length * 1.1) / (1.35 * slides.length);
+    ScrollTrigger.create({ trigger: '.svc2', start: 'bottom bottom', end: () => '+=' + unit() * 1.15, pin: true, pinSpacing: false });
+
+    // 1 · a vertical line appears in the centre over the services content and widens to fill the screen; the first image settles from a zoom
+    tl.fromTo('.work-stage', { clipPath: slit }, { clipPath: open, duration: 1, ease: 'power2.inOut' })
       .fromTo(imgs[0], { scale: 1.35 }, { scale: 1, duration: 1.4, ease: 'power2.out' }, 0)
       .to(caps[0], { autoAlpha: 1, y: 0, duration: .35, ease: 'power2.out' }, .75)
       .to({}, { duration: .35 });
