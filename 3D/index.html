@@ -160,7 +160,8 @@
   .svc2-list a:focus-visible,.svc2-all:focus-visible{outline:2px solid #16181B;outline-offset:4px}
   .svc2-all{display:inline-flex;align-items:center;gap:0.75rem;margin-top:clamp(2.25rem,5vh,3.5rem);color:#16181B;text-decoration:none;font-size:1rem;font-weight:400}
   .svc2-all .dot-ic{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#16181B;color:#fff;flex:none}
-  .svc2-lead,.svc2-close{font-size:1.25rem;line-height:1.42}
+  .svc2-lead,.svc2-close{font-size:1.25rem;line-height:1.42;letter-spacing:0.0125rem}
+  @media (max-width:600px){.svc2-lead,.svc2-close{font-size:1.125rem}}  /* ~34 characters per line on phones */
   .svc2-close{margin-top:1.25rem}
   @media (max-width:999px){.svc2-grid{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){.roll span{transition:none}}
