@@ -187,24 +187,27 @@
   /* ===== Parallax: lines become their own layers so each can move at its own speed ===== */
   .sl{display:inline-block}
 
-  /* ===== Section 3 · Selected work: the stage opens from a vertical line in the centre, over the services content ===== */
+  /* ===== Section 3 · Selected work: a black panel opens from a vertical line in the centre, over services; then a horizontal scroll ===== */
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .work{position:relative;z-index:2;background:transparent}
-  .work.over{margin-top:-100vh;margin-top:-100svh}
-  /* services fills at least a full screen of white, so nothing from the hero shows above it while the black opens */
-  .svc2{min-height:calc(100vh + var(--overlap));min-height:calc(100svh + var(--overlap))}
-  .work-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
-  .work-stage{position:absolute;inset:0;background:#0B0B0B;overflow:hidden}
-  .work-slide{position:absolute;inset:0;overflow:hidden;background:#0B0B0B}
-  .work-slide picture,.work-slide img{display:block;width:100%;height:100%}
-  .work-slide img{object-fit:cover;will-change:transform}
-  .work-slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;pointer-events:none;
-    background:linear-gradient(to bottom,rgba(11,11,11,0),rgba(11,11,11,.55) 60%,rgba(11,11,11,.8))}
-  .work-cap{position:absolute;left:0;right:0;bottom:clamp(2rem,7vh,4.5rem);z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;flex-wrap:wrap;color:#F4F5F3}
-  .work-cap h3{margin:0;font-weight:500;font-size:clamp(2rem,4vw,4rem);line-height:1;letter-spacing:-0.02em}
-  .work-cap p{margin:0;display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;text-align:right;font-size:1rem;line-height:1.4;color:#D6DADD}
-  .work-cap p span:first-child{color:#F4F5F3;font-weight:500}
-  @media (max-width:767px){.work-cap p{align-items:flex-start;text-align:left}}
+  .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;pointer-events:none;clip-path:inset(0% 50% 0% 50%);visibility:hidden}
+  /* layers: services (1) < black veil (2) < work content and statement (3); the work section itself stays white under the veil */
+  .work{position:relative;background:#fff;color:#F4F5F3}
+  .work-pin,.stmt-sec{position:relative;z-index:3}
+  .work-pin{height:100vh;height:100svh;overflow:hidden}
+  .work-track{display:flex;align-items:center;height:100%;width:max-content;gap:clamp(1.5rem,4vw,4rem);padding-right:clamp(1.5rem,6vw,6rem);will-change:transform}
+  .work-intro{flex:none;width:100vw;margin-right:calc(-1 * clamp(1.5rem,4vw,4rem));display:flex;align-items:center;justify-content:center}
+  .work-intro h2{margin:0;font-weight:500;font-size:clamp(3rem,9vw,9rem);line-height:1;letter-spacing:-0.03em;white-space:nowrap}
+  .work-card{flex:none;margin:0;width:min(58vw,calc(62vh * 1.6));width:min(58vw,calc(62svh * 1.6))}
+  .work-shot{position:relative;overflow:hidden;aspect-ratio:16/10;background:#1A1A1A;border-radius:0.25rem}
+  .work-shot picture,.work-shot img{display:block;width:100%;height:100%}
+  .work-shot img{object-fit:cover;transform:scale(1.12);will-change:transform}
+  .work-card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.25rem}
+  .work-card h3{margin:0;font-weight:500;font-size:clamp(1.25rem,1.7vw,1.75rem);line-height:1.1;letter-spacing:-0.01em}
+  .work-card p{margin:0;font-size:1rem;line-height:1.4;color:#A9AEB3;text-align:right}
+  @media (max-width:767px){
+    .work-card{width:80vw}
+    .work-card figcaption{flex-direction:column;gap:.375rem}.work-card p{text-align:left;font-size:.9375rem}
+  }
 
   /* ===== Section 4 · Statement: words light up as you scroll ===== */
   .stmt-sec{background:#0B0B0B;color:#F4F5F3;padding-block:clamp(8rem,24vh,15rem)}
@@ -212,7 +215,7 @@
 
   /* without motion: the projects simply stack, full screen each, no pinning */
   @media (prefers-reduced-motion:reduce){
-    .work-pin{height:auto}.work-stage{position:relative}.work-slide{position:relative;height:100vh}
+    .work-veil{display:none}.work-pin{height:auto;overflow-x:auto}.work-track{height:100vh}
   }
 </style>
 </head>
@@ -388,40 +391,46 @@
 </section>
 
 <!-- ===== Section 3 · Selected work (test) ===== -->
+<div class="work-veil" aria-hidden="true"></div>
 <section class="work" id="work" aria-labelledby="work-title">
-  <h2 class="sr-only" id="work-title">Selected work</h2>
   <div class="work-pin">
-    <div class="work-stage">
-      <article class="work-slide" aria-label="Spirit of Sri Lanka, Website design &amp; development">
-        <picture>
-          <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="100vw">
-          <img src="img/sosl-website-1920.jpg" srcset="img/sosl-website-960.jpg 960w, img/sosl-website-1920.jpg 1920w" sizes="100vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="eager" decoding="async">
-        </picture>
-        <div class="work-cap wrap">
-          <h3>Spirit of Sri Lanka</h3>
-          <p><span>Website design &amp; development</span><span>Bespoke private tours for Australian travellers</span></p>
-        </div>
-      </article>
-      <article class="work-slide" aria-label="Menik &amp; Co., Website design &amp; development">
-        <picture>
-          <source type="image/webp" srcset="img/menik-co-website-960.webp 960w, img/menik-co-website-1920.webp 1920w" sizes="100vw">
-          <img src="img/menik-co-website-1920.jpg" srcset="img/menik-co-website-960.jpg 960w, img/menik-co-website-1920.jpg 1920w" sizes="100vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async">
-        </picture>
-        <div class="work-cap wrap">
-          <h3>Menik &amp; Co.</h3>
-          <p><span>Website design &amp; development</span><span>Calibrated Ceylon gemstones, sold wholesale</span></p>
-        </div>
-      </article>
-      <article class="work-slide" aria-label="Spirit of Sri Lanka, Logo &amp; brand identity">
-        <picture>
-          <source type="image/webp" srcset="img/sosl-brand-identity-960.webp 960w, img/sosl-brand-identity-1920.webp 1920w" sizes="100vw">
-          <img src="img/sosl-brand-identity-1920.jpg" srcset="img/sosl-brand-identity-960.jpg 960w, img/sosl-brand-identity-1920.jpg 1920w" sizes="100vw" width="1920" height="1200" alt="Spirit of Sri Lanka billboard showing Sigiriya rock at sunrise with the SOSL logo" loading="lazy" decoding="async">
-        </picture>
-        <div class="work-cap wrap">
-          <h3>Spirit of Sri Lanka</h3>
-          <p><span>Logo &amp; brand identity</span><span>Campaign: modern journeys, rooted stories</span></p>
-        </div>
-      </article>
+    <div class="work-track">
+      <div class="work-intro"><h2 id="work-title">Our Work</h2></div>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="img/sosl-website-1920.jpg" srcset="img/sosl-website-960.jpg 960w, img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="lazy" decoding="async">
+        </picture></div>
+        <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/menik-co-website-960.webp 960w, img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="img/menik-co-website-1920.jpg" srcset="img/menik-co-website-960.jpg 960w, img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async">
+        </picture></div>
+        <figcaption><h3>Menik &amp; Co.</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/sosl-brand-identity-960.webp 960w, img/sosl-brand-identity-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="img/sosl-brand-identity-1920.jpg" srcset="img/sosl-brand-identity-960.jpg 960w, img/sosl-brand-identity-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka billboard showing Sigiriya rock at sunrise with the SOSL logo" loading="lazy" decoding="async">
+        </picture></div>
+        <figcaption><h3>Spirit of Sri Lanka</h3><p>Logo &amp; brand identity</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/menik-co-website-960.webp 960w, img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="img/menik-co-website-1920.jpg" srcset="img/menik-co-website-960.jpg 960w, img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async">
+        </picture></div>
+        <figcaption><h3>Menik &amp; Co.</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="img/sosl-website-1920.jpg" srcset="img/sosl-website-960.jpg 960w, img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="lazy" decoding="async">
+        </picture></div>
+        <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -818,44 +827,30 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
 });
 </script>
 <script>
-// ===== Section 3 + 4 (test): the stage opens from the middle, projects open one over another, statement lights up
+// ===== Section 3 + 4 (test): black opens over services from a vertical line, "Our Work" slides left and the projects follow, statement lights up
 (window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const shut = 'inset(50% 0% 50% 0%)', open = 'inset(0% 0% 0% 0%)';
-    const slit = 'inset(0% 50% 0% 50%)';
-    // the work section slides up under the last screen of services, so the black opens over that content
-    const work = document.querySelector('.work'); work.classList.add('over');
-    const slides = gsap.utils.toArray('.work-slide');
-    const imgs = slides.map(s => s.querySelector('img'));
-    const caps = slides.map(s => s.querySelector('.work-cap'));
-    gsap.set(slides.slice(1), { clipPath: shut });
-    gsap.set(caps, { autoAlpha: 0, y: 30 });
+    // 1 · once services is on screen, a vertical line in the centre widens over it until the screen is black; "Our Work" fades up in the middle
+    const veil = gsap.timeline({ scrollTrigger: { trigger: '#services', start: 'top 20%', endTrigger: '.work', end: 'top top', scrub: true } });
+    veil.fromTo('.work-veil', { clipPath: 'inset(0% 50% 0% 50%)', visibility: 'visible' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power1.inOut' })
+        .fromTo('.work-intro h2', { autoAlpha: 0, scale: .94 }, { autoAlpha: 1, scale: 1, duration: .35, ease: 'power2.out' }, .65);
 
-    const tl = gsap.timeline({ defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + innerHeight * (1.2 + slides.length * 1.1), scrub: 1, pin: true, anticipatePin: 1 } });
+    // 2 · horizontal scroll: the track (title, then the projects) moves left as you scroll down
+    const track = document.querySelector('.work-track');
+    const dist = () => track.scrollWidth - innerWidth;
+    const hz = gsap.to(track, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
 
-    // services holds still while the black opens over it (no gap shows behind it)
-    const unit = () => innerHeight * (1.2 + slides.length * 1.1) / (1.35 * slides.length);
-    ScrollTrigger.create({ trigger: '.svc2', start: 'bottom bottom', end: () => '+=' + unit() * 1.15, pin: true, pinSpacing: false });
+    // each screenshot drifts inside its frame as it passes, for depth
+    gsap.utils.toArray('.work-shot img').forEach(img => {
+      gsap.fromTo(img, { xPercent: -5 }, { xPercent: 5, ease: 'none',
+        scrollTrigger: { trigger: img.closest('.work-card'), containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
+    });
 
-    // 1 · a vertical line appears in the centre over the services content and widens to fill the screen; the first image settles from a zoom
-    tl.fromTo('.work-stage', { clipPath: slit }, { clipPath: open, duration: 1, ease: 'power2.inOut' })
-      .fromTo(imgs[0], { scale: 1.35 }, { scale: 1, duration: 1.4, ease: 'power2.out' }, 0)
-      .to(caps[0], { autoAlpha: 1, y: 0, duration: .35, ease: 'power2.out' }, .75)
-      .to({}, { duration: .35 });
-
-    // 2 · each next project opens from the middle over the last; the one behind sinks back and dims
-    for (let i = 1; i < slides.length; i++) {
-      const at = tl.duration();
-      tl.to(caps[i - 1], { autoAlpha: 0, y: -20, duration: .25 }, at)
-        .to(slides[i], { clipPath: open, duration: 1, ease: 'power3.inOut' }, at)
-        .fromTo(imgs[i], { scale: 1.35 }, { scale: 1, duration: 1.2, ease: 'power2.out' }, at)
-        .to(imgs[i - 1], { scale: .86, opacity: .35, duration: 1, ease: 'power2.inOut' }, at)
-        .to(caps[i], { autoAlpha: 1, y: 0, duration: .35, ease: 'power2.out' }, at + .75)
-        .to({}, { duration: .35 });
-    }
+    // (made after the pin so its position includes the pinned distance) the veil steps aside once the black statement section has taken over the screen
+    ScrollTrigger.create({ trigger: '.stmt-sec', start: 'top top', onEnter: () => gsap.set('.work-veil', { autoAlpha: 0 }), onLeaveBack: () => gsap.set('.work-veil', { autoAlpha: 1 }) });
 
     // 3 · statement: words brighten one by one as it scrolls up
     const words = SplitText.create('#stmt', { type: 'words' }).words;
