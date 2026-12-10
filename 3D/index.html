@@ -155,11 +155,29 @@
   .roll{display:block;overflow:hidden;line-height:1.25;height:1.25em}
   .roll span{display:block;position:relative;transition:transform 380ms var(--ease-in-out)}
   .roll span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:100%}
-  @media (hover:hover) and (pointer:fine){.svc2-list a:hover .roll span,.svc2-all:hover .roll span{transform:translateY(-100%)}}
-  .svc2-list a:focus-visible .roll span,.svc2-all:focus-visible .roll span{transform:translateY(-100%)}
+  @media (hover:hover) and (pointer:fine){.svc2-list a:hover .roll span{transform:translateY(-100%)}}
+  .svc2-list a:focus-visible .roll span{transform:translateY(-100%)}
   .svc2-list a:focus-visible,.svc2-all:focus-visible{outline:2px solid #16181B;outline-offset:4px}
-  .svc2-all{display:inline-flex;align-items:center;gap:0.75rem;margin-top:clamp(2.25rem,5vh,3.5rem);color:#16181B;text-decoration:none;font-size:1rem;font-weight:400}
-  .svc2-all .dot-ic{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#16181B;color:#fff;flex:none}
+  /* Explore services: same tween as Start a project, inverted for the white section. The black fill swells
+     out of the circle into a pill; the label flips from dark to white exactly where the fill passes under it.
+     The pill padding is pulled back with a negative margin so the label stays aligned with the list. */
+  .svc2-all{--ic:2rem;--pr:0.625rem;--cy:0.625rem;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:0.75rem;
+    height:3.25rem;padding:0 var(--pr) 0 1.25rem;margin:clamp(2.25rem,5vh,3.5rem) 0 0 -1.25rem;border-radius:999px;background:#fff;
+    color:#16181B;text-decoration:none;font-size:1rem;font-weight:400;transition:scale 160ms var(--ease-out)}
+  .svc2-all::before{content:"";position:absolute;inset:0;z-index:-1;background:#121212;border-radius:999px;
+    clip-path:inset(var(--cy) var(--pr) var(--cy) calc(100% - var(--pr) - var(--ic)) round calc(var(--ic) / 2));
+    transition:clip-path 320ms var(--ease-in-out)}
+  .svc2-all .lbl{color:#fff;mix-blend-mode:difference}
+  .svc2-all .dot-ic{display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#121212;color:#fff;flex:none;
+    transition:background-color 160ms ease,color 160ms ease}
+  .svc2-all:focus-visible::before{clip-path:inset(0 0 0 0 round 1.625rem)}
+  .svc2-all:focus-visible .dot-ic{background:#fff;color:#121212}
+  @media (hover:hover) and (pointer:fine){
+    .svc2-all:hover::before{clip-path:inset(0 0 0 0 round 1.625rem);transition:clip-path 520ms var(--ease-in-out)}
+    .svc2-all:hover .dot-ic{background:#fff;color:#121212;transition-duration:200ms}
+  }
+  .svc2-all:active{scale:.97}
+  @media (prefers-reduced-motion:reduce){.svc2-all:active{scale:1}}
   .svc2-lead,.svc2-close{font-size:1.25rem;line-height:1.42;letter-spacing:0.0125rem}
   @media (max-width:600px){.svc2-lead,.svc2-close{font-size:1.125rem}}  /* ~34 characters per line on phones */
   .svc2-close{margin-top:1.25rem}
@@ -335,7 +353,7 @@
           <li><a href="#"><span class="roll"><span data-text="Mobile Apps">Mobile Apps</span></span></a></li>
           <li><a href="#"><span class="roll"><span data-text="Logo &amp; Brand Identity">Logo &amp; Brand Identity</span></span></a></li>
       </ul>
-      <a class="svc2-all" href="#"><span class="roll"><span data-text="All services">All services</span></span><span class="dot-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="svc2-all" href="#"><span class="lbl">Explore services</span><span class="dot-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </nav>
   </div>
 </section>
