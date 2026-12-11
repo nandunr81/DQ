@@ -17,7 +17,7 @@
     --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#121212;color:var(--paper);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;height:100%;background:#000000;color:var(--paper);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   .hero{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
 
@@ -597,7 +597,7 @@ const hero = document.getElementById('hero');
 const canvas = document.getElementById('orb');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-renderer.setClearColor(0x121212, 1);
+renderer.setClearColor(0x000000, 1);   // flat black behind the silk (the dark top band shows this)
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
 camera.position.set(0, 2.2, 6.5);
