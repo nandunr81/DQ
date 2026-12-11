@@ -747,5 +747,31 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   ScrollTrigger.refresh();
 });
 </script>
+
+<script>
+// ===== Keep the hero intro copy and the services list on one left edge (two-column layouts, 1000px and up).
+// The copy moves to (or narrows to) the list's left edge.
+(() => {
+  const lede = document.querySelector('.lede'), list = document.querySelector('.svc2-list');
+  if (!lede || !list) return;
+  const col = list.closest('.svc2-grid > *');
+  const xOf = el => window.gsap ? gsap.getProperty(el, 'x') : 0;   // ignore any sideways animation in progress
+  const align = () => {
+    lede.style.marginRight = ''; lede.style.flexBasis = ''; lede.style.maxWidth = '';
+    if (innerWidth < 1000) return;
+    const lr = lede.getBoundingClientRect();
+    const hRight = Math.max(...[...document.querySelectorAll('#headline .hl')].map(e => e.getBoundingClientRect().right));
+    if (lr.left < hRight) return;                                    // the copy sits under the headline here: nothing to line up
+    const listLeft = list.getBoundingClientRect().left - xOf(col);
+    const x = listLeft, contentRight = lr.right, left = lr.left - xOf(lede);
+    if (x - hRight < 24 || contentRight - x < 320) return;           // would crowd the headline: leave as is
+    if (left > x) lede.style.marginRight = (left - x) + 'px';         // copy moves left to the list's edge
+    else if (left < x) { const w = (contentRight - x) + 'px'; lede.style.flexBasis = w; lede.style.maxWidth = w; }   // or narrows from the left
+  };
+  const run = () => { align(); window.ScrollTrigger && ScrollTrigger.refresh(); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(run));
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); });
+})();
+</script>
 </body>
 </html>
