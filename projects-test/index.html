@@ -964,7 +964,7 @@ if (veil) {
     camera.position.set(0, 0, 30);
 
     // particles spread through a long, deep box (the camera travels along it as the projects scroll)
-    const N = small ? 900 : 2200, SPAN = 120;
+    const N = small ? 600 : 1400, SPAN = 120;
     const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), seed = new Float32Array(N), size = new Float32Array(N);
     const palette = ['#FC3224', '#DF111D', '#A7112A', '#FFBD89', '#F4F5F3'].map(c => new THREE.Color(c));
     for (let i = 0; i < N; i++) {
@@ -998,7 +998,7 @@ if (veil) {
           p.y += sin(uTime * .07 + seed * 1.7) * 1.2 + cos(uTime * .03 + seed) * .8;
           vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = size * uPx * (60.0 / -mvPosition.z);
+          gl_PointSize = size * uPx * (50.0 / -mvPosition.z);
           vCol = color; vBig = step(5.0, size) + step(60.0, size);
           vA = .6 + .4 * sin(uTime * (.6 + fract(seed) * .9) + seed * 6.0);   // slow twinkle
           #include <fog_vertex>
@@ -1009,7 +1009,7 @@ if (veil) {
         #include <fog_pars_fragment>
         void main(){
           float d = length(gl_PointCoord - .5);
-          float a = vBig > 1.5 ? pow(smoothstep(.5, .0, d), 2.0) * .14 : vBig > .5 ? smoothstep(.5, .0, d) * .32 : smoothstep(.5, .1, d) * .9;
+          float a = vBig > 1.5 ? pow(smoothstep(.5, .0, d), 2.0) * .07 : vBig > .5 ? smoothstep(.5, .0, d) * .16 : smoothstep(.5, .1, d) * .5;   // kept quiet: a background, not a feature
           gl_FragColor = vec4(vCol, a * vA * uReveal);
           #include <fog_fragment>
         }`
