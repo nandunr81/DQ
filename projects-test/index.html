@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digi Quarters — Design &amp; engineering studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -276,12 +276,10 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     pre.style.setProperty('--diag', L + 'px'); pre.style.setProperty('--ang', (-Math.atan2(H, W)) + 'rad'); }
   geo(); addEventListener('resize', geo);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  function place(){                                   // count and label sit at the centre, either side of the line
-    const nx = H / L, ny = W / L, off = 22;            // unit normal pointing down-right of the line
-    const cx = W / 2 + nx * off, cy = H / 2 + ny * off;
-    const lx = W / 2 - nx * off - labelEl.offsetWidth, ly = H / 2 - ny * off - labelEl.offsetHeight;
-    countEl.style.transform = `translate(${cx}px,${cy}px)`;
-    labelEl.style.transform = `translate(${lx}px,${ly}px)`;
+  function place(){                                   // label and count sit together in the top-left corner, on the site's padding
+    const small = innerWidth < 768, x = small ? 20 : 57.6, y = small ? 32 : 48;   // 1.25rem / 3.6rem across, 2rem / 3rem down (as the nav)
+    labelEl.style.transform = `translate(${x}px,${y}px)`;
+    countEl.style.transform = `translate(${x + labelEl.offsetWidth + 12}px,${y}px)`;
   }
   place(); addEventListener('resize', place);
 
@@ -541,7 +539,8 @@ function playIntro(){
   gsap.set(['#bottombar'], { autoAlpha: 0 });
   gsap.set('#bottombar', { y: 16 });
   gsap.set(letters, { autoAlpha: 0, y: 60 });
-  gsap.set([chars, ledeWords], { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
+  const bbWords = SplitText.create('.bb-group > span', { type: 'words' }).words;   // the services in the bottom bar
+  gsap.set([chars, ledeWords, bbWords], { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
 
   intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
@@ -569,6 +568,7 @@ function playIntro(){
        .to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out' }, 'dock+=1.8')
        .to(ledeWords, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1, stagger: .05, ease: 'power2.out' }, '-=.7')
        .to('#bottombar', { autoAlpha: 1, y: 0, duration: .8 }, '-=.6')
+       .to(bbWords, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1, stagger: .05, ease: 'power2.out' }, '<')
        .add(startGlow, 'dock+=3.2')
 ;
 }
@@ -870,9 +870,11 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     // a thin full-height line in the centre widens left and right to fill the screen; scrolling back up narrows it away
     const c = { v: 0, h: 0 };
     const clip = () => {
-      const t = (innerHeight - 1) / 2 * (1 - c.v), l = (innerWidth - 1) / 2 * (1 - c.h);
-      // hidden until the opening actually starts, so no dot sits on services while you read it
-      gsap.set('.work-veil', { clipPath: `inset(${t}px ${l}px ${t}px ${l}px)`, visibility: c.h > 0.0005 ? 'visible' : 'hidden' });
+      // a slightly leaning line (about 6°, 3.5° on phones) through the centre that widens until it covers the screen
+      const W = innerWidth, H = innerHeight, s = H / 2 * Math.tan((W < 768 ? 3.5 : 6) * Math.PI / 180);   // a gentler lean on tall phone screens
+      const hw = .5 + (W / 2 + s) * c.h, cx = W / 2;
+      gsap.set('.work-veil', { clipPath: `polygon(${cx - hw + s}px 0px, ${cx + hw + s}px 0px, ${cx + hw - s}px ${H}px, ${cx - hw - s}px ${H}px)`,
+        visibility: c.h > 0.0005 ? 'visible' : 'hidden' });   // hidden until the opening starts
     };
     c.v = 1;   // full height from the start: a thin vertical line that only widens
     const opening = window.DQ_OPEN = gsap.timeline({ paused: true, onUpdate: clip })
