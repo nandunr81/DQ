@@ -225,7 +225,7 @@
   /* ===== Section 4 · Statement: words light up as you scroll ===== */
   /* the statement closes the horizontal line, right after the last project; same size as the hero headline */
   .work-end{flex:none;width:100vw;display:flex;align-items:center;justify-content:center;padding-inline:1.25rem}
-  .stmt{margin:0;font-weight:700;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;max-width:15.5em;text-wrap:balance}
+  .stmt{margin:0;font-weight:700;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 19.5));line-height:1.08;letter-spacing:-0.007em;white-space:nowrap}   /* one sentence per line */
 
   /* without motion: the projects simply stack, full screen each, no pinning */
   @media (prefers-reduced-motion:reduce){
@@ -453,7 +453,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
         </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
       </figure>
-      <div class="work-end"><p class="stmt" id="stmt">We build websites people remember. We give brands a sharper sense of self.</p></div>
+      <div class="work-end"><p class="stmt" id="stmt">We build websites people remember.<br> We give brands a sharper sense of self.</p></div>
     </div>
   </div>
 </section>
