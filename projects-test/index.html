@@ -539,8 +539,7 @@ function playIntro(){
   gsap.set(['#bottombar'], { autoAlpha: 0 });
   gsap.set('#bottombar', { y: 16 });
   gsap.set(letters, { autoAlpha: 0, y: 60 });
-  const bbWords = SplitText.create('.bb-group > span', { type: 'words' }).words;   // the services in the bottom bar
-  gsap.set([chars, ledeWords, bbWords], { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
+  gsap.set([chars, ledeWords], { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
 
   intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
@@ -568,7 +567,6 @@ function playIntro(){
        .to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out' }, 'dock+=1.8')
        .to(ledeWords, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1, stagger: .05, ease: 'power2.out' }, '-=.7')
        .to('#bottombar', { autoAlpha: 1, y: 0, duration: .8 }, '-=.6')
-       .to(bbWords, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1, stagger: .05, ease: 'power2.out' }, '<')
        .add(startGlow, 'dock+=3.2')
 ;
 }
@@ -816,7 +814,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 70%', once: true } })
       .from(words, { autoAlpha: 0, filter: 'blur(10px)', y: 10, duration: 1, stagger: .045, ease: 'power2.out' })
       .from('.svc2-body', { autoAlpha: 0, y: 16, duration: .9, stagger: .12, ease: 'power3.out' }, '-=.55')
-      .from('.svc2-list li', { autoAlpha: 0, y: 26, duration: .8, stagger: .07, ease: 'power3.out' }, 0.15)
+      .from('.svc2-list li', { autoAlpha: 0, filter: 'blur(10px)', y: 26, duration: 1, stagger: .07, ease: 'power2.out', clearProps: 'filter' }, 0.15)   // blurs in like the title
       .from('.svc2-all', { autoAlpha: 0, y: 12, duration: .7, ease: 'power3.out' }, '-=.4');
   });
 });
