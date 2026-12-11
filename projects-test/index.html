@@ -851,11 +851,18 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
     //     then the black opens from a dot in the centre, slowly, with the "Work" title already inside it
     const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.6, total = ease + hold + open;
-    // a 1px dot in the centre of the screen that grows outwards in both directions
-    const dot = () => `inset(${(innerHeight - 1) / 2}px ${(innerWidth - 1) / 2}px ${(innerHeight - 1) / 2}px ${(innerWidth - 1) / 2}px)`;
-    const opening = gsap.fromTo('.work-veil', { clipPath: dot, visibility: 'visible' },
-      { clipPath: 'inset(0px 0px 0px 0px)', ease: 'sine.inOut', paused: true });
-    ScrollTrigger.addEventListener('refreshInit', () => { const p = opening.progress(); opening.invalidate().progress(p); });
+    // a 1px dot in the centre of the screen: it first grows into a vertical line (top to bottom), then widens to fill the screen.
+    // Scrolling back up plays it in reverse: it narrows to the line, then shrinks back to the dot.
+    const c = { v: 0, h: 0 };
+    const clip = () => {
+      const t = (innerHeight - 1) / 2 * (1 - c.v), l = (innerWidth - 1) / 2 * (1 - c.h);
+      gsap.set('.work-veil', { clipPath: `inset(${t}px ${l}px ${t}px ${l}px)`, visibility: 'visible' });
+    };
+    const opening = gsap.timeline({ paused: true, onUpdate: clip })
+      .fromTo(c, { v: 0 }, { v: 1, duration: .45, ease: 'sine.inOut' })
+      .fromTo(c, { h: 0 }, { h: 1, duration: .55, ease: 'sine.inOut' });
+    clip();
+    ScrollTrigger.addEventListener('refresh', clip);
     let seek;
     const stay = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: '.top-stack', anticipatePin: 1,
       // the opening (and closing, on the way back up) trails the scroll a little, so it always moves softly
