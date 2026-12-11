@@ -188,6 +188,53 @@
   @media (prefers-reduced-motion:reduce){.roll span{transition:none}}
   /* ===== Parallax: lines become their own layers so each can move at its own speed ===== */
   .sl{display:inline-block}
+
+  /* ===== Section 3 · Selected work: a black panel opens from a vertical line in the centre, over services; then a horizontal scroll ===== */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  /* services is at least a full screen of white, so no gap shows under it while it is held in place */
+  /* the list drifts right as it fades out; keep that from widening the page (no sideways scrollbar) */
+  .svc2{overflow-x:clip}
+  .svc2{min-height:calc(100vh + var(--overlap));min-height:calc(100svh + var(--overlap))}
+  .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;color:#F4F5F3;pointer-events:none;clip-path:inset(0% 50% 0% 50%);visibility:hidden;display:flex;align-items:center;justify-content:center}
+  /* "Our Work" title + line: same sizes as the hero headline and lede; one copy sits in the black panel, the other starts the horizontal track */
+  .work-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .work-veil > .work-head{position:relative;z-index:1}
+  .work-head{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding-inline:1.25rem}
+  .work-head h2,.work-head .h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;white-space:nowrap}
+  .work-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;white-space:nowrap}
+  @media (max-width:767px){.work-head p{white-space:normal;max-width:20rem}}
+  .work-intro .work-head{visibility:hidden}
+  .work-intro.on .work-head{visibility:visible}
+  /* layers: services (1) < black veil (2) < work content and statement (3); the work section itself stays white under the veil */
+  .work{position:relative;background:transparent;color:#F4F5F3}
+  .work-pin{position:relative;z-index:3}
+  .work-pin{height:100vh;height:100svh;overflow:hidden}
+  .work-track{display:flex;align-items:center;height:100%;width:max-content;gap:clamp(1.5rem,4vw,4rem);will-change:transform}
+  .work-intro{flex:none;width:100vw;margin-right:calc(-1 * clamp(1.5rem,4vw,4rem));display:flex;align-items:center;justify-content:center}
+  .work-card{flex:none;margin:0;width:min(58vw,calc(62vh * 1.6));width:min(58vw,calc(62svh * 1.6))}
+  /* the whole screenshot shows, on a white mount; it drifts a little inside the white border */
+  .work-shot{position:relative;overflow:hidden;background:#fff;border-radius:0.25rem;padding:clamp(0.75rem,2vw,1.75rem)}
+  .work-shot picture,.work-shot img{display:block;width:100%;height:auto}
+  .work-shot picture{aspect-ratio:16/10;will-change:transform}
+  .work-dim{position:absolute;inset:0;background:#0B0B0B;opacity:.6;pointer-events:none}
+  .work-card{will-change:transform}.work-card figcaption{will-change:transform}
+  .work-card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.25rem}
+  .work-card h3{margin:0;font-weight:500;font-size:clamp(1.25rem,1.7vw,1.75rem);line-height:1.1;letter-spacing:-0.01em}
+  .work-card p{margin:0;font-size:1rem;line-height:1.4;color:#A9AEB3;text-align:right}
+  @media (max-width:767px){
+    .work-card{width:80vw}
+    .work-card figcaption{flex-direction:column;gap:.375rem}.work-card p{text-align:left;font-size:.9375rem}
+  }
+
+  /* ===== Section 4 · Statement: words light up as you scroll ===== */
+  /* the statement closes the horizontal line, right after the last project; same size as the hero headline */
+  .work-end{flex:none;width:100vw;display:flex;align-items:center;justify-content:center;padding-inline:1.25rem}
+  .stmt{margin:0;font-weight:600;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 19.5));line-height:1.08;letter-spacing:-0.007em;white-space:nowrap}   /* one sentence per line */
+
+  /* without motion: the projects simply stack, full screen each, no pinning */
+  @media (prefers-reduced-motion:reduce){
+    .work-veil{display:none}.work-pin{height:auto;overflow-x:auto}.work-track{height:100vh}
+  }
 </style>
 </head>
 <body>
@@ -196,6 +243,11 @@
   <div class="pl-count" id="plCount">0%</div>
   <div class="pl-label" id="plLabel">Loading</div>
 </div>
+<script>
+// (test page) where services comes to rest: centred on screen, or bottom-aligned when it is taller than the screen (phones)
+window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = document.querySelector('.svc2-grid'); const o = n => (n >= 0 ? '-=' : '+=') + Math.abs(n);
+  return g && g.offsetHeight > innerHeight * .8 ? 'bottom bottom' + o(48 + off) : 'center center' + o(off); };
+</script>
 <script>
 /* Preloader: tracks what the hero really needs, then hands over to the intro.
    Progress only moves when a task finishes; the counter eases towards it so it never jumps. */
@@ -278,6 +330,7 @@
   setTimeout(() => Object.keys(tasks).forEach(k => DQ_PRELOAD(k)), 8000);
 })();
 </script>
+<div class="top-stack"><!-- (test page) hero + services, held together while services rests in the middle -->
 <section class="hero" id="hero">
   <canvas id="orb" aria-hidden="true"></canvas>
 
@@ -296,7 +349,7 @@
       </svg>
     </a>
     <div class="navbar" id="navbar">
-      <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#"><span class="clip"><span data-text="Process">Process</span></span></a><a href="#"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#"><span class="clip"><span data-text="About">About</span></span></a>
+      <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#"><span class="clip"><span data-text="Process">Process</span></span></a><a href="#work"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#"><span class="clip"><span data-text="About">About</span></span></a>
     </div>
     <a class="navcta" href="#"><span>Start a project</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </nav>
@@ -312,7 +365,6 @@
     <div class="bottombar" id="bottombar">
       <div class="bb-group" aria-label="Our services"><span>Web Design &amp; Development</span><span>E-commerce Stores</span><span>Mobile Apps</span><span>Logo &amp; Brand Identity</span></div>
       <a class="scrollcue bb-right" href="#services" aria-label="Scroll down to services">
-        <span>Scroll</span>
         <svg class="cue" width="14" height="34" viewBox="0 0 14 34" fill="none" aria-hidden="true">
           <path class="cue-line" d="M7 1V32" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
           <path class="cue-head" d="M1.5 26.5L7 32l5.5-5.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -360,6 +412,55 @@
     </nav>
   </div>
 </section>
+
+</div>
+
+<!-- ===== Section 3 · Selected work (test) ===== -->
+<div class="work-veil" aria-hidden="true"><div class="work-head"><p class="h2">Our Work</p><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="work-pin">
+    <div class="work-track">
+      <div class="work-intro"><div class="work-head"><h2 id="work-title">Our Work</h2><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="img/sosl-website-1920.jpg" srcset="img/sosl-website-960.jpg 960w, img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="lazy" decoding="async">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/menik-co-website-960.webp 960w, img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="img/menik-co-website-1920.jpg" srcset="img/menik-co-website-960.jpg 960w, img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Menik &amp; Co.</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/sosl-brand-identity-960.webp 960w, img/sosl-brand-identity-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="img/sosl-brand-identity-1920.jpg" srcset="img/sosl-brand-identity-960.jpg 960w, img/sosl-brand-identity-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka billboard showing Sigiriya rock at sunrise with the SOSL logo" loading="lazy" decoding="async">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Spirit of Sri Lanka</h3><p>Logo &amp; brand identity</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/menik-co-website-960.webp 960w, img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="img/menik-co-website-1920.jpg" srcset="img/menik-co-website-960.jpg 960w, img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Menik &amp; Co.</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="img/sosl-website-1920.jpg" srcset="img/sosl-website-960.jpg 960w, img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="lazy" decoding="async">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <div class="work-end"><p class="stmt" id="stmt">We build websites people remember.<br> We give brands a sharper sense of self.</p></div>
+    </div>
+  </div>
+</section>
+
 
 
 
@@ -671,7 +772,16 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lenis = null;
   if (window.Lenis && !reduce) {
-    lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.9, touchMultiplier: 1.3, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.9, touchMultiplier: 1.3, smoothWheel: true,
+      // (test page) a trackpad sends a fast stream of small steps and races through the projects; slow it there only
+      virtualScroll: d => {
+        const e = d.event;
+        if (window.DQ_IN_WORK && e.type === 'wheel') {
+          const pad = e.wheelDeltaY ? Math.abs(e.wheelDeltaY) === Math.abs(e.deltaY) * 3 : (e.deltaMode === 0 && !Number.isInteger(e.deltaY));
+          if (pad) { d.deltaY *= 0.45; d.deltaX *= 0.45; }
+        }
+        return true;
+      } });
     window.lenis = lenis;
     lenis.stop();                                   // held still while the preloader plays
     if (window.gsap && window.ScrollTrigger) {
@@ -730,22 +840,215 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
 
     // services: each column is one deep layer that drifts through the section; inside it, lines get small
     // extra offsets of their own, so they breathe without ever running into each other
+    // (test page) the layers settle into place exactly when services comes to rest in the middle of the screen
     const sec = document.getElementById('services');
-    const secST = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
+    const grid = sec.querySelector('.svc2-grid');
+    const secST = { trigger: grid, start: 'top bottom', end: window.DQ_SVC_HOLD(.25), scrub: true };   // ends where services comes to rest
     const [left, right] = sec.querySelectorAll('.svc2-grid > *');
-    gsap.fromTo(left,  { y: 90 * k },  { y: -90 * k,  ease: 'none', scrollTrigger: secST });
-    gsap.fromTo(right, { y: 150 * k }, { y: -150 * k, ease: 'none', scrollTrigger: secST });   // the list sits a layer closer
+    gsap.fromTo(left,  { y: 90 * k },  { y: 0, ease: 'power1.out', scrollTrigger: secST });
+    gsap.fromTo(right, { y: 150 * k }, { y: 0, ease: 'power1.out', scrollTrigger: secST });   // the list sits a layer closer
     gsap.utils.toArray('#services-title .sl').forEach((el, i) => {
-      const d = i * 12 * k;
-      gsap.fromTo(el, { y: d }, { y: -d, ease: 'none', scrollTrigger: secST });
+      gsap.fromTo(el, { y: i * 12 * k }, { y: 0, ease: 'power1.out', scrollTrigger: secST });
     });
     gsap.utils.toArray('.svc2-list li > a').forEach((el, i) => {
-      const d = i * 10 * k;
-      gsap.fromTo(el, { y: d }, { y: -d, ease: 'none', scrollTrigger: secST });
+      gsap.fromTo(el, { y: i * 10 * k }, { y: 0, ease: 'power1.out', scrollTrigger: secST });
     });
   });
   ScrollTrigger.refresh();
 });
+</script>
+<script>
+// ===== Section 3 + 4 (test): black opens over services from a vertical line, "Our Work" slides left and the projects follow, statement lights up
+(window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
+    //     then the black opens from a dot in the centre, slowly, with the "Work" title already inside it
+    const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.6, total = ease + hold + open;
+    // a thin full-height line in the centre widens left and right to fill the screen; scrolling back up narrows it away
+    const c = { v: 0, h: 0 };
+    const clip = () => {
+      const t = (innerHeight - 1) / 2 * (1 - c.v), l = (innerWidth - 1) / 2 * (1 - c.h);
+      // hidden until the opening actually starts, so no dot sits on services while you read it
+      gsap.set('.work-veil', { clipPath: `inset(${t}px ${l}px ${t}px ${l}px)`, visibility: c.h > 0.0005 ? 'visible' : 'hidden' });
+    };
+    c.v = 1;   // full height from the start: a thin vertical line that only widens
+    const opening = window.DQ_OPEN = gsap.timeline({ paused: true, onUpdate: clip })
+      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'sine.inOut' })
+      // as the black widens, the services copy slowly blurs and fades (like the headline's entrance, in reverse), each column easing outwards: left to the left, right to the right
+      .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => -Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0)
+      .fromTo('.svc2-grid > :last-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0);
+    clip();
+    ScrollTrigger.addEventListener('refresh', clip);
+    let seek;
+    const stay = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: '.top-stack', anticipatePin: 1,
+      // the opening (and closing, on the way back up) trails the scroll a little, so it always moves softly
+      onUpdate: self => {
+        const p = gsap.utils.clamp(0, 1, (self.progress * total - ease - hold) / open);
+        seek && seek.kill(); seek = gsap.to(opening, { progress: p, duration: 1.1, ease: 'power3.out' });
+      } } });
+    // hero and services keep moving at scroll speed, then slow to rest together; then everything holds
+    stay.to(['.hero', '.svc2'], { y: -ease / 2, duration: ease, ease: 'power1.out' }, 0)
+        .to({}, { duration: hold + open });
+
+    // the work section is lifted so it reaches the top of the screen exactly as the black finishes opening
+    const workEl = document.querySelector('.work');
+    const lift = () => {
+      const svc = document.querySelector('.svc2'), g = document.querySelector('.svc2-grid');
+      workEl.style.marginTop = '0px';
+      const sb = svc.offsetTop + svc.offsetHeight, gt = svc.offsetTop + g.offsetTop, gh = g.offsetHeight;
+      const below = gh > innerHeight * .8 ? sb - (gt + gh) + innerHeight - 48 : sb - (gt + gh / 2) + innerHeight / 2;   // svc2 bottom, measured from the top of the screen, when services rests
+      workEl.style.marginTop = -(below + ease / 2) + 'px';   // + the distance services eased up while coming to rest
+    };
+    lift(); ScrollTrigger.addEventListener('refreshInit', lift);
+
+    // 2 · horizontal scroll: "Work", the projects, then the statement, in one line; a little faster than the scroll so the projects come in sooner
+    const track = document.querySelector('.work-track');
+    const dist = () => track.scrollWidth - innerWidth;
+    const hz = window.DQ_HZ = gsap.to(track, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist() * .65, scrub: true, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
+
+    // the title in the black panel hands over to the identical one at the start of the track (same spot, so it never jumps)
+    ScrollTrigger.create({ trigger: '.work-pin', start: 'top top', onEnter: () => swap(true), onLeaveBack: () => swap(false) });
+    ScrollTrigger.create({ trigger: '.work-pin', start: 'top top', end: () => hz.scrollTrigger.end, onToggle: self => { window.DQ_IN_WORK = self.isActive; } });
+    function swap(on) { document.querySelector('.work-intro').classList.toggle('on', on); gsap.set('.work-veil .work-head', { autoAlpha: on ? 0 : 1 }); }
+
+    // depth: each project grows as it reaches the middle and shrinks as it leaves (always on the same line), brightens in the
+    // middle, its screenshot drifts the other way inside the frame, and its caption trails behind
+    gsap.utils.toArray('.work-card').forEach(card => {
+      const st = { trigger: card, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true };
+      gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
+        .fromTo(card, { scale: .8 }, { scale: 1, duration: 1 }).to(card, { scale: .8, duration: 1 })
+        .fromTo(card.querySelector('.work-dim'), { opacity: .65 }, { opacity: 0, duration: 1 }, 0).to(card.querySelector('.work-dim'), { opacity: .65, duration: 1 }, 1)
+        .fromTo(card.querySelector('picture'), { xPercent: -2.5 }, { xPercent: 2.5, duration: 2, ease: 'none' }, 0)
+        .fromTo(card.querySelector('figcaption'), { x: 80 }, { x: -80, duration: 2, ease: 'none' }, 0);
+    });
+
+
+    // 3 · statement: arrives straight after the last project; its words brighten one by one as it slides in
+    //     it appears the way the hero headline does: letter by letter, from blurred to sharp, rising slightly
+    const chars = SplitText.create('#stmt', { type: 'words,chars' }).chars;
+    gsap.set(chars, { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
+    const stmtIn = gsap.to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out', paused: true });
+    ScrollTrigger.create({ trigger: '.work-end', containerAnimation: hz, start: 'left 60%',
+      onEnter: () => stmtIn.play(), onLeaveBack: () => stmtIn.reverse() });
+  });
+  ScrollTrigger.refresh();
+});
+</script>
+
+<!-- ===== Work section background (test): a deep field of glowing particles in the brand reds, drifting slowly;
+     it moves with the horizontal scroll, near ones faster than far ones, so the projects sit in a space with depth ===== -->
+<script type="module">
+import * as THREE from 'three';
+const veil = document.querySelector('.work-veil');
+if (veil) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = innerWidth < 768;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'work-bg'; canvas.setAttribute('aria-hidden', 'true');
+  veil.prepend(canvas);
+
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'low-power' }); }
+  catch (e) { canvas.remove(); }
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setClearColor(0x0B0B0B, 1);
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0B0B0B, 0.018);
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
+    camera.position.set(0, 0, 30);
+
+    // particles spread through a long, deep box (the camera travels along it as the projects scroll)
+    const N = small ? 420 : 950, SPAN = 120;
+    const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), seed = new Float32Array(N), size = new Float32Array(N);
+    const palette = ['#FC3224', '#DF111D', '#A7112A', '#FFBD89', '#F4F5F3'].map(c => new THREE.Color(c));
+    for (let i = 0; i < N; i++) {
+      pos[i * 3]     = (Math.random() - .5) * (SPAN + 60);
+      pos[i * 3 + 1] = (Math.random() - .5) * 46;
+      pos[i * 3 + 2] = -Math.random() * 70 + 12;             // from just in front of the projects to far behind them
+      const r = Math.random(), c = palette[r < .34 ? 0 : r < .58 ? 1 : r < .74 ? 2 : r < .9 ? 3 : 4];
+      col.set([c.r, c.g, c.b], i * 3);
+      seed[i] = Math.random() * 100;
+      const r2 = Math.random();
+      size[i] = r2 < .012 ? 70 + Math.random() * 90 : r2 < .08 ? 8 + Math.random() * 14 : 1.2 + Math.random() * 2.6;   // a few wide red glows, some soft bokeh, mostly fine dust
+      if (r2 < .012) { const g = palette[Math.random() < .6 ? 1 : 2]; col.set([g.r, g.g, g.b], i * 3); }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
+    geo.setAttribute('size', new THREE.BufferAttribute(size, 1));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true,
+      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uReveal: { value: 0 },
+                  fogColor: { value: scene.fog.color }, fogDensity: { value: scene.fog.density } },
+      vertexShader: `
+        attribute float seed; attribute float size; attribute vec3 color;
+        uniform float uTime; uniform float uPx;
+        varying vec3 vCol; varying float vA; varying float vBig;
+        #include <fog_pars_vertex>
+        void main(){
+          vec3 p = position;
+          p.x += sin(uTime * .05 + seed) * 1.6;
+          p.y += sin(uTime * .07 + seed * 1.7) * 1.2 + cos(uTime * .03 + seed) * .8;
+          vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mvPosition;
+          gl_PointSize = size * uPx * (60.0 / -mvPosition.z);
+          vCol = color; vBig = step(5.0, size) + step(60.0, size);
+          vA = .6 + .4 * sin(uTime * (.6 + fract(seed) * .9) + seed * 6.0);   // slow twinkle
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `
+        uniform float uReveal;
+        varying vec3 vCol; varying float vA; varying float vBig;
+        #include <fog_pars_fragment>
+        void main(){
+          float d = length(gl_PointCoord - .5);
+          float a = vBig > 1.5 ? pow(smoothstep(.5, .0, d), 2.0) * .1 : vBig > .5 ? smoothstep(.5, .0, d) * .22 : smoothstep(.5, .1, d) * .6;   // kept quiet: a background, not a feature
+          gl_FragColor = vec4(vCol, a * vA * uReveal);
+          #include <fog_fragment>
+        }`
+    });
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
+
+    const resize = () => {
+      const w = innerWidth, h = innerHeight;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    };
+    resize(); addEventListener('resize', resize);
+
+    // the pointer nudges the camera a little, for a sense of looking into the space
+    const mouse = { x: 0, y: 0 };
+    addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; }, { passive: true });
+
+    const clock = new THREE.Clock();
+    let camX = 0, camZ = 30, t = 0;
+    const frame = () => {
+      const visible = veil.style.visibility === 'visible' && getComputedStyle(veil).opacity !== '0';
+      if (visible && !document.hidden) {
+        const dt = Math.min(clock.getDelta(), .05);
+        if (!reduce) t += dt;
+        const hp = window.DQ_HZ ? window.DQ_HZ.progress() : 0;        // horizontal scroll progress
+        const op = window.DQ_OPEN ? window.DQ_OPEN.progress() : 1;    // opening progress
+        const tx = hp * SPAN * .55, tz = 30 - op * 6;                  // travel sideways with the projects; ease in as it opens
+        camX += (tx - camX) * .08; camZ += (tz - camZ) * .12;   // zoom-in follows the opening a bit faster
+        camera.position.x = camX + mouse.x * 2.2;
+        camera.position.y = -mouse.y * 1.4;
+        camera.position.z = camZ;
+        camera.lookAt(camX, 0, -20);
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uReveal.value = Math.min(1, op * 1.4);
+        renderer.render(scene, camera);
+      } else clock.getDelta();
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+}
 </script>
 
 <script>
