@@ -873,9 +873,9 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     c.v = 1;   // full height from the start: a thin vertical line that only widens
     const opening = gsap.timeline({ paused: true, onUpdate: clip })
       .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'sine.inOut' })
-      // as the black widens, the services copy slowly fades, each column easing outwards: left to the left, right to the right
-      .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1 }, { x: () => -Math.min(80, innerWidth * .06), autoAlpha: 0, duration: .9, ease: 'sine.inOut', immediateRender: false }, 0)
-      .fromTo('.svc2-grid > :last-child', { x: 0, autoAlpha: 1 }, { x: () => Math.min(80, innerWidth * .06), autoAlpha: 0, duration: .9, ease: 'sine.inOut', immediateRender: false }, 0);
+      // as the black widens, the services copy slowly blurs and fades (like the headline's entrance, in reverse), each column easing outwards: left to the left, right to the right
+      .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => -Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0)
+      .fromTo('.svc2-grid > :last-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0);
     clip();
     ScrollTrigger.addEventListener('refresh', clip);
     let seek;
