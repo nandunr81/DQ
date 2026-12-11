@@ -200,10 +200,10 @@
   .work-intro .work-head{visibility:hidden}
   .work-intro.on .work-head{visibility:visible}
   /* layers: services (1) < black veil (2) < work content and statement (3); the work section itself stays white under the veil */
-  .work{position:relative;background:#fff;color:#F4F5F3}
-  .work-pin,.stmt-sec{position:relative;z-index:3}
+  .work{position:relative;background:transparent;color:#F4F5F3}
+  .work-pin{position:relative;z-index:3}
   .work-pin{height:100vh;height:100svh;overflow:hidden}
-  .work-track{display:flex;align-items:center;height:100%;width:max-content;gap:clamp(1.5rem,4vw,4rem);padding-right:clamp(1.5rem,6vw,6rem);will-change:transform}
+  .work-track{display:flex;align-items:center;height:100%;width:max-content;gap:clamp(1.5rem,4vw,4rem);will-change:transform}
   .work-intro{flex:none;width:100vw;margin-right:calc(-1 * clamp(1.5rem,4vw,4rem));display:flex;align-items:center;justify-content:center}
   .work-card{flex:none;margin:0;width:min(58vw,calc(62vh * 1.6));width:min(58vw,calc(62svh * 1.6))}
   .work-shot{position:relative;overflow:hidden;aspect-ratio:16/10;background:#1A1A1A;border-radius:0.25rem}
@@ -220,8 +220,9 @@
   }
 
   /* ===== Section 4 · Statement: words light up as you scroll ===== */
-  .stmt-sec{background:#0B0B0B;color:#F4F5F3;padding-block:clamp(8rem,24vh,15rem)}
-  .stmt{margin:0;font-weight:500;font-size:clamp(2rem,4.4vw,4.5rem);line-height:1.08;letter-spacing:-0.02em;max-width:20em;text-wrap:balance}
+  /* the statement closes the horizontal line, right after the last project; same size as the hero headline */
+  .work-end{flex:none;width:100vw;display:flex;align-items:center;justify-content:center;padding-inline:1.25rem}
+  .stmt{margin:0;font-weight:500;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;max-width:18em;text-wrap:balance}
 
   /* without motion: the projects simply stack, full screen each, no pinning */
   @media (prefers-reduced-motion:reduce){
@@ -449,14 +450,11 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
         </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
       </figure>
+      <div class="work-end"><p class="stmt" id="stmt">We build websites people remember. We give brands a sharper sense of self.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ===== Section 4 · Statement (test) ===== -->
-<section class="stmt-sec" aria-label="What we believe">
-  <p class="stmt wrap" id="stmt">We build websites people remember. We give brands a sharper sense of self.</p>
-</section>
 
 
 
@@ -851,10 +849,13 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
-    //     then the black opens from a vertical line in the centre, slowly, with the "Work" title already inside it
+    //     then the black opens from a dot in the centre, slowly, with the "Work" title already inside it
     const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.6, total = ease + hold + open;
-    const opening = gsap.fromTo('.work-veil', { clipPath: 'inset(0% 50% 0% 50%)', visibility: 'visible' },
-      { clipPath: 'inset(0% 0% 0% 0%)', ease: 'sine.inOut', paused: true });
+    // a 1px dot in the centre of the screen that grows outwards in both directions
+    const dot = () => `inset(${(innerHeight - 1) / 2}px ${(innerWidth - 1) / 2}px ${(innerHeight - 1) / 2}px ${(innerWidth - 1) / 2}px)`;
+    const opening = gsap.fromTo('.work-veil', { clipPath: dot, visibility: 'visible' },
+      { clipPath: 'inset(0px 0px 0px 0px)', ease: 'sine.inOut', paused: true });
+    ScrollTrigger.addEventListener('refreshInit', () => { const p = opening.progress(); opening.invalidate().progress(p); });
     let seek;
     const stay = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: '.top-stack', anticipatePin: 1,
       // the opening (and closing, on the way back up) trails the scroll a little, so it always moves softly
@@ -866,11 +867,22 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     stay.to(['.hero', '.svc2'], { y: -ease / 2, duration: ease, ease: 'power1.out' }, 0)
         .to({}, { duration: hold + open });
 
-    // 2 · horizontal scroll: "Work", then the projects, travel left in one line and leave the screen before the statement arrives
+    // the work section is lifted so it reaches the top of the screen exactly as the black finishes opening
+    const workEl = document.querySelector('.work');
+    const lift = () => {
+      const svc = document.querySelector('.svc2'), g = document.querySelector('.svc2-grid');
+      workEl.style.marginTop = '0px';
+      const sb = svc.offsetTop + svc.offsetHeight, gt = svc.offsetTop + g.offsetTop, gh = g.offsetHeight;
+      const below = gh > innerHeight * .8 ? sb - (gt + gh) + innerHeight - 48 : sb - (gt + gh / 2) + innerHeight / 2;   // svc2 bottom, measured from the top of the screen, when services rests
+      workEl.style.marginTop = -(below + ease / 2) + 'px';   // + the distance services eased up while coming to rest
+    };
+    lift(); ScrollTrigger.addEventListener('refreshInit', lift);
+
+    // 2 · horizontal scroll: "Work", the projects, then the statement, in one line; a little faster than the scroll so the projects come in sooner
     const track = document.querySelector('.work-track');
-    const dist = () => track.scrollWidth;
+    const dist = () => track.scrollWidth - innerWidth;
     const hz = gsap.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist(), scrub: true, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
+      scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist() * .65, scrub: true, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
 
     // the title in the black panel hands over to the identical one at the start of the track (same spot, so it never jumps)
     ScrollTrigger.create({ trigger: '.work-pin', start: 'top top', onEnter: () => swap(true), onLeaveBack: () => swap(false) });
@@ -887,13 +899,11 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
         .fromTo(card.querySelector('figcaption'), { x: 80 }, { x: -80, duration: 2, ease: 'none' }, 0);
     });
 
-    // (made after the pin so its position includes the pinned distance) the panel steps aside once the black statement section has the screen
-    ScrollTrigger.create({ trigger: '.stmt-sec', start: 'top top', onEnter: () => gsap.set('.work-veil', { autoAlpha: 0 }), onLeaveBack: () => gsap.set('.work-veil', { autoAlpha: 1 }) });
 
-    // 3 · statement: words brighten one by one as it scrolls up
+    // 3 · statement: arrives straight after the last project; its words brighten one by one as it slides in
     const words = SplitText.create('#stmt', { type: 'words' }).words;
     gsap.fromTo(words, { opacity: .16 }, { opacity: 1, stagger: .12, ease: 'none',
-      scrollTrigger: { trigger: '#stmt', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+      scrollTrigger: { trigger: '.work-end', containerAnimation: hz, start: 'left 80%', end: 'right right', scrub: true } });
   });
   ScrollTrigger.refresh();
 });
