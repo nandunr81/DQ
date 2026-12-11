@@ -1037,7 +1037,7 @@ if (veil) {
         const hp = window.DQ_HZ ? window.DQ_HZ.progress() : 0;        // horizontal scroll progress
         const op = window.DQ_OPEN ? window.DQ_OPEN.progress() : 1;    // opening progress
         const tx = hp * SPAN * .55, tz = 30 - op * 6;                  // travel sideways with the projects; ease in as it opens
-        camX += (tx - camX) * .08; camZ += (tz - camZ) * .06;
+        camX += (tx - camX) * .08; camZ += (tz - camZ) * .12;   // zoom-in follows the opening a bit faster
         camera.position.x = camX + mouse.x * 2.2;
         camera.position.y = -mouse.y * 1.4;
         camera.position.z = camZ;
