@@ -914,11 +914,6 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     ScrollTrigger.create({ trigger: '.work-pin', start: 'top top', end: () => hz.scrollTrigger.end, onToggle: self => { window.DQ_IN_WORK = self.isActive; } });
     function swap(on) { document.querySelector('.work-intro').classList.toggle('on', on); gsap.set('.work-veil .work-head', { autoAlpha: on ? 0 : 1 }); }
 
-    // depth for the heading as it leaves: "OUR WORK" pulls ahead slightly, its line lags slightly (both start exactly in place)
-    const introST = { trigger: '.work-intro', containerAnimation: hz, start: 'left left', end: 'right left', scrub: true };
-    gsap.fromTo('.work-intro h2', { x: 0 }, { x: () => -innerWidth * .06, ease: 'none', scrollTrigger: introST });
-    gsap.fromTo('.work-intro .work-head p', { x: 0 }, { x: () => innerWidth * .05, ease: 'none', scrollTrigger: { ...introST } });
-
     // depth: each project grows as it reaches the middle and shrinks as it leaves (always on the same line), brightens in the
     // middle, its screenshot drifts the other way inside the frame, and its caption trails behind
     gsap.utils.toArray('.work-card').forEach(card => {
