@@ -831,8 +831,8 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     // closest layer: one solid block that lifts fastest and recedes a touch, so it feels like it passes the viewer
     gsap.fromTo('#orb', { yPercent: 0, scale: 1 }, { yPercent: 34, scale: 1.14, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: heroST });
     // headline + body text travel together as one layer; the separator line, services and Scroll as another
-    gsap.fromTo('.herorow', { y: 0, scale: 1, autoAlpha: 1 },
-      { y: -300 * k, scale: .94, autoAlpha: .15, transformOrigin: '0% 100%', ease: 'none', scrollTrigger: heroST });
+    gsap.fromTo('.herorow', { y: 0, autoAlpha: 1 },
+      { y: -300 * k, autoAlpha: .15, ease: 'none', scrollTrigger: heroST });   // straight up only, no sideways drift
     gsap.fromTo('.bb-wrap', { y: 0 }, { y: -90 * k, ease: 'none', scrollTrigger: heroST });
 
     // services: each column is one deep layer that drifts through the section; inside it, lines get small
