@@ -192,6 +192,8 @@
   /* ===== Section 3 · Selected work: a black panel opens from a vertical line in the centre, over services; then a horizontal scroll ===== */
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   /* services is at least a full screen of white, so no gap shows under it while it is held in place */
+  /* the list drifts right as it fades out; keep that from widening the page (no sideways scrollbar) */
+  .svc2{overflow-x:clip}
   .svc2{min-height:calc(100vh + var(--overlap));min-height:calc(100svh + var(--overlap))}
   .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;color:#F4F5F3;pointer-events:none;clip-path:inset(0% 50% 0% 50%);visibility:hidden;display:flex;align-items:center;justify-content:center}
   /* "Our Work" title + line: same sizes as the hero headline and lede; one copy sits in the black panel, the other starts the horizontal track */
