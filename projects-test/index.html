@@ -198,6 +198,8 @@
   .svc2{min-height:calc(100vh + var(--overlap));min-height:calc(100svh + var(--overlap))}
   .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;color:#F4F5F3;pointer-events:none;clip-path:inset(0% 50% 0% 50%);visibility:hidden;display:flex;align-items:center;justify-content:center}
   /* "Our Work" title + line: same sizes as the hero headline and lede; one copy sits in the black panel, the other starts the horizontal track */
+  .work-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .work-veil > .work-head{position:relative;z-index:1}
   .work-head{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding-inline:1.25rem}
   .work-head h2,.work-head .h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;white-space:nowrap}
   .work-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;white-space:nowrap}
@@ -874,7 +876,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
       gsap.set('.work-veil', { clipPath: `inset(${t}px ${l}px ${t}px ${l}px)`, visibility: c.h > 0.0005 ? 'visible' : 'hidden' });
     };
     c.v = 1;   // full height from the start: a thin vertical line that only widens
-    const opening = gsap.timeline({ paused: true, onUpdate: clip })
+    const opening = window.DQ_OPEN = gsap.timeline({ paused: true, onUpdate: clip })
       .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'sine.inOut' })
       // as the black widens, the services copy slowly blurs and fades (like the headline's entrance, in reverse), each column easing outwards: left to the left, right to the right
       .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => -Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0)
@@ -906,7 +908,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     // 2 · horizontal scroll: "Work", the projects, then the statement, in one line; a little faster than the scroll so the projects come in sooner
     const track = document.querySelector('.work-track');
     const dist = () => track.scrollWidth - innerWidth;
-    const hz = gsap.to(track, { x: () => -dist(), ease: 'none',
+    const hz = window.DQ_HZ = gsap.to(track, { x: () => -dist(), ease: 'none',
       scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist() * .65, scrub: true, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
 
     // the title in the black panel hands over to the identical one at the start of the track (same spot, so it never jumps)
@@ -936,6 +938,119 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   });
   ScrollTrigger.refresh();
 });
+</script>
+
+<!-- ===== Work section background (test): a deep field of glowing particles in the brand reds, drifting slowly;
+     it moves with the horizontal scroll, near ones faster than far ones, so the projects sit in a space with depth ===== -->
+<script type="module">
+import * as THREE from 'three';
+const veil = document.querySelector('.work-veil');
+if (veil) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = innerWidth < 768;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'work-bg'; canvas.setAttribute('aria-hidden', 'true');
+  veil.prepend(canvas);
+
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'low-power' }); }
+  catch (e) { canvas.remove(); }
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setClearColor(0x0B0B0B, 1);
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0B0B0B, 0.018);
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
+    camera.position.set(0, 0, 30);
+
+    // particles spread through a long, deep box (the camera travels along it as the projects scroll)
+    const N = small ? 900 : 2200, SPAN = 120;
+    const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), seed = new Float32Array(N), size = new Float32Array(N);
+    const palette = ['#FC3224', '#DF111D', '#A7112A', '#FFBD89', '#F4F5F3'].map(c => new THREE.Color(c));
+    for (let i = 0; i < N; i++) {
+      pos[i * 3]     = (Math.random() - .5) * (SPAN + 60);
+      pos[i * 3 + 1] = (Math.random() - .5) * 46;
+      pos[i * 3 + 2] = -Math.random() * 70 + 12;             // from just in front of the projects to far behind them
+      const r = Math.random(), c = palette[r < .34 ? 0 : r < .58 ? 1 : r < .74 ? 2 : r < .9 ? 3 : 4];
+      col.set([c.r, c.g, c.b], i * 3);
+      seed[i] = Math.random() * 100;
+      const r2 = Math.random();
+      size[i] = r2 < .012 ? 70 + Math.random() * 90 : r2 < .08 ? 8 + Math.random() * 14 : 1.2 + Math.random() * 2.6;   // a few wide red glows, some soft bokeh, mostly fine dust
+      if (r2 < .012) { const g = palette[Math.random() < .6 ? 1 : 2]; col.set([g.r, g.g, g.b], i * 3); }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
+    geo.setAttribute('size', new THREE.BufferAttribute(size, 1));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true,
+      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uReveal: { value: 0 },
+                  fogColor: { value: scene.fog.color }, fogDensity: { value: scene.fog.density } },
+      vertexShader: `
+        attribute float seed; attribute float size; attribute vec3 color;
+        uniform float uTime; uniform float uPx;
+        varying vec3 vCol; varying float vA; varying float vBig;
+        #include <fog_pars_vertex>
+        void main(){
+          vec3 p = position;
+          p.x += sin(uTime * .05 + seed) * 1.6;
+          p.y += sin(uTime * .07 + seed * 1.7) * 1.2 + cos(uTime * .03 + seed) * .8;
+          vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mvPosition;
+          gl_PointSize = size * uPx * (60.0 / -mvPosition.z);
+          vCol = color; vBig = step(5.0, size) + step(60.0, size);
+          vA = .6 + .4 * sin(uTime * (.6 + fract(seed) * .9) + seed * 6.0);   // slow twinkle
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `
+        uniform float uReveal;
+        varying vec3 vCol; varying float vA; varying float vBig;
+        #include <fog_pars_fragment>
+        void main(){
+          float d = length(gl_PointCoord - .5);
+          float a = vBig > 1.5 ? pow(smoothstep(.5, .0, d), 2.0) * .14 : vBig > .5 ? smoothstep(.5, .0, d) * .32 : smoothstep(.5, .1, d) * .9;
+          gl_FragColor = vec4(vCol, a * vA * uReveal);
+          #include <fog_fragment>
+        }`
+    });
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
+
+    const resize = () => {
+      const w = innerWidth, h = innerHeight;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    };
+    resize(); addEventListener('resize', resize);
+
+    // the pointer nudges the camera a little, for a sense of looking into the space
+    const mouse = { x: 0, y: 0 };
+    addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; }, { passive: true });
+
+    const clock = new THREE.Clock();
+    let camX = 0, camZ = 30, t = 0;
+    const frame = () => {
+      const visible = veil.style.visibility === 'visible' && getComputedStyle(veil).opacity !== '0';
+      if (visible && !document.hidden) {
+        const dt = Math.min(clock.getDelta(), .05);
+        if (!reduce) t += dt;
+        const hp = window.DQ_HZ ? window.DQ_HZ.progress() : 0;        // horizontal scroll progress
+        const op = window.DQ_OPEN ? window.DQ_OPEN.progress() : 1;    // opening progress
+        const tx = hp * SPAN * .55, tz = 30 - op * 6;                  // travel sideways with the projects; ease in as it opens
+        camX += (tx - camX) * .08; camZ += (tz - camZ) * .06;
+        camera.position.x = camX + mouse.x * 2.2;
+        camera.position.y = -mouse.y * 1.4;
+        camera.position.z = camZ;
+        camera.lookAt(camX, 0, -20);
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uReveal.value = Math.min(1, op * 1.4);
+        renderer.render(scene, camera);
+      } else clock.getDelta();
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+}
 </script>
 </body>
 </html>
