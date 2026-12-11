@@ -148,11 +148,11 @@
   .svc2{position:relative;z-index:1;margin-top:calc(-1 * var(--overlap));color:#16181B;
     background:linear-gradient(to bottom,rgba(255,255,255,0.0) calc(var(--overlap) * 0.0),rgba(255,255,255,0.02) calc(var(--overlap) * 0.083),rgba(255,255,255,0.074) calc(var(--overlap) * 0.167),rgba(255,255,255,0.156) calc(var(--overlap) * 0.25),rgba(255,255,255,0.259) calc(var(--overlap) * 0.333),rgba(255,255,255,0.376) calc(var(--overlap) * 0.417),rgba(255,255,255,0.5) calc(var(--overlap) * 0.5),rgba(255,255,255,0.624) calc(var(--overlap) * 0.583),rgba(255,255,255,0.741) calc(var(--overlap) * 0.667),rgba(255,255,255,0.844) calc(var(--overlap) * 0.75),rgba(255,255,255,0.926) calc(var(--overlap) * 0.833),rgba(255,255,255,0.98) calc(var(--overlap) * 0.917),rgba(255,255,255,1.0) calc(var(--overlap) * 1.0));
     padding-block:calc(var(--overlap) * .62) clamp(7rem,16vh,12.5rem)}
-  .svc2-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:clamp(3rem,6vw,6rem);row-gap:3.5rem;align-items:start}
+  .svc2-grid{display:grid;grid-template-columns:minmax(0,1fr) max-content;column-gap:clamp(3rem,6vw,6rem);row-gap:3.5rem;align-items:start}
   .svc2-statement{margin:0;font-weight:700;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 14.5));line-height:1.08;letter-spacing:-0.007em;color:#16181B;white-space:nowrap}  /* one beat per line, at every width */
   .svc2-body{margin:clamp(2rem,5vh,3.5rem) 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:#4A5056;max-width:38em;text-wrap:pretty}
   .svc2-list{list-style:none;margin:0;padding:0}
-  .svc2-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:min(clamp(1.75rem,2.7vw,2.625rem),6.6vw);font-weight:400;letter-spacing:-0.015em;padding-block:0.25rem}
+  .svc2-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:min(2.4rem,6.6vw);font-weight:400;letter-spacing:-0.015em;padding-block:0.25rem}
   .roll{display:block;overflow:hidden;line-height:1.25;height:1.25em}
   .roll span{display:block;position:relative;transition:transform 380ms var(--ease-in-out)}
   .roll span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:100%}
@@ -183,7 +183,8 @@
   @media (max-width:600px){.svc2-lead,.svc2-close{font-size:1.125rem}}  /* ~34 characters per line on phones */
   .svc2-close{margin-top:1.25rem}
   @media (max-width:999px){.svc2-grid{grid-template-columns:1fr}}
-  @media (min-width:1000px){.svc2-statement{font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem - clamp(3rem,6vw,6rem)) * .62 / 15))}}
+  /* two columns: the list takes the width it needs at 2.4rem (scaling down a little below 1440px); the bold title never outgrows the rest */
+  @media (min-width:1000px){.svc2-grid > :first-child{container-type:inline-size}.svc2-statement{font-size:min(clamp(2rem,3.75vw,3.375rem),calc(100cqi / 14.6))}.svc2-list a{font-size:min(2.4rem,2.67vw)}}
   @media (prefers-reduced-motion:reduce){.roll span{transition:none}}
   /* ===== Parallax: lines become their own layers so each can move at its own speed ===== */
   .sl{display:inline-block}
@@ -207,9 +208,10 @@
   .work-track{display:flex;align-items:center;height:100%;width:max-content;gap:clamp(1.5rem,4vw,4rem);will-change:transform}
   .work-intro{flex:none;width:100vw;margin-right:calc(-1 * clamp(1.5rem,4vw,4rem));display:flex;align-items:center;justify-content:center}
   .work-card{flex:none;margin:0;width:min(58vw,calc(62vh * 1.6));width:min(58vw,calc(62svh * 1.6))}
-  .work-shot{position:relative;overflow:hidden;aspect-ratio:16/10;background:#1A1A1A;border-radius:0.25rem}
-  .work-shot picture,.work-shot img{display:block;width:100%;height:100%}
-  .work-shot img{object-fit:cover;transform:scale(1.25);will-change:transform}
+  /* the whole screenshot shows, on a white mount; it drifts a little inside the white border */
+  .work-shot{position:relative;overflow:hidden;background:#fff;border-radius:0.25rem;padding:clamp(0.75rem,2vw,1.75rem)}
+  .work-shot picture,.work-shot img{display:block;width:100%;height:auto}
+  .work-shot picture{aspect-ratio:16/10;will-change:transform}
   .work-dim{position:absolute;inset:0;background:#0B0B0B;opacity:.6;pointer-events:none}
   .work-card{will-change:transform}.work-card figcaption{will-change:transform}
   .work-card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.25rem}
@@ -223,7 +225,7 @@
   /* ===== Section 4 · Statement: words light up as you scroll ===== */
   /* the statement closes the horizontal line, right after the last project; same size as the hero headline */
   .work-end{flex:none;width:100vw;display:flex;align-items:center;justify-content:center;padding-inline:1.25rem}
-  .stmt{margin:0;font-weight:500;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;max-width:18em;text-wrap:balance}
+  .stmt{margin:0;font-weight:700;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;max-width:15.5em;text-wrap:balance}
 
   /* without motion: the projects simply stack, full screen each, no pinning */
   @media (prefers-reduced-motion:reduce){
@@ -767,7 +769,16 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lenis = null;
   if (window.Lenis && !reduce) {
-    lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.9, touchMultiplier: 1.3, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.9, touchMultiplier: 1.3, smoothWheel: true,
+      // (test page) a trackpad sends a fast stream of small steps and races through the projects; slow it there only
+      virtualScroll: d => {
+        const e = d.event;
+        if (window.DQ_IN_WORK && e.type === 'wheel') {
+          const pad = e.wheelDeltaY ? Math.abs(e.wheelDeltaY) === Math.abs(e.deltaY) * 3 : (e.deltaMode === 0 && !Number.isInteger(e.deltaY));
+          if (pad) { d.deltaY *= 0.45; d.deltaX *= 0.45; }
+        }
+        return true;
+      } });
     window.lenis = lenis;
     lenis.stop();                                   // held still while the preloader plays
     if (window.gsap && window.ScrollTrigger) {
@@ -852,17 +863,16 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
     //     then the black opens from a dot in the centre, slowly, with the "Work" title already inside it
     const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.6, total = ease + hold + open;
-    // a 1px dot in the centre of the screen: it first grows into a vertical line (top to bottom), then widens to fill the screen.
-    // Scrolling back up plays it in reverse: it narrows to the line, then shrinks back to the dot.
+    // a thin full-height line in the centre widens left and right to fill the screen; scrolling back up narrows it away
     const c = { v: 0, h: 0 };
     const clip = () => {
       const t = (innerHeight - 1) / 2 * (1 - c.v), l = (innerWidth - 1) / 2 * (1 - c.h);
       // hidden until the opening actually starts, so no dot sits on services while you read it
-      gsap.set('.work-veil', { clipPath: `inset(${t}px ${l}px ${t}px ${l}px)`, visibility: c.v > 0.001 ? 'visible' : 'hidden' });
+      gsap.set('.work-veil', { clipPath: `inset(${t}px ${l}px ${t}px ${l}px)`, visibility: c.h > 0.0005 ? 'visible' : 'hidden' });
     };
+    c.v = 1;   // full height from the start: a thin vertical line that only widens
     const opening = gsap.timeline({ paused: true, onUpdate: clip })
-      .fromTo(c, { v: 0 }, { v: 1, duration: .45, ease: 'sine.inOut' })
-      .fromTo(c, { h: 0 }, { h: 1, duration: .55, ease: 'sine.inOut' });
+      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'sine.inOut' });
     clip();
     ScrollTrigger.addEventListener('refresh', clip);
     let seek;
@@ -895,6 +905,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
 
     // the title in the black panel hands over to the identical one at the start of the track (same spot, so it never jumps)
     ScrollTrigger.create({ trigger: '.work-pin', start: 'top top', onEnter: () => swap(true), onLeaveBack: () => swap(false) });
+    ScrollTrigger.create({ trigger: '.work-pin', start: 'top top', end: () => hz.scrollTrigger.end, onToggle: self => { window.DQ_IN_WORK = self.isActive; } });
     function swap(on) { document.querySelector('.work-intro').classList.toggle('on', on); gsap.set('.work-veil .work-head', { autoAlpha: on ? 0 : 1 }); }
 
     // depth: each project grows as it reaches the middle and shrinks as it leaves (always on the same line), brightens in the
@@ -904,15 +915,18 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
       gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
         .fromTo(card, { scale: .8 }, { scale: 1, duration: 1 }).to(card, { scale: .8, duration: 1 })
         .fromTo(card.querySelector('.work-dim'), { opacity: .65 }, { opacity: 0, duration: 1 }, 0).to(card.querySelector('.work-dim'), { opacity: .65, duration: 1 }, 1)
-        .fromTo(card.querySelector('img'), { xPercent: -9 }, { xPercent: 9, duration: 2, ease: 'none' }, 0)
+        .fromTo(card.querySelector('picture'), { xPercent: -2.5 }, { xPercent: 2.5, duration: 2, ease: 'none' }, 0)
         .fromTo(card.querySelector('figcaption'), { x: 80 }, { x: -80, duration: 2, ease: 'none' }, 0);
     });
 
 
     // 3 · statement: arrives straight after the last project; its words brighten one by one as it slides in
-    const words = SplitText.create('#stmt', { type: 'words' }).words;
-    gsap.fromTo(words, { opacity: .16 }, { opacity: 1, stagger: .12, ease: 'none',
-      scrollTrigger: { trigger: '.work-end', containerAnimation: hz, start: 'left 80%', end: 'right right', scrub: true } });
+    //     it appears the way the hero headline does: letter by letter, from blurred to sharp, rising slightly
+    const chars = SplitText.create('#stmt', { type: 'words,chars' }).chars;
+    gsap.set(chars, { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
+    const stmtIn = gsap.to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out', paused: true });
+    ScrollTrigger.create({ trigger: '.work-end', containerAnimation: hz, start: 'left 60%',
+      onEnter: () => stmtIn.play(), onLeaveBack: () => stmtIn.reverse() });
   });
   ScrollTrigger.refresh();
 });
