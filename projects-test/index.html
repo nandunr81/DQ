@@ -69,7 +69,7 @@
   .bb-clock{font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:0.5rem}
   .dot{width:0.375rem;height:0.375rem;border-radius:50%;background:#FC3224;display:inline-block}
   .eyebrow{margin:0;font-size:0.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
-  h1{margin:0;font-weight:700;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;max-width:15.5em;text-wrap:balance;color:var(--c-head)}
+  h1{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;max-width:15.5em;text-wrap:balance;color:var(--c-head)}
     .lede{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;font-weight:400;letter-spacing:0.03rem;color:var(--c-head);max-width:29.375rem;flex:0 1 29.375rem;text-wrap:pretty}
   .sub{margin:0;font-size:clamp(1rem,1.3vw,1.1875rem);line-height:1.55;color:#A9B0B6}
   .sub em{color:var(--paper);font-style:italic}
@@ -150,7 +150,7 @@
     background:linear-gradient(to bottom,rgba(255,255,255,0.0) calc(var(--overlap) * 0.0),rgba(255,255,255,0.02) calc(var(--overlap) * 0.083),rgba(255,255,255,0.074) calc(var(--overlap) * 0.167),rgba(255,255,255,0.156) calc(var(--overlap) * 0.25),rgba(255,255,255,0.259) calc(var(--overlap) * 0.333),rgba(255,255,255,0.376) calc(var(--overlap) * 0.417),rgba(255,255,255,0.5) calc(var(--overlap) * 0.5),rgba(255,255,255,0.624) calc(var(--overlap) * 0.583),rgba(255,255,255,0.741) calc(var(--overlap) * 0.667),rgba(255,255,255,0.844) calc(var(--overlap) * 0.75),rgba(255,255,255,0.926) calc(var(--overlap) * 0.833),rgba(255,255,255,0.98) calc(var(--overlap) * 0.917),rgba(255,255,255,1.0) calc(var(--overlap) * 1.0));
     padding-block:calc(var(--overlap) * .62) clamp(7rem,16vh,12.5rem)}
   .svc2-grid{display:grid;grid-template-columns:minmax(0,50rem) max-content;justify-content:start;column-gap:clamp(3rem,6vw,6rem);row-gap:3.5rem;align-items:start}
-  .svc2-statement{margin:0;font-weight:700;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 14.5));line-height:1.08;letter-spacing:-0.007em;color:#16181B;white-space:nowrap}  /* one beat per line, at every width */
+  .svc2-statement{margin:0;font-weight:600;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 14.5));line-height:1.08;letter-spacing:-0.007em;color:#16181B;white-space:nowrap}  /* one beat per line, at every width */
   .svc2-body{margin:clamp(2rem,5vh,3.5rem) 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:#4A5056;max-width:38em;text-wrap:pretty}
   .svc2-list{list-style:none;margin:0;padding:0}
   .svc2-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:min(2.4rem,6.6vw);font-weight:400;letter-spacing:-0.015em;padding-block:0.25rem}
@@ -199,7 +199,7 @@
   .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;color:#F4F5F3;pointer-events:none;clip-path:inset(0% 50% 0% 50%);visibility:hidden;display:flex;align-items:center;justify-content:center}
   /* "Our Work" title + line: same sizes as the hero headline and lede; one copy sits in the black panel, the other starts the horizontal track */
   .work-head{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding-inline:1.25rem}
-  .work-head h2,.work-head .h2{margin:0;font-weight:700;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;white-space:nowrap}
+  .work-head h2,.work-head .h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;white-space:nowrap}
   .work-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;white-space:nowrap}
   @media (max-width:767px){.work-head p{white-space:normal;max-width:20rem}}
   .work-intro .work-head{visibility:hidden}
@@ -228,7 +228,7 @@
   /* ===== Section 4 · Statement: words light up as you scroll ===== */
   /* the statement closes the horizontal line, right after the last project; same size as the hero headline */
   .work-end{flex:none;width:100vw;display:flex;align-items:center;justify-content:center;padding-inline:1.25rem}
-  .stmt{margin:0;font-weight:700;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 19.5));line-height:1.08;letter-spacing:-0.007em;white-space:nowrap}   /* one sentence per line */
+  .stmt{margin:0;font-weight:600;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 19.5));line-height:1.08;letter-spacing:-0.007em;white-space:nowrap}   /* one sentence per line */
 
   /* without motion: the projects simply stack, full screen each, no pinning */
   @media (prefers-reduced-motion:reduce){
