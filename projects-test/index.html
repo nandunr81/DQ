@@ -502,10 +502,9 @@ function init(){
       .to('.cue-line', { drawSVG: '100% 100%', duration: 1.0, ease: 'power2.inOut' }, '+=.5');
     playIntro();
 
-    // logomark hover: a springy tilt, the gradient glows up and a light sweeps through the counter
+    // logo hover: the gradient fades into the D and flows; nothing else moves
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       const home = document.querySelector('.home');
-      gsap.set('#navmark', { transformOrigin: '50% 50%' });
       // the whole logo (mark + wordmark) is the hover area; it works as soon as the mark has docked
       let active = false;
       const ready = () => !intro || intro.time() >= intro.labels.dock + 1.6;
@@ -514,17 +513,12 @@ function init(){
         active = true;
         setHover(true);
         gsap.to('#qfill', { opacity: 1, duration: .45, ease: 'power2.out', overwrite: 'auto' });
-        gsap.to('#navmark', { rotation: -8, scale: 1.1, duration: .6, ease: 'back.out(3)', overwrite: 'auto' });
-        gsap.to('#qhover', { opacity: .9, duration: .4, ease: 'power2.out', overwrite: 'auto' });
-        gsap.fromTo('#qsweep', { attr: { cx: -40 } }, { attr: { cx: 220 }, duration: .9, ease: 'power2.inOut', overwrite: 'auto' });
       };
       const off = () => {
         if (!active) return;
         active = false;
         setHover(false);
         gsap.to('#qfill', { opacity: 0, duration: .7, ease: 'power2.inOut', overwrite: 'auto' });
-        gsap.to('#navmark', { rotation: 0, scale: 1, duration: .9, ease: 'elastic.out(1, .45)', overwrite: 'auto' });
-        gsap.to('#qhover', { opacity: 0, duration: .6, ease: 'power2.out', overwrite: 'auto' });
       };
       home.addEventListener('mouseover', on); home.addEventListener('focus', on);
       home.addEventListener('mouseleave', off); home.addEventListener('blur', off);
