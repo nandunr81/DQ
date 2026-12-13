@@ -492,8 +492,8 @@ function init(){
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     // the gradient inside the Q drifts slowly so its colours flow through the counter
     hoverAnims.push(
-      gsap.fromTo('.qgrad', { attr: { x: -39 } }, { attr: { x: -4 }, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 }).timeScale(0).progress(.5),
-      gsap.fromTo('.qgrad', { attr: { y: -51 } }, { attr: { y: -7 }, duration: 4.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }).timeScale(0).progress(.99)
+      gsap.fromTo('.qgrad', { attr: { x: -39 } }, { attr: { x: -4 }, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 }).progress(.5),
+      gsap.fromTo('.qgrad', { attr: { y: -51 } }, { attr: { y: -7 }, duration: 4.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }).progress(.99)
     );
     gsap.to('.cue', { y: 5, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.timeline({ repeat: -1, repeatDelay: .3 })
@@ -501,7 +501,7 @@ function init(){
       .to('.cue-line', { drawSVG: '100% 100%', duration: 1.0, ease: 'power2.inOut' }, '+=.5');
     playIntro();
 
-    // logo hover: the gradient fades into the D and flows; nothing else moves
+    // logo: the gradient mark flows on its own; on hover it turns plain white
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       const home = document.querySelector('.home');
       // the whole logo (mark + wordmark) is the hover area; it works as soon as the mark has docked
@@ -510,14 +510,12 @@ function init(){
       const on = () => {
         if (active || !ready()) return;
         active = true;
-        setHover(true);
-        gsap.to('#qfill', { opacity: 1, duration: .45, ease: 'power2.out', overwrite: 'auto' });
+        gsap.to('#qfill', { opacity: 0, duration: .45, ease: 'power2.out', overwrite: 'auto' });   // hover: the mark turns white
       };
       const off = () => {
         if (!active) return;
         active = false;
-        setHover(false);
-        gsap.to('#qfill', { opacity: 0, duration: .7, ease: 'power2.inOut', overwrite: 'auto' });
+        gsap.to('#qfill', { opacity: 1, duration: .7, ease: 'power2.inOut', overwrite: 'auto' });   // leave: the gradient returns
       };
       home.addEventListener('mouseover', on); home.addEventListener('focus', on);
       home.addEventListener('mouseleave', off); home.addEventListener('blur', off);
@@ -525,6 +523,7 @@ function init(){
   });
 
   mm.add('(prefers-reduced-motion: reduce)', () => {
+    gsap.set('#qfill', { opacity: 1 });
     gsap.set('#bigmark', { autoAlpha: 0 });
     gsap.set(['#orb', '#navmark', '#wordmark path', '.navbar', '.navcta', '#bottombar', window.__chars, window.__lede], { autoAlpha: 1, clearProps: 'transform' });
     gsap.set('#nwave', { y: 0 });
@@ -570,6 +569,7 @@ function playIntro(){
        .to(big, { scale: () => target(big).s, duration: 1.6, ease: 'expo.inOut' }, 'dock')
        .fromTo(big, { rotation: 0 }, { rotation: -3, duration: .8, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 'dock')
        .set('#navmark', { autoAlpha: 1 }, 'dock+=1.6')
+       .fromTo('#qfill', { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power2.out' }, 'dock+=1.6')
        .set(big, { autoAlpha: 0 }, 'dock+=1.6')
   // 5 · gradient pours into the docked mark, then the wordmark and nav arrive
        .to(wave, { y: 28, duration: 1.4, ease: 'power2.out' }, 'dock+=1.6')
