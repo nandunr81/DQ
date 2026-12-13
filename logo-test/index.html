@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi Quarters — Design &amp; engineering studio</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16181B; --paper:#F4F5F3; --coral:#FC3224; --teal:#5CC9C9; --plum:#3F1A45; --peach:#FFBD89; --steel:#9AA3AB;
+    /* type scale · Inter Tight · perfect fourth (×1.333) · desktop → mobile */
+    --fs-display:clamp(3rem,6.1vw,5.5rem); --fs-hero:clamp(2.5rem,4.6vw,4.125rem); --fs-h1:clamp(2.125rem,3.5vw,3.125rem);
+    --fs-h2:clamp(1.75rem,2.65vw,2.375rem); --fs-h3:clamp(1.375rem,1.95vw,1.75rem); --fs-h4:clamp(1.125rem,1.46vw,1.3125rem);
+    --fs-lede:clamp(1.0625rem,1.39vw,1.25rem); --fs-body:1rem; --fs-small:0.8125rem; --fs-label:0.75rem;
+    --c-head:#F4F5F3; --c-lede:#D6DADD; --c-body:#A9B0B6; --c-meta:#7D858C;
+    --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#000000;color:var(--paper);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .hero{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+
+
+  .wrap{width:100%;padding-inline:3.6rem}
+  @media (max-width:767px){.wrap{padding-inline:1.25rem}}
+  @media (max-width:768px){h1{white-space:normal}}
+  nav.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem;padding-top:3rem;padding-bottom:1.5rem}
+  .home{justify-self:start;display:block}
+  .mono,.tag,.bottombar{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  .navbar a,.navcta{font-family:'Inter Tight',system-ui,sans-serif;font-size:0.9375rem;font-weight:400;letter-spacing:.04em;text-transform:none}
+  .navbar a,.navcta{text-transform:uppercase;font-size:0.875rem;letter-spacing:.06em}
+  .navcta{border-radius:0;letter-spacing:.035em}
+  .navlogo{display:block;height:2.5rem;width:auto;overflow:visible}
+  .navbar{display:flex;align-items:center;gap:2.5rem;height:3.75rem;padding:0 2.25rem}
+  .navbar a{text-decoration:none;color:#D6DADD;display:inline-flex;align-items:center;min-height:2.75rem}
+  .navbar a{transition:color 150ms ease}
+  @media (hover:hover) and (pointer:fine){.navbar a:hover{color:var(--paper)}}
+  .navcta{justify-self:end;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:0.875rem;height:3.75rem;padding:0 0.625rem 0 1.5rem;border-radius:0;text-decoration:none;
+    font-family:'Inter Tight',system-ui,sans-serif;font-size:1rem;font-weight:500;letter-spacing:0;text-transform:none;color:#fff;background:transparent}
+  .navcta:focus-visible,.navbar a:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+  @media (max-width:980px){nav.topbar{grid-template-columns:1fr auto}.navbar{display:none}.navcta{min-width:0}}
+  .btn{display:inline-flex;align-items:center;gap:0.625rem;min-height:2.875rem;padding:0 1.25rem;border-radius:0.375rem;
+    color:var(--paper)!important;opacity:1!important;font-weight:500;font-size:0.9375rem;text-decoration:none;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .25s,border-color .25s}
+  .btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+  .btn:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+
+  .content{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(2.25rem,6vh,4rem);padding-bottom:clamp(1.5rem,4vh,2.5rem)}
+  .herorow{display:flex;justify-content:space-between;align-items:flex-end;gap:3rem 4rem;flex-wrap:wrap}
+  .herotitle{flex:1 1 40rem;min-width:0}
+  .herotitle{display:flex;flex-direction:column;gap:1.125rem}
+  .tag{margin:0;color:#D6DADD}
+  .bottombar{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.5rem;padding-top:1.25rem;color:var(--paper)}
+  .bottombar::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;transform:translateX(-50%);background:rgba(244,245,243,.28)}
+  .bb-group{display:flex;gap:0.625rem clamp(1.5rem,5vw,7.5rem);align-items:center;flex-wrap:wrap}
+  .bb-right{justify-self:end}
+  .scrollcue{display:inline-flex;align-items:center;gap:0.875rem;min-height:2.75rem;color:var(--c-lede)!important}
+  .scrollcue{transition:color 150ms ease}
+  @media (hover:hover) and (pointer:fine){.scrollcue:hover{color:var(--paper)!important}}
+  .cue{overflow:visible}
+  @media (max-width:768px){.bottombar{grid-template-columns:1fr}.bb-right{justify-self:start}.bb-clock{display:none}
+    .navlogo{height:1.75rem}.navcta{height:3rem;padding:0 0.375rem 0 1rem;font-size:0.9375rem}nav.topbar{padding-top:2rem}}
+  .bottombar a{color:var(--paper);text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem}
+  @media (hover:hover) and (pointer:fine){.bottombar a:hover{color:#FC3224}}
+  .muted{color:var(--c-meta)}
+  .bb-clock{font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:0.5rem}
+  .dot{width:0.375rem;height:0.375rem;border-radius:50%;background:#FC3224;display:inline-block}
+  .eyebrow{margin:0;font-size:0.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+  h1{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;max-width:15.5em;text-wrap:balance;color:var(--c-head)}
+    .lede{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;font-weight:400;letter-spacing:0.03rem;color:var(--c-head);max-width:29.375rem;flex:0 1 29.375rem;text-wrap:pretty}
+  .sub{margin:0;font-size:clamp(1rem,1.3vw,1.1875rem);line-height:1.55;color:#A9B0B6}
+  .sub em{color:var(--paper);font-style:italic}
+
+  /* idea 1 — the big mark that builds itself */
+  .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+  .bigmark{width:min(16vw,10.5rem);height:auto;overflow:visible;transform-origin:0 0}
+
+  .note{position:fixed;right:1.25rem;bottom:4.5rem;z-index:10;text-align:right;font-size:0.75rem;color:var(--steel);max-width:20rem;line-height:1.5}
+  @media (max-width:768px){h1{white-space:normal}.bb-clock{display:none}}
+  #orb{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;visibility:hidden}
+
+  /* preloader */
+  #preloader{position:fixed;inset:0;z-index:100;background:#000000;color:var(--paper);overflow:hidden}
+  /* the track runs corner to corner; two fills grow from opposite corners and meet in the centre, where count and label sit */
+  #preloader .pl-bar{position:absolute;left:0;bottom:0;height:0.125rem;width:var(--diag,141vmax);transform-origin:0 50%;transform:rotate(var(--ang,-45deg));background:rgba(244,245,243,.12)}
+  #preloader .pl-fill{position:absolute;inset:0;clip-path:inset(0 100% 0 0);background:linear-gradient(90deg,#391C48 0%,#5A1740 12.5%,#A7112A 25%,#DF111D 37.5%,#E82529 50%,#BC6061 62.5%,#7B828A 75%,#497383 87.5%,#32667B 100%)}
+  #preloader .pl-count,#preloader .pl-label{position:absolute;left:0;top:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;font-weight:500;letter-spacing:.04em;white-space:nowrap;will-change:transform}
+  #preloader .pl-count{color:var(--paper);font-variant-numeric:tabular-nums;min-width:4ch}
+  #preloader .pl-label{text-transform:uppercase;color:#A9B0B6}
+  html.is-loading,html.is-loading body{overflow:hidden}
+  @media (max-width:768px){.hbr{display:none}}
+  @media (min-width:769px){#headline{max-width:none;white-space:nowrap}}
+  /* nav type: sentence case, Inter Tight 300 */
+  .navbar a,.navcta{font-family:'Inter Tight',system-ui,sans-serif;font-size:1rem;font-weight:400;letter-spacing:0.026rem;text-transform:none}
+
+  .navcta{white-space:nowrap}
+  /* nav sits top right, CTA last */
+  /* 'Start a project' label sits the same 2.5rem after 'About' as the links sit from each other:
+     0 nav padding + 1rem gap + 1.5rem pill padding = 2.5rem */
+  nav.topbar{grid-template-columns:1fr auto auto;gap:1rem}
+  .navbar{justify-self:end;padding:0 0 0 1.75rem}
+  /* CTA: no fill at rest. On hover the white circle swells into the full pill (clip-path tween),
+     the circle flips to black and the label inverts as the fill passes under it. */
+  .navcta{--ic:2rem;--pr:0.875rem;--cy:0.875rem;--hi:0.375rem;height:3.75rem;padding:0 var(--pr) 0 1.5rem;background:transparent;color:#F4F5F3;border-radius:62.4375rem;
+    transition:scale 160ms var(--ease-out)}
+  .navcta::before{content:"";position:absolute;inset:0;z-index:-1;background:#F4F5F3;border-radius:62.4375rem;
+    clip-path:inset(var(--cy) var(--pr) var(--cy) calc(100% - var(--pr) - var(--ic)) round calc(var(--ic) / 2));
+    transition:clip-path 320ms var(--ease-in-out)}
+  /* the label inverts pixel by pixel where the white fill passes under it, so it stays readable mid-tween */
+  .navcta>span:first-child{color:#F4F5F3;mix-blend-mode:difference}
+  .cta-ic{display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#F4F5F3;color:#121212;flex:none;
+    transition:background-color 160ms ease,color 160ms ease}
+  .navcta:focus-visible::before{clip-path:inset(var(--hi) round 1.875rem)}
+  .navcta:focus-visible .cta-ic{background:#121212;color:#F4F5F3}
+  @media (hover:hover) and (pointer:fine){
+    .navcta:hover::before{clip-path:inset(var(--hi) round 1.875rem);   /* the white pill stops a little inside the button: tighter around the label and circle */
+     transition:clip-path 520ms var(--ease-in-out)}
+    .navcta:hover .cta-ic{background:#121212;color:#F4F5F3;transition-duration:200ms}
+  }
+  /* press feedback; 'scale' composes with the intro's GSAP transform instead of fighting it */
+  .navcta:active{scale:.97}
+  @media (max-width:768px){.navcta{font-size:0.9375rem;--ic:1.875rem;--pr:0.5625rem;--cy:0.5625rem;--hi:0.25rem;height:3rem;padding:0 var(--pr) 0 1rem}}
+  @media (prefers-reduced-motion:reduce){.navcta:active{scale:1}}
+  /* nav hover: text roll, the word slides up and a brighter copy rolls in from below */
+  .navbar .clip{display:block;overflow:hidden;line-height:1.25;height:1.25em}
+  .navbar .clip span{display:block;position:relative;transition:transform 380ms var(--ease-in-out)}
+  .navbar .clip span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:100%;color:var(--paper)}  /* '/ ""' keeps screen readers from reading the word twice */
+  @media (hover:hover) and (pointer:fine){.navbar a:hover .clip span{transform:translateY(-100%)}}
+  .navbar a:focus-visible .clip span{transform:translateY(-100%)}
+  @media (prefers-reduced-motion:reduce){.navbar .clip span{transition:none}}
+
+
+  /* ===== Hero → white: the silk keeps rendering below the fold and fades into the next section ===== */
+  :root{--fade:52vh;--overlap:36vh}
+  .hero{min-height:calc(100vh + var(--fade));padding-bottom:var(--fade);box-sizing:border-box}
+  .stage{bottom:var(--fade)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--fade) + 1px);pointer-events:none;z-index:0;
+    background:linear-gradient(to bottom,rgba(255,255,255,0.0) 0.0%,rgba(255,255,255,0.016) 8.3%,rgba(255,255,255,0.059) 16.7%,rgba(255,255,255,0.125) 25.0%,rgba(255,255,255,0.207) 33.3%,rgba(255,255,255,0.301) 41.7%,rgba(255,255,255,0.4) 50.0%,rgba(255,255,255,0.499) 58.3%,rgba(255,255,255,0.593) 66.7%,rgba(255,255,255,0.675) 75.0%,rgba(255,255,255,0.741) 83.3%,rgba(255,255,255,0.784) 91.7%,rgba(255,255,255,0.8) 100.0%)}
+
+  /* ===== Lenis ===== */
+  html.lenis,html.lenis body{height:auto}
+  .lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+  .lenis.lenis-smooth iframe{pointer-events:none}
+
+  /* ===== Section 2 · Services (white) ===== */
+  .svc2{position:relative;z-index:1;margin-top:calc(-1 * var(--overlap));color:#16181B;
+    background:linear-gradient(to bottom,rgba(255,255,255,0.0) calc(var(--overlap) * 0.0),rgba(255,255,255,0.02) calc(var(--overlap) * 0.083),rgba(255,255,255,0.074) calc(var(--overlap) * 0.167),rgba(255,255,255,0.156) calc(var(--overlap) * 0.25),rgba(255,255,255,0.259) calc(var(--overlap) * 0.333),rgba(255,255,255,0.376) calc(var(--overlap) * 0.417),rgba(255,255,255,0.5) calc(var(--overlap) * 0.5),rgba(255,255,255,0.624) calc(var(--overlap) * 0.583),rgba(255,255,255,0.741) calc(var(--overlap) * 0.667),rgba(255,255,255,0.844) calc(var(--overlap) * 0.75),rgba(255,255,255,0.926) calc(var(--overlap) * 0.833),rgba(255,255,255,0.98) calc(var(--overlap) * 0.917),rgba(255,255,255,1.0) calc(var(--overlap) * 1.0));
+    padding-block:calc(var(--overlap) * .62) clamp(7rem,16vh,12.5rem)}
+  .svc2-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(max-content,clamp(27rem,38%,48rem));column-gap:clamp(2.5rem,4vw,4rem);row-gap:3.5rem;align-items:start}
+  .svc2-statement{margin:0;font-weight:600;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 14.5));line-height:1.08;letter-spacing:-0.007em;color:#16181B;white-space:nowrap}  /* one beat per line, at every width */
+  .svc2-body{margin:clamp(2rem,5vh,3.5rem) 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:#4A5056;max-width:38em;text-wrap:pretty}
+  .svc2-list{list-style:none;margin:0;padding:0}
+  .svc2-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:min(2.4rem,6.6vw);font-weight:400;letter-spacing:-0.015em;padding-block:0.25rem}
+  .roll{display:block;overflow:hidden;line-height:1.25;height:1.25em}
+  .roll span{display:block;position:relative;transition:transform 380ms var(--ease-in-out)}
+  .roll span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:100%}
+  @media (hover:hover) and (pointer:fine){.svc2-list a:hover .roll span{transform:translateY(-100%)}}
+  .svc2-list a:focus-visible .roll span{transform:translateY(-100%)}
+  .svc2-list a:focus-visible,.svc2-all:focus-visible{outline:2px solid #16181B;outline-offset:4px}
+  /* Explore services: same tween as Start a project, inverted for the white section. The black fill swells
+     out of the circle into a pill; the label flips from dark to white exactly where the fill passes under it.
+     The pill padding is pulled back with a negative margin so the label stays aligned with the list. */
+  .svc2-all{--ic:2rem;--pr:0.625rem;--cy:0.625rem;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:0.75rem;
+    height:3.25rem;padding:0 var(--pr) 0 1.25rem;margin:clamp(2.25rem,5vh,3.5rem) 0 0 -1.25rem;border-radius:999px;background:#fff;
+    color:#16181B;text-decoration:none;font-size:1rem;font-weight:400;transition:scale 160ms var(--ease-out)}
+  .svc2-all::before{content:"";position:absolute;inset:0;z-index:-1;background:#121212;border-radius:999px;
+    clip-path:inset(var(--cy) var(--pr) var(--cy) calc(100% - var(--pr) - var(--ic)) round calc(var(--ic) / 2));
+    transition:clip-path 320ms var(--ease-in-out)}
+  .svc2-all .lbl{color:#fff;mix-blend-mode:difference}
+  .svc2-all .dot-ic{display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#121212;color:#fff;flex:none;
+    transition:background-color 160ms ease,color 160ms ease}
+  .svc2-all:focus-visible::before{clip-path:inset(0 0 0 0 round 1.625rem)}
+  .svc2-all:focus-visible .dot-ic{background:#fff;color:#121212}
+  @media (hover:hover) and (pointer:fine){
+    .svc2-all:hover::before{clip-path:inset(0 0 0 0 round 1.625rem);transition:clip-path 520ms var(--ease-in-out)}
+    .svc2-all:hover .dot-ic{background:#fff;color:#121212;transition-duration:200ms}
+  }
+  .svc2-all:active{scale:.97}
+  @media (prefers-reduced-motion:reduce){.svc2-all:active{scale:1}}
+  .svc2-lead,.svc2-close{font-size:1.25rem;line-height:1.42;letter-spacing:0.0125rem}
+  @media (max-width:600px){.svc2-lead,.svc2-close{font-size:1.125rem}}  /* ~34 characters per line on phones */
+  .svc2-close{margin-top:1.25rem}
+  @media (max-width:999px){.svc2-grid{grid-template-columns:1fr}}
+  /* two columns: the list takes the width it needs at 2.4rem (scaling down a little below 1440px); the bold title never outgrows the rest */
+  @media (min-width:1000px){.svc2-grid > :first-child{container-type:inline-size}.svc2-statement{font-size:min(clamp(2rem,3.75vw,3.375rem),calc(100cqi / 14.6))}.svc2-list a{font-size:min(2.4rem,2.67vw)}}
+  @media (prefers-reduced-motion:reduce){.roll span{transition:none}}
+  /* ===== Parallax: lines become their own layers so each can move at its own speed ===== */
+  .sl{display:inline-block}
+
+  /* ===== Section 3 · Selected work: a black panel opens from a vertical line in the centre, over services; then a horizontal scroll ===== */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  /* services is at least a full screen of white, so no gap shows under it while it is held in place */
+  /* the list drifts right as it fades out; keep that from widening the page (no sideways scrollbar) */
+  .svc2{overflow-x:clip}
+  .svc2{min-height:calc(100vh + var(--overlap));min-height:calc(100svh + var(--overlap))}
+  .work-veil{position:fixed;inset:0;z-index:2;background:#0B0B0B;color:#F4F5F3;pointer-events:none;clip-path:inset(0% 50% 0% 50%);visibility:hidden;display:flex;align-items:center;justify-content:center}
+  /* "Our Work" title + line: same sizes as the hero headline and lede; one copy sits in the black panel, the other starts the horizontal track */
+  .work-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .work-veil > .work-head{position:relative;z-index:1}
+  .work-head{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding-inline:1.25rem}
+  .work-head h2,.work-head .h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;white-space:nowrap}
+  .work-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;white-space:nowrap}
+  @media (max-width:767px){.work-head p{white-space:normal;max-width:20rem}}
+  .work-intro .work-head{visibility:hidden}
+  .work-intro.on .work-head{visibility:visible}
+  /* layers: services (1) < black veil (2) < work content and statement (3); the work section itself stays white under the veil */
+  .work{position:relative;background:transparent;color:#F4F5F3}
+  .work-pin{position:relative;z-index:3}
+  .work-pin{height:100vh;height:100svh;overflow:hidden}
+  .work-track{display:flex;align-items:center;height:100%;width:max-content;gap:clamp(1.5rem,4vw,4rem);will-change:transform}
+  .work-intro{flex:none;width:100vw;margin-right:calc(-1 * clamp(1.5rem,4vw,4rem));display:flex;align-items:center;justify-content:center}
+  .work-card{flex:none;margin:0;width:min(58vw,calc(62vh * 1.6));width:min(58vw,calc(62svh * 1.6))}
+  /* the whole screenshot shows, on a white mount; it drifts a little inside the white border */
+  .work-shot{position:relative;overflow:hidden;background:#fff;border-radius:0.25rem;padding:clamp(0.75rem,2vw,1.75rem)}
+  .work-shot picture,.work-shot img{display:block;width:100%;height:auto}
+  .work-shot picture{aspect-ratio:16/10;will-change:transform}
+  .work-dim{position:absolute;inset:0;background:#0B0B0B;opacity:.6;pointer-events:none}
+  .work-card{will-change:transform}.work-card figcaption{will-change:transform}
+  .work-card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.25rem}
+  .work-card h3{margin:0;font-weight:500;font-size:clamp(1.25rem,1.7vw,1.75rem);line-height:1.1;letter-spacing:-0.01em}
+  .work-card p{margin:0;font-size:1rem;line-height:1.4;color:#A9AEB3;text-align:right}
+  @media (max-width:767px){
+    .work-card{width:80vw}
+    .work-card figcaption{flex-direction:column;gap:.375rem}.work-card p{text-align:left;font-size:.9375rem}
+  }
+
+  /* ===== Section 4 · Statement: words light up as you scroll ===== */
+  /* the statement closes the horizontal line, right after the last project; same size as the hero headline */
+  .work-end{flex:none;width:100vw;display:flex;align-items:center;justify-content:center;padding-inline:1.25rem}
+  .stmt{margin:0;font-weight:600;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 19.5));line-height:1.08;letter-spacing:-0.007em;white-space:nowrap}   /* one sentence per line */
+
+  /* without motion: the projects simply stack, full screen each, no pinning */
+  @media (prefers-reduced-motion:reduce){
+    .work-veil{display:none}.work-pin{height:auto;overflow-x:auto}.work-track{height:100vh}
+  }
+</style>
+</head>
+<body>
+<div id="preloader" role="status" aria-live="polite" aria-label="Loading Digi Quarters">
+  <div class="pl-bar" aria-hidden="true"><div class="pl-fill" id="plFill"></div><div class="pl-fill" id="plFill2"></div></div>
+  <div class="pl-count" id="plCount">0%</div>
+  <div class="pl-label" id="plLabel">Loading</div>
+</div>
+<script>
+// (test page) where services comes to rest: centred on screen, or bottom-aligned when it is taller than the screen (phones)
+window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = document.querySelector('.svc2-grid'); const o = n => (n >= 0 ? '-=' : '+=') + Math.abs(n);
+  return g && g.offsetHeight > innerHeight * .8 ? 'bottom bottom' + o(48 + off) : 'center center' + o(off); };
+</script>
+<script>
+/* Preloader: tracks what the hero really needs, then hands over to the intro.
+   Progress only moves when a task finishes; the counter eases towards it so it never jumps. */
+(function(){
+  document.documentElement.classList.add('is-loading');
+  const tasks = { dom: 10, fonts: 25, libs: 15, background: 35, page: 15 };
+  const done = {};
+  let target = 0, shown = 0, finished = false, startedAt = performance.now();
+  let resolveReady; window.DQ_READY = new Promise(r => resolveReady = r);
+  const countEl = document.getElementById('plCount'), fillEl = document.getElementById('plFill'), fillEl2 = document.getElementById('plFill2'), labelEl = document.getElementById('plLabel');
+  const labels = { dom: 'Structure', fonts: 'Type', libs: 'Motion', background: '3D scene', page: 'Assets' };
+
+  window.DQ_PRELOAD = function(name){
+    if (done[name] || !(name in tasks)) return;
+    done[name] = true;
+    target = Object.keys(done).reduce((a, k) => a + tasks[k], 0);
+    const next = Object.keys(tasks).find(k => !done[k]);
+    labelEl.textContent = next ? 'Loading ' + labels[next].toLowerCase() : 'Ready';
+  };
+
+  // diagonal geometry: the line spans the screen from the bottom-left corner to the top-right corner
+  const pre = document.getElementById('preloader');
+  let W = innerWidth, H = innerHeight, L = Math.hypot(W, H);
+  function geo(){ W = innerWidth; H = innerHeight; L = Math.hypot(W, H);
+    pre.style.setProperty('--diag', L + 'px'); pre.style.setProperty('--ang', (-Math.atan2(H, W)) + 'rad'); }
+  geo(); addEventListener('resize', geo);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function place(){                                   // label and count sit together in the top-left corner, on the site's padding
+    const small = innerWidth < 768, x = small ? 20 : 57.6, y = small ? 32 : 48;   // 1.25rem / 3.6rem across, 2rem / 3rem down (as the nav)
+    labelEl.style.transform = `translate(${x}px,${y}px)`;
+    countEl.style.transform = `translate(${x + labelEl.offsetWidth + 12}px,${y}px)`;
+  }
+  place(); addEventListener('resize', place);
+
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min((now - last) / 1000, .1); last = now;
+    shown += (target - shown) * (1 - Math.exp(-dt * 7));   // time-based, so slow devices still finish on time
+    if (target - shown < .4) shown = target;
+    const v = Math.round(shown);
+    countEl.textContent = v + '%';
+    const half = 100 - shown / 2;                      // each fill covers half the line at 100%
+    fillEl.style.clipPath = 'inset(0 ' + half + '% 0 0)';
+    fillEl2.style.clipPath = 'inset(0 0 0 ' + half + '%)';
+    place();
+    if (v >= 100 && !finished) { finished = true; exit(); return; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  function exit(){
+    const wait = Math.max(0, 900 - (performance.now() - startedAt));   // avoid a flash on fast connections
+    setTimeout(() => {
+      const el = document.getElementById('preloader');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.classList.remove('is-loading');
+      resolveReady();
+      if (window.gsap && !reduce) {
+        // exit along the same diagonal: the page is revealed from the bottom-left corner towards the top-right
+        const w = { c: 0 };
+        const poly = c => c <= 100
+          ? `polygon(0% 0%,100% 0%,100% 100%,${c}% 100%,0% ${100 - c}%)`
+          : `polygon(${c - 100}% 0%,100% 0%,100% ${200 - c}%,100% ${200 - c}%,${c - 100}% 0%)`;
+        gsap.to(w, { c: 200, duration: 1.1, ease: 'power3.inOut', onUpdate: () => { el.style.clipPath = poly(w.c); }, onComplete: () => el.remove() });
+      } else { el.remove(); }
+    }, wait + 250);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    DQ_PRELOAD('dom');
+    if (window.gsap && window.SplitText && window.DrawSVGPlugin) DQ_PRELOAD('libs');
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => DQ_PRELOAD('fonts'));
+  });
+  window.addEventListener('load', () => DQ_PRELOAD('page'));
+  window.addEventListener('dq:bg', () => DQ_PRELOAD('background'));
+  if (!('WebGLRenderingContext' in window)) DQ_PRELOAD('background');
+  // safety net: never hold visitors for more than 8s, e.g. if WebGL or a CDN fails
+  setTimeout(() => Object.keys(tasks).forEach(k => DQ_PRELOAD(k)), 8000);
+})();
+</script>
+<div class="top-stack"><!-- (test page) hero + services, held together while services rests in the middle -->
+<section class="hero" id="hero">
+  <canvas id="orb" aria-hidden="true"></canvas>
+
+  <nav class="wrap topbar" aria-label="Main">
+    <a class="home" href="#" aria-label="Digi Quarters home">
+      <svg class="navlogo" id="navlogo" viewBox="0 0 1129.21 200" role="img" aria-label="Digi Quarters">
+        <defs><mask id="npour" maskUnits="userSpaceOnUse" x="0" y="0" width="202.68" height="200"><path id="nwave" fill="#fff" d=""/></mask><clipPath id="navq"><path d="M86.25,156.3H47.08V64A23.36,23.36,0,0,1,70.44,40.6h16.9c33.29,0,49.08,27.6,49.08,60.74S119.54,156.3,86.25,156.3Z"/></clipPath></defs>
+        <g id="navmark">
+          <filter id="qglow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+          <radialGradient id="qsheen" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <g id="qhalo" filter="url(#qglow)" opacity="0"><g clip-path="url(#navq)"><image class="gimg qgrad" x="-40" y="-10" width="260" height="200" preserveAspectRatio="none" mask="url(#npour)"/></g></g>
+          <g clip-path="url(#navq)"><image class="gimg qgrad" x="-40" y="-10" width="260" height="200" preserveAspectRatio="none" mask="url(#npour)"/><ellipse id="qsheenel" cx="80" cy="98" rx="34" ry="28" fill="url(#qsheen)" opacity="0"/></g>
+          <path fill="#F4F5F3" d="M201.43,199.71h1.13L152.8,174.54l.38-.36a87.55,87.55,0,0,0,5.9-6.56l.63-.77c.4-.5.78-1,1.16-1.51.12-.15.24-.29.35-.45a91.54,91.54,0,0,0,9.6-16c.4-.83.78-1.68,1.16-2.54a110.48,110.48,0,0,0,8.43-32.63c.17-1.62.32-3.26.43-4.92.19-2.92.3-5.89.3-8.9,0-.9,0-1.79,0-2.68q-.08-4-.39-7.89c-.14-1.72-.31-3.44-.52-5.13s-.45-3.38-.72-5a107.32,107.32,0,0,0-8.43-27.81q-1-2.13-2.07-4.18t-2.24-4A88.62,88.62,0,0,0,156,28.44q-1.51-1.67-3.12-3.25-.81-.8-1.62-1.56C135.33,8.74,113.64,0,87.44,0L85.61,0V0H32A32,32,0,0,0,0,32V169.29A30.71,30.71,0,0,0,30.71,200h172ZM86.25,156.3H47.08V64A23.36,23.36,0,0,1,70.44,40.6h16.9c33.29,0,49.08,27.6,49.08,60.74S119.54,156.3,86.25,156.3Z"/>
+        </g>
+        <g id="wordmark" fill="#F4F5F3"><path d="M273.61,50.3h43.31c29.65,0,48.74,23.91,48.74,56.66,0,18-6.05,33.84-17.69,43.62-8.23,6.83-18.94,10.71-32.91,10.71H273.61Zm39.9,91.59c21.11,0,29.34-12.89,29.34-34.93s-9.63-37.41-28.72-37.41h-18v72.34Z"/><path d="M379.22,53.3h21.11V72.24H379.22Zm0,28.36h21.11v79.63H379.22Z"/><path d="M414.81,163.62h21c1.7,5,6.21,8.85,16,8.85,12,0,17.7-5.75,17.7-16.61v-8.7H469c-4.65,5.28-10.71,9.32-20.79,9.32-17.7,0-35.09-14-35.09-38,0-23.75,14.28-39,34.46-39,9.94,0,17.23,3.89,22.05,10.56h.31V81.66h20.33v73.58c0,11.17-3.57,18.78-9.47,24.21-6.67,6.21-16.92,9-28.72,9C430.33,188.45,417,179.14,414.81,163.62ZM470.54,118c0-11.64-6.21-21.58-18.94-21.58-10.71,0-17.85,8.39-17.85,21.74s7.14,21.42,18,21.42C465.1,139.56,470.54,129.78,470.54,118Z"/><path d="M506.91,53.3H528V72.24H506.91Zm0,28.36H528v79.63H506.91Z"/><path d="M632.18,154.3c-7.76,4.35-17.08,6.68-27.49,6.68-33.56,0-54.38-24.7-54.38-57.95s20.82-57.94,54.38-57.94,54.37,24.7,54.37,57.94c0,18.18-6.21,33.72-17.24,44.12L656.57,159l-7.14,9Zm-.77-15.38c8.7-8.23,13.36-21,13.36-35.89,0-26.1-14-45.82-40.08-45.82S564.6,76.93,564.6,103s14,45.68,40.09,45.68a42.86,42.86,0,0,0,16.62-3.11"/><path d="M725.79,158.65v-11h-.31c-5.75,7.77-12.58,12.89-24.24,12.89-16.46,0-27-9.94-27-26.56V78.33H686.8v55.31c0,10.41,6.68,16.47,18,16.47,12.74,0,21-9.64,21-22.37V78.33h12.58v80.32Z"/><path d="M803.58,147.47h-.16c-4.81,6.21-13,12.73-26.72,12.73-15.22,0-27.19-7.14-27.19-22.37,0-19,14.92-22.83,35-25.94,11.34-1.71,19.26-2.8,19.26-11.5,0-9-6.52-14.13-18-14.13-13.05,0-19.57,5.59-20,17.71H753.55c.47-15.54,10.72-27.19,32-27.19,17.09,0,29.67,6.37,29.67,25.48v38.21c0,6.53,1.55,10.1,8.54,8.55h.47v9.16a17,17,0,0,1-6.84,1.25C809.17,159.43,804.82,155.7,803.58,147.47Zm.31-18.49V115.31c-4.2,2.64-11.5,4.66-18.33,5.9-12.59,2.33-22.69,4.51-22.69,16.31,0,10.72,8.39,13,16.63,13C796.28,150.57,803.89,138.3,803.89,129Z"/><path d="M842.9,91.69h.31a27.31,27.31,0,0,1,23.72-13.31h11l.33,10.07h-.46c-1.87-.06-9.39-.06-11.88-.06-12.43,0-23,10.6-23,25.67v44.59H830.31V78.33H842.9Z"/><path d="M877.61,78.33h11.65V53h12.58V78.33h25.54l-10,10.26H901.84v52.19c0,5.6,2.95,7.46,8.08,7.46a23.71,23.71,0,0,0,6.68-1.09h.47V158a49.21,49.21,0,0,1-10.1,1.09c-10.26,0-17.71-4.2-17.71-15.54v-55H877.61Z"/><path d="M923.59,118.57c0-23.3,15.22-42.26,38.06-42.26,24.08,0,37,18.65,37,45.21H936.48c.94,16.31,9.79,28.74,25.95,28.74,11.65,0,19.42-5.59,22.21-16.47h12.28c-3.73,17.25-16.32,27-34.49,27C937.88,160.83,923.59,141.87,923.59,118.57Zm13.2-6.53h48.32c-.78-16-9-25.78-23.46-25.78C946.74,86.26,938.66,97.44,936.79,112Z"/><path d="M1025.92,91.69h.32c4.81-7.76,13.2-14.29,23.92-14.29a47.1,47.1,0,0,1,10.13,1.93l-5,11.12h-.47a15.27,15.27,0,0,0-5.59-.78c-12.43,0-23.31,9.32-23.31,24.39v44.59h-12.58V78.33h12.58Z"/><path d="M1061.94,132.55h12.9c1.71,14,11,17.87,23,17.87,13.2,0,18.64-5.75,18.64-13.21,0-9-6.21-11.34-21-14.45-15.85-3.26-30-6.52-30-24.08,0-13.36,10.25-22.06,28.89-22.06,19.89,0,29.67,9.48,31.54,25.17h-12.9c-1.24-10.56-7-15.22-19-15.22-11.5,0-16.16,5.12-16.16,11.49,0,8.7,7.77,10.41,21.6,13.21,16.16,3.26,29.67,6.83,29.67,25.32,0,16.16-13.2,24.39-31.69,24.39C1075.46,161,1063.19,150.57,1061.94,132.55Z"/></g>
+      </svg>
+    </a>
+    <div class="navbar" id="navbar">
+      <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#"><span class="clip"><span data-text="Process">Process</span></span></a><a href="#work"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#"><span class="clip"><span data-text="About">About</span></span></a>
+    </div>
+    <a class="navcta" href="#"><span>Start a project</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </nav>
+
+  <div class="content wrap">
+    <div class="herorow">
+      <div class="herotitle">
+        <h1 id="headline"><span class="hl">Your next website,</span><br class="hbr"> <span class="hl">app or brand starts here,</span><br class="hbr"> <span class="hl">and it starts properly</span></h1>
+      </div>
+      <p class="lede">Digi Quarters is a design and engineering studio in Colombo. AI speeds up the groundwork, and every pixel and line of code is checked by people with years of experience.</p>
+    </div>
+    <div class="bb-wrap">
+    <div class="bottombar" id="bottombar">
+      <div class="bb-group" aria-label="Our services"><span>Web Design &amp; Development</span><span>E-commerce Stores</span><span>Mobile Apps</span><span>Logo &amp; Brand Identity</span></div>
+      <a class="scrollcue bb-right" href="#services" aria-label="Scroll down to services">
+        <svg class="cue" width="14" height="34" viewBox="0 0 14 34" fill="none" aria-hidden="true">
+          <path class="cue-line" d="M7 1V32" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path class="cue-head" d="M1.5 26.5L7 32l5.5-5.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+    </div>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <svg class="bigmark" id="bigmark" viewBox="0 0 202.68 200">
+      <defs>
+        <filter id="lblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="lbBlur" stdDeviation="3"/></filter>
+      </defs>
+      <path id="markfill" fill="#FFFFFF" d="M201.43,199.71h1.13L152.8,174.54l.38-.36a87.55,87.55,0,0,0,5.9-6.56l.63-.77c.4-.5.78-1,1.16-1.51.12-.15.24-.29.35-.45a91.54,91.54,0,0,0,9.6-16c.4-.83.78-1.68,1.16-2.54a110.48,110.48,0,0,0,8.43-32.63c.17-1.62.32-3.26.43-4.92.19-2.92.3-5.89.3-8.9,0-.9,0-1.79,0-2.68q-.08-4-.39-7.89c-.14-1.72-.31-3.44-.52-5.13s-.45-3.38-.72-5a107.32,107.32,0,0,0-8.43-27.81q-1-2.13-2.07-4.18t-2.24-4A88.62,88.62,0,0,0,156,28.44q-1.51-1.67-3.12-3.25-.81-.8-1.62-1.56C135.33,8.74,113.64,0,87.44,0L85.61,0V0H32A32,32,0,0,0,0,32V169.29A30.71,30.71,0,0,0,30.71,200h172ZM86.25,156.3H47.08V64A23.36,23.36,0,0,1,70.44,40.6h16.9c33.29,0,49.08,27.6,49.08,60.74S119.54,156.3,86.25,156.3Z"/>
+      <path id="markline" fill="none" stroke="#FFFFFF" stroke-opacity=".6" filter="url(#lblur)" stroke-width=".8" stroke-linejoin="round" stroke-linecap="round" d="M201.43,199.71h1.13L152.8,174.54l.38-.36a87.55,87.55,0,0,0,5.9-6.56l.63-.77c.4-.5.78-1,1.16-1.51.12-.15.24-.29.35-.45a91.54,91.54,0,0,0,9.6-16c.4-.83.78-1.68,1.16-2.54a110.48,110.48,0,0,0,8.43-32.63c.17-1.62.32-3.26.43-4.92.19-2.92.3-5.89.3-8.9,0-.9,0-1.79,0-2.68q-.08-4-.39-7.89c-.14-1.72-.31-3.44-.52-5.13s-.45-3.38-.72-5a107.32,107.32,0,0,0-8.43-27.81q-1-2.13-2.07-4.18t-2.24-4A88.62,88.62,0,0,0,156,28.44q-1.51-1.67-3.12-3.25-.81-.8-1.62-1.56C135.33,8.74,113.64,0,87.44,0L85.61,0V0H32A32,32,0,0,0,0,32V169.29A30.71,30.71,0,0,0,30.71,200h172ZM86.25,156.3H47.08V64A23.36,23.36,0,0,1,70.44,40.6h16.9c33.29,0,49.08,27.6,49.08,60.74S119.54,156.3,86.25,156.3Z"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== Section 2 · Services ===== -->
+<section class="svc2" id="services" aria-labelledby="services-title">
+  <div class="wrap svc2-grid">
+    <div>
+      <h2 class="svc2-statement" id="services-title"><span class="sl">Built to work.</span><br> <span class="sl">Designed to perform.</span><br> <span class="sl">Branded to be remembered.</span></h2>
+      <div class="svc2-copy">
+      <p class="svc2-body svc2-lead">Digi Quarters designs and builds websites, e-commerce stores, web and mobile apps, and brand identities where careful design meets solid engineering. AI-assisted planning and production mean shorter timelines and smarter budgets for you. Then people with 20+ years in design and development check and refine everything, because speed should never cost quality.</p>
+      <p class="svc2-body svc2-close">We work with founders and teams who care about the details.</p>
+      </div>
+    </div>
+    <nav aria-label="Services">
+      <ul class="svc2-list">
+          <li><a href="#"><span class="roll"><span data-text="Web Design &amp; Development">Web Design &amp; Development</span></span></a></li>
+          <li><a href="#"><span class="roll"><span data-text="E-commerce Stores">E-commerce Stores</span></span></a></li>
+          <li><a href="#"><span class="roll"><span data-text="Mobile Apps">Mobile Apps</span></span></a></li>
+          <li><a href="#"><span class="roll"><span data-text="Logo &amp; Brand Identity">Logo &amp; Brand Identity</span></span></a></li>
+      </ul>
+      <a class="svc2-all" href="#"><span class="lbl">Explore services</span><span class="dot-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </nav>
+  </div>
+</section>
+
+</div>
+
+<!-- ===== Section 3 · Selected work (test) ===== -->
+<div class="work-veil" aria-hidden="true"><div class="work-head"><p class="h2">Our Work</p><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="work-pin">
+    <div class="work-track">
+      <div class="work-intro"><div class="work-head"><h2 id="work-title">Our Work</h2><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="../img/sosl-website-960.webp 960w, ../img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="../img/sosl-website-1920.jpg" srcset="../img/sosl-website-960.jpg 960w, ../img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="lazy" decoding="async">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="../img/menik-co-website-960.webp 960w, ../img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="../img/menik-co-website-1920.jpg" srcset="../img/menik-co-website-960.jpg 960w, ../img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Menik &amp; Co.</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="../img/sosl-brand-identity-960.webp 960w, ../img/sosl-brand-identity-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="../img/sosl-brand-identity-1920.jpg" srcset="../img/sosl-brand-identity-960.jpg 960w, ../img/sosl-brand-identity-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka billboard showing Sigiriya rock at sunrise with the SOSL logo" loading="lazy" decoding="async">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Spirit of Sri Lanka</h3><p>Logo &amp; brand identity</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="../img/menik-co-website-960.webp 960w, ../img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="../img/menik-co-website-1920.jpg" srcset="../img/menik-co-website-960.jpg 960w, ../img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Menik &amp; Co.</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="../img/sosl-website-960.webp 960w, ../img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
+          <img src="../img/sosl-website-1920.jpg" srcset="../img/sosl-website-960.jpg 960w, ../img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="lazy" decoding="async">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
+      </figure>
+      <div class="work-end"><p class="stmt" id="stmt">We build websites people remember.<br> We give brands a sharper sense of self.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+const GRAD = "data:image/jpeg;base64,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";
+document.querySelectorAll('.gimg').forEach(i => i.setAttribute('href', GRAD));
+
+
+gsap.registerPlugin(DrawSVGPlugin, SplitText);
+
+// wave shape for the "pour" — a wide liquid body with a sine top edge
+(function buildWave(){
+  const amp = 3, period = 28, x0 = 30, x1 = 260, depth = 230;
+  let d = `M${x0} 0`;
+  for (let x = x0; x <= x1; x += 5) d += ` L${x} ${(Math.sin((x / period) * Math.PI * 2) * amp).toFixed(2)}`;
+  d += ` L${x1} ${depth} L${x0} ${depth} Z`;
+  document.getElementById('nwave').setAttribute('d', d);
+})();
+
+// split the headline once; mark the last word for the gradient sweep
+document.fonts.ready.then(() => window.DQ_READY).then(() => {
+  const head = SplitText.create('#headline', { type: 'words,chars' });
+  const lede = SplitText.create('.lede', { type: 'words' });
+  window.__chars = head.chars;
+  window.__lede = lede.words;
+  init();
+});
+
+let intro, glow = null;
+
+function init(){
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // the gradient inside the Q drifts slowly so its colours flow through the counter
+    gsap.fromTo('.qgrad', { attr: { x: -110 } }, { attr: { x: 40 }, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.fromTo('.qgrad', { attr: { y: -40 } }, { attr: { y: 36 }, duration: 4.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.cue', { y: 5, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.timeline({ repeat: -1, repeatDelay: .3 })
+      .fromTo('.cue-line', { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', duration: 1.2, ease: 'power2.inOut' })
+      .to('.cue-line', { drawSVG: '100% 100%', duration: 1.0, ease: 'power2.inOut' }, '+=.5');
+    playIntro();
+  });
+
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    gsap.set('#bigmark', { autoAlpha: 0 });
+    gsap.set(['#orb', '#navmark', '#wordmark path', '.navbar', '.navcta', '#bottombar', window.__chars, window.__lede], { autoAlpha: 1, clearProps: 'transform' });
+    gsap.set('#nwave', { y: 0 });
+    gsap.set([window.__chars, window.__lede], { filter: 'none' });
+  });
+}
+
+// ---- idea 1 + 3: the intro timeline
+function playIntro(){
+  if (intro) intro.kill();
+  if (glow) { glow.forEach(t => t.kill()); glow = null; }
+  gsap.set(['#qhalo', '#qsheenel'], { opacity: 0 });
+  const big = document.getElementById('bigmark');
+  const wave = document.getElementById('nwave');
+  const letters = gsap.utils.toArray('#wordmark path');
+  const chars = window.__chars, ledeWords = window.__lede;
+  const links = gsap.utils.toArray('.navbar, .navcta');
+
+  // reset
+  gsap.set(big, { x: 0, y: 0, scale: 1, autoAlpha: 1 });
+  gsap.set('#markline', { drawSVG: '0%', autoAlpha: 1 });
+  gsap.set('#lbBlur', { attr: { stdDeviation: 3 } });
+  gsap.set('#markfill', { fillOpacity: 0 });
+  gsap.set(wave, { y: 165, x: 0 });
+  gsap.set(['#navmark', '#orb'], { autoAlpha: 0 });
+  gsap.set(links, { autoAlpha: 0, y: -14 });
+  gsap.set(['#bottombar'], { autoAlpha: 0 });
+  gsap.set('#bottombar', { y: 16 });
+  gsap.set(letters, { autoAlpha: 0, y: 60 });
+  gsap.set([chars, ledeWords], { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
+
+  intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+  // 1 · outlines draw on
+  intro.to('#markline', { drawSVG: '100%', duration: 1.8, ease: 'power2.inOut' })
+       .to('#lbBlur', { attr: { stdDeviation: 0 }, duration: 1.9, ease: 'power2.out' }, '<')
+  // 2 · the mark solidifies
+       // the white fill fades in from 0 to 100%
+       .to('#markfill', { fillOpacity: 1, duration: .8, ease: 'power1.inOut' }, '-=.2')
+  // 4 · smooth glide to the top-left: separate eases on x and y give a gentle arc
+       .addLabel('dock', '+=.35')
+       .to(big, { x: () => target(big).x, duration: 1.6, ease: 'expo.inOut' }, 'dock')
+       .to(big, { y: () => target(big).y, duration: 1.6, ease: 'power4.inOut' }, 'dock')
+       .to(big, { scale: () => target(big).s, duration: 1.6, ease: 'expo.inOut' }, 'dock')
+       .fromTo(big, { rotation: 0 }, { rotation: -3, duration: .8, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 'dock')
+       .set('#navmark', { autoAlpha: 1 }, 'dock+=1.6')
+       .set(big, { autoAlpha: 0 }, 'dock+=1.6')
+  // 5 · gradient pours into the docked mark, then the wordmark and nav arrive
+       .to(wave, { y: 28, duration: 1.4, ease: 'power2.out' }, 'dock+=1.6')
+       .to(wave, { x: -60, duration: 1.4, ease: 'none' }, '<')
+       .to('#orb', { autoAlpha: 1, duration: 3, ease: 'power2.out' }, 'dock+=1.1')
+       .to(letters, { autoAlpha: 1, y: 0, duration: .7, stagger: .035 }, 'dock+=1.45')
+       .to(links, { autoAlpha: 1, y: 0, duration: .7, stagger: .07 }, 'dock+=1.6')
+  // headline and line two resolve from blur to clear
+       .to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out' }, 'dock+=1.8')
+       .to(ledeWords, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1, stagger: .05, ease: 'power2.out' }, '-=.7')
+       .to('#bottombar', { autoAlpha: 1, y: 0, duration: .8 }, '-=.6')
+       .add(startGlow, 'dock+=3.2')
+;
+}
+
+// slow, subtle glow inside the Q once the gradient has poured in
+function startGlow(){
+  glow = [
+    gsap.fromTo('#qhalo', { opacity: 0 }, { opacity: .55, duration: 2.4, ease: 'sine.inOut' }),
+    gsap.to('#qhalo', { opacity: .2, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 }),
+    gsap.to('#qsheenel', { opacity: .7, duration: 3.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
+    gsap.fromTo('#qsheenel', { attr: { cx: 68 } }, { attr: { cx: 115 }, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 })
+  ];
+}
+
+// where the big mark should land: the mark inside the nav logo
+function target(big){
+  gsap.set(big, { x: 0, y: 0, scale: 1 });
+  const b = big.getBoundingClientRect();
+  const n = document.getElementById('navlogo').getBoundingClientRect();
+  const navMarkW = n.width * (202.68 / 1129.21);
+  return { x: n.left - b.left, y: n.top - b.top, s: navMarkW / b.width };
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const hero = document.getElementById('hero');
+const canvas = document.getElementById('orb');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setClearColor(0x000000, 1);   // flat black behind the silk (the dark top band shows this)
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+camera.position.set(0, 2.2, 6.5);
+camera.lookAt(0, .12, 0);
+
+const tex = new THREE.TextureLoader().load(GRAD, () => { renderer.compile(scene, camera); render(); window.dispatchEvent(new Event('dq:bg')); });
+tex.colorSpace = THREE.SRGBColorSpace;
+tex.wrapS = tex.wrapT = THREE.MirroredRepeatWrapping;
+
+const NOISE = `
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+  vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+  float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);
+  vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+  vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+  return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
+
+const uniforms = {
+  uTime: { value: 0 }, uTex: { value: tex },
+  uMouse: { value: new THREE.Vector2(0, 0) }, uPush: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uOff: { value: 0 }
+};
+// where the silk fades out: an organic island, softly broken at its border
+const EDGE = `
+  float silkMask(vec2 uv, float t){
+    vec2 c = (uv - vec2(.56, .5)) * vec2(1.9, 2.25);
+    float e = length(c) + snoise(vec3(uv * 3.2, t * .06)) * .16;
+    return smoothstep(.98, .62, e);
+  }`;
+function silkMaterial(seed, dim, fadeNear, fadeFar){
+ return new THREE.ShaderMaterial({
+  uniforms: { ...uniforms, uSeed: { value: seed }, uDim: { value: dim }, uFade: { value: new THREE.Vector2(fadeNear, fadeFar) } },
+  side: THREE.DoubleSide, transparent: true, depthWrite: false,
+  vertexShader: NOISE + `
+    uniform float uTime; uniform vec2 uMouse; uniform float uSeed; uniform float uPush;
+    varying vec3 vWorld; varying vec2 vUv; varying float vH; varying vec3 vN;
+    float H(vec2 q){
+      float t = uTime * .1;
+      float h = snoise(vec3(q.x * .2 + uSeed, q.y * .32, t)) * .75
+              + snoise(vec3(q.x * .45 + t, q.y * .55 + uSeed, t * 1.3)) * .18;
+      float d = distance(q, uMouse);
+      return h + exp(-d * d * (.3 - uPush * .14)) * (.4 + uPush * 1.1);
+    }
+    void main(){
+      vec3 p = position;
+      float h = H(p.xy);
+      float e = .06;
+      vec3 tx = vec3(e, 0., H(p.xy + vec2(e, 0.)) - h);
+      vec3 ty = vec3(0., e, H(p.xy + vec2(0., e)) - h);
+      vN = normalize(mat3(modelMatrix) * normalize(cross(tx, ty)));
+      p.z += h;
+      vH = h; vUv = uv;
+      vec4 w = modelMatrix * vec4(p, 1.);
+      vWorld = w.xyz;
+      gl_Position = projectionMatrix * viewMatrix * w;
+    }`,
+  fragmentShader: NOISE + EDGE + `
+    uniform sampler2D uTex; uniform float uTime; uniform vec2 uRes; uniform float uOff; uniform float uDim; uniform vec2 uFade;
+    varying vec3 vWorld; varying vec2 vUv; varying float vH; varying vec3 vN;
+    void main(){
+      vec3 n = normalize(vN);
+      vec3 v = normalize(cameraPosition - vWorld);
+      vec2 uv = vUv * vec2(1.4, 1.) + vec2(vH * .2 + uTime * .01, vH * .14);
+      vec3 col = texture2D(uTex, uv).rgb;
+      vec3 l = normalize(vec3(-.4, .9, .5));
+      float diff = max(dot(n, l), 0.);
+      float spec = pow(max(dot(reflect(-l, n), v), 0.), 30.);
+      float fres = pow(1. - max(dot(n, v), 0.), 3.);
+      col = col * (.12 + .62 * diff) + spec * .12 + col * fres * .25;
+      float dist = length(cameraPosition - vWorld);
+      col *= smoothstep(uFade.y, uFade.x, dist) * uDim;
+      vec2 s = (gl_FragCoord.xy - vec2(0., uOff)) / uRes;  // measured from the first screen, not the fade band
+      // keep the headline area (bottom-left) and the top band dark
+      float keep = smoothstep(.2, 1.05, s.x * .9 + s.y * .4);
+      col *= mix(.06, 1., keep * keep);
+      col *= smoothstep(.75, .6, s.y);
+      col *= .8;
+      float a = smoothstep(0., .08, vUv.x) * smoothstep(1., .92, vUv.x) * smoothstep(1., .9, vUv.y);
+      gl_FragColor = vec4(col, a);
+      #include <colorspace_fragment>
+    }`
+ });
+}
+// far layer: wider, further back, dimmer, its own waves — sits behind and above the main sheet
+const far = new THREE.Mesh(new THREE.PlaneGeometry(30, 12, 300, 120), silkMaterial(17.3, .55, 6., 22.));
+far.rotation.x = -Math.PI / 2.2;
+far.position.set(0, -.55, -7);
+scene.add(far);
+// main layer
+const surface = new THREE.Mesh(new THREE.PlaneGeometry(18, 9, 320, 180), silkMaterial(0., 1., 4.5, 13.));
+surface.rotation.x = -Math.PI / 2.35;
+surface.position.y = -1.25;
+scene.add(surface);
+
+
+
+scene.fog = null;
+
+function layout(){
+  // the canvas covers the hero plus the fade band below it; the camera is framed for the first screen only
+  // and setViewOffset simply extends that same view downward, so the hero looks exactly as before
+  const w = hero.clientWidth, h = hero.clientHeight, pr = renderer.getPixelRatio();
+  const band = parseFloat(getComputedStyle(hero).paddingBottom) || 0, hv = Math.max(1, h - band);
+  renderer.setSize(w, h, false);
+  uniforms.uRes.value.set(w * pr, hv * pr);
+  uniforms.uOff.value = band * pr;
+  camera.aspect = w / hv;
+  camera.fov = w < 768 ? 58 : 40;
+  camera.setViewOffset(w, hv, 0, 0, w, h);
+  render();
+}
+const target = new THREE.Vector2(), mouse = new THREE.Vector2(), rayAt = new THREE.Vector2();
+addEventListener('pointermove', e => {
+  target.set((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1));
+  const r = canvas.getBoundingClientRect();   // the swell follows the cursor on the taller canvas
+  rayAt.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
+});
+function render(){ renderer.render(scene, camera); }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = new THREE.Clock();
+let running = true;
+document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running && !reduce) tick(); });
+const ray = new THREE.Raycaster(), proxy = new THREE.Mesh(new THREE.PlaneGeometry(40, 40));
+proxy.rotation.copy(surface.rotation); proxy.position.copy(surface.position); proxy.updateMatrixWorld();
+const aim = new THREE.Vector2(0, 0), pos = new THREE.Vector2(0, 0);
+const fine = matchMedia('(pointer: fine)').matches;
+let press = 0, yaw = 0, pitch = 0;
+const prev = new THREE.Vector2();
+function tick(){
+  if (!running) return;
+  uniforms.uTime.value = clock.getElapsedTime();
+  ray.setFromCamera(rayAt, camera);
+  const hit = ray.intersectObject(proxy)[0];
+  if (hit) { const l = proxy.worldToLocal(hit.point.clone()); aim.set(l.x, l.y); }
+  // the swell follows the cursor smoothly, without overshoot
+  pos.lerp(aim, .04);
+  uniforms.uMouse.value.copy(pos);
+  mouse.lerp(target, .035);
+  // cursor movement alone steers the view and lifts the silk; moving faster lifts it more
+  const speed = fine ? Math.min(target.distanceTo(prev) * 22, 1) : 0; prev.copy(target);
+  press += (Math.max(speed, fine ? .35 : 0) - press) * .05;
+  uniforms.uPush.value = press;
+  yaw += ((fine ? -target.x * .55 : 0) - yaw) * .04;
+  pitch += ((fine ? target.y * .35 : 0) - pitch) * .04;
+  const r = 6.5, bx = mouse.x * 1.1;
+  camera.position.set(bx * Math.cos(yaw) + r * Math.sin(yaw), 2.2 + mouse.y * .35 + pitch * 1.6, r * Math.cos(yaw) - bx * Math.sin(yaw));
+  camera.lookAt(0, .12, 0);
+  render();
+  requestAnimationFrame(tick);
+}
+addEventListener('resize', layout);
+layout();
+if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
+</script>
+
+<script>
+// ===== Smooth scroll (Lenis), heavy and cinematic; off for "Reduce motion"
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.9, touchMultiplier: 1.3, smoothWheel: true,
+      // (test page) a trackpad sends a fast stream of small steps and races through the projects; slow it there only
+      virtualScroll: d => {
+        const e = d.event;
+        if (window.DQ_IN_WORK && e.type === 'wheel') {
+          const pad = e.wheelDeltaY ? Math.abs(e.wheelDeltaY) === Math.abs(e.deltaY) * 3 : (e.deltaMode === 0 && !Number.isInteger(e.deltaY));
+          if (pad) { d.deltaY *= 0.45; d.deltaX *= 0.45; }
+        }
+        return true;
+      } });
+    window.lenis = lenis;
+    lenis.stop();                                   // held still while the preloader plays
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+    }
+  }
+  (window.DQ_READY || Promise.resolve()).then(() => lenis && lenis.start());
+  // in-page links glide instead of jumping; empty "#" links do nothing for now
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href'); e.preventDefault();
+    if (id.length < 2) return;
+    const el = document.querySelector(id); if (!el) return;
+    lenis ? lenis.scrollTo(el, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4) }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', id);
+  });
+}
+
+// ===== Section 2 · scroll reveal (text lives in the HTML; only the entrance is animated)
+(window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
+  if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const sec = document.getElementById('services');
+    const words = SplitText.create('#services-title', { type: 'words' }).words;
+    gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 70%', once: true } })
+      .from(words, { autoAlpha: 0, filter: 'blur(10px)', y: 10, duration: 1, stagger: .045, ease: 'power2.out' })
+      .from('.svc2-body', { autoAlpha: 0, y: 16, duration: .9, stagger: .12, ease: 'power3.out' }, '-=.55')
+      .from('.svc2-list li', { autoAlpha: 0, filter: 'blur(10px)', y: 26, duration: 1, stagger: .07, ease: 'power2.out', clearProps: 'filter' }, 0.15)   // blurs in like the title
+      .from('.svc2-all', { autoAlpha: 0, y: 12, duration: .7, ease: 'power3.out' }, '-=.4');
+  });
+});
+</script>
+<script>
+// ===== Parallax with depth: background slowest, text layers faster, each line at its own speed
+(window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add({ desk: '(min-width: 769px) and (prefers-reduced-motion: no-preference)', mob: '(max-width: 768px) and (prefers-reduced-motion: no-preference)' }, ctx => {
+    const k = ctx.conditions.desk ? 1 : .55;           // gentler on phones
+    const hero = document.getElementById('hero');
+    const heroST = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+    // hero, back to front. The silk sinks and slowly swells (camera pushing in); the headline is the
+    // closest layer: one solid block that lifts fastest and recedes a touch, so it feels like it passes the viewer
+    gsap.fromTo('#orb', { yPercent: 0, scale: 1 }, { yPercent: 34, scale: 1.14, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: heroST });
+    // headline + body text travel together as one layer; the separator line, services and Scroll as another
+    gsap.fromTo('.herorow', { y: 0, autoAlpha: 1 },
+      { y: -300 * k, autoAlpha: .15, ease: 'none', scrollTrigger: heroST });   // straight up only, no sideways drift
+    gsap.fromTo('.bb-wrap', { y: 0 }, { y: -90 * k, ease: 'none', scrollTrigger: heroST });
+
+    // services: each column is one deep layer that drifts through the section; inside it, lines get small
+    // extra offsets of their own, so they breathe without ever running into each other
+    // (test page) the layers settle into place exactly when services comes to rest in the middle of the screen
+    const sec = document.getElementById('services');
+    const grid = sec.querySelector('.svc2-grid');
+    const secST = { trigger: grid, start: 'top bottom', end: window.DQ_SVC_HOLD(.25), scrub: true };   // ends where services comes to rest
+    const [left, right] = sec.querySelectorAll('.svc2-grid > *');
+    gsap.fromTo(left,  { y: 90 * k },  { y: 0, ease: 'power1.out', scrollTrigger: secST });
+    gsap.fromTo(right, { y: 150 * k }, { y: 0, ease: 'power1.out', scrollTrigger: secST });   // the list sits a layer closer
+    gsap.utils.toArray('#services-title .sl').forEach((el, i) => {
+      gsap.fromTo(el, { y: i * 12 * k }, { y: 0, ease: 'power1.out', scrollTrigger: secST });
+    });
+    gsap.utils.toArray('.svc2-list li > a').forEach((el, i) => {
+      gsap.fromTo(el, { y: i * 10 * k }, { y: 0, ease: 'power1.out', scrollTrigger: secST });
+    });
+  });
+  ScrollTrigger.refresh();
+});
+</script>
+<script>
+// ===== Section 3 + 4 (test): black opens over services from a vertical line, "Our Work" slides left and the projects follow, statement lights up
+(window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
+    //     then the black opens from a dot in the centre, slowly, with the "Work" title already inside it
+    const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.6, total = ease + hold + open;
+    // a thin full-height line in the centre widens left and right to fill the screen; scrolling back up narrows it away
+    const c = { v: 0, h: 0 };
+    const clip = () => {
+      // a slightly leaning line (about 6°, 3.5° on phones) through the centre that widens until it covers the screen
+      const W = innerWidth, H = innerHeight, s = H / 2 * Math.tan((W < 768 ? 3.5 : 6) * Math.PI / 180);   // a gentler lean on tall phone screens
+      const hw = .5 + (W / 2 + s) * c.h, cx = W / 2;
+      gsap.set('.work-veil', { clipPath: `polygon(${cx - hw + s}px 0px, ${cx + hw + s}px 0px, ${cx + hw - s}px ${H}px, ${cx - hw - s}px ${H}px)`,
+        visibility: c.h > 0.0005 ? 'visible' : 'hidden' });   // hidden until the opening starts
+    };
+    c.v = 1;   // full height from the start: a thin vertical line that only widens
+    const opening = window.DQ_OPEN = gsap.timeline({ paused: true, onUpdate: clip })
+      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'sine.inOut' })
+      // as the black widens, the services copy slowly blurs and fades (like the headline's entrance, in reverse), each column easing outwards: left to the left, right to the right
+      .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => -Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0)
+      .fromTo('.svc2-grid > :last-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0);
+    clip();
+    ScrollTrigger.addEventListener('refresh', clip);
+    let seek;
+    const stay = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: '.top-stack', anticipatePin: 1,
+      // the opening (and closing, on the way back up) trails the scroll a little, so it always moves softly
+      onUpdate: self => {
+        const p = gsap.utils.clamp(0, 1, (self.progress * total - ease - hold) / open);
+        seek && seek.kill(); seek = gsap.to(opening, { progress: p, duration: 1.1, ease: 'power3.out' });
+      } } });
+    // hero and services keep moving at scroll speed, then slow to rest together; then everything holds
+    stay.to(['.hero', '.svc2'], { y: -ease / 2, duration: ease, ease: 'power1.out' }, 0)
+        .to({}, { duration: hold + open });
+
+    // the work section is lifted so it reaches the top of the screen exactly as the black finishes opening
+    const workEl = document.querySelector('.work');
+    const lift = () => {
+      const svc = document.querySelector('.svc2'), g = document.querySelector('.svc2-grid');
+      workEl.style.marginTop = '0px';
+      const sb = svc.offsetTop + svc.offsetHeight, gt = svc.offsetTop + g.offsetTop, gh = g.offsetHeight;
+      const below = gh > innerHeight * .8 ? sb - (gt + gh) + innerHeight - 48 : sb - (gt + gh / 2) + innerHeight / 2;   // svc2 bottom, measured from the top of the screen, when services rests
+      workEl.style.marginTop = -(below + ease / 2) + 'px';   // + the distance services eased up while coming to rest
+    };
+    lift(); ScrollTrigger.addEventListener('refreshInit', lift);
+
+    // 2 · horizontal scroll: "Work", the projects, then the statement, in one line; a little faster than the scroll so the projects come in sooner
+    const track = document.querySelector('.work-track');
+    const dist = () => track.scrollWidth - innerWidth;
+    const hz = window.DQ_HZ = gsap.to(track, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist() * .65, scrub: true, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
+
+    // the title in the black panel hands over to the identical one at the start of the track (same spot, so it never jumps)
+    ScrollTrigger.create({ trigger: '.work-pin', start: 'top top', onEnter: () => swap(true), onLeaveBack: () => swap(false) });
+    ScrollTrigger.create({ trigger: '.work-pin', start: 'top top', end: () => hz.scrollTrigger.end, onToggle: self => { window.DQ_IN_WORK = self.isActive; } });
+    function swap(on) { document.querySelector('.work-intro').classList.toggle('on', on); gsap.set('.work-veil .work-head', { autoAlpha: on ? 0 : 1 }); }
+
+    // depth: each project grows as it reaches the middle and shrinks as it leaves (always on the same line), brightens in the
+    // middle, its screenshot drifts the other way inside the frame, and its caption trails behind
+    gsap.utils.toArray('.work-card').forEach(card => {
+      const st = { trigger: card, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true };
+      gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
+        .fromTo(card, { scale: .8 }, { scale: 1, duration: 1 }).to(card, { scale: .8, duration: 1 })
+        .fromTo(card.querySelector('.work-dim'), { opacity: .65 }, { opacity: 0, duration: 1 }, 0).to(card.querySelector('.work-dim'), { opacity: .65, duration: 1 }, 1)
+        .fromTo(card.querySelector('picture'), { xPercent: -2.5 }, { xPercent: 2.5, duration: 2, ease: 'none' }, 0)
+        .fromTo(card.querySelector('figcaption'), { x: 80 }, { x: -80, duration: 2, ease: 'none' }, 0);
+    });
+
+
+    // 3 · statement: arrives straight after the last project; its words brighten one by one as it slides in
+    //     it appears the way the hero headline does: letter by letter, from blurred to sharp, rising slightly
+    const chars = SplitText.create('#stmt', { type: 'words,chars' }).chars;
+    gsap.set(chars, { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
+    const stmtIn = gsap.to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out', paused: true });
+    ScrollTrigger.create({ trigger: '.work-end', containerAnimation: hz, start: 'left 60%',
+      onEnter: () => stmtIn.play(), onLeaveBack: () => stmtIn.reverse() });
+  });
+  ScrollTrigger.refresh();
+});
+</script>
+
+<!-- ===== Work section background (test): a deep field of glowing particles in the brand reds, drifting slowly;
+     it moves with the horizontal scroll, near ones faster than far ones, so the projects sit in a space with depth ===== -->
+<script type="module">
+import * as THREE from 'three';
+const veil = document.querySelector('.work-veil');
+if (veil) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = innerWidth < 768;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'work-bg'; canvas.setAttribute('aria-hidden', 'true');
+  veil.prepend(canvas);
+
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'low-power' }); }
+  catch (e) { canvas.remove(); }
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setClearColor(0x0B0B0B, 1);
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0B0B0B, 0.018);
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
+    camera.position.set(0, 0, 30);
+
+    // particles spread through a long, deep box (the camera travels along it as the projects scroll)
+    const N = small ? 420 : 950, SPAN = 120;
+    const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), seed = new Float32Array(N), size = new Float32Array(N);
+    const palette = ['#FC3224', '#DF111D', '#A7112A', '#FFBD89', '#F4F5F3'].map(c => new THREE.Color(c));
+    for (let i = 0; i < N; i++) {
+      pos[i * 3]     = (Math.random() - .5) * (SPAN + 60);
+      pos[i * 3 + 1] = (Math.random() - .5) * 46;
+      pos[i * 3 + 2] = -Math.random() * 70 + 12;             // from just in front of the projects to far behind them
+      const r = Math.random(), c = palette[r < .34 ? 0 : r < .58 ? 1 : r < .74 ? 2 : r < .9 ? 3 : 4];
+      col.set([c.r, c.g, c.b], i * 3);
+      seed[i] = Math.random() * 100;
+      const r2 = Math.random();
+      size[i] = r2 < .012 ? 70 + Math.random() * 90 : r2 < .08 ? 8 + Math.random() * 14 : 1.2 + Math.random() * 2.6;   // a few wide red glows, some soft bokeh, mostly fine dust
+      if (r2 < .012) { const g = palette[Math.random() < .6 ? 1 : 2]; col.set([g.r, g.g, g.b], i * 3); }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
+    geo.setAttribute('size', new THREE.BufferAttribute(size, 1));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true,
+      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uReveal: { value: 0 },
+                  fogColor: { value: scene.fog.color }, fogDensity: { value: scene.fog.density } },
+      vertexShader: `
+        attribute float seed; attribute float size; attribute vec3 color;
+        uniform float uTime; uniform float uPx;
+        varying vec3 vCol; varying float vA; varying float vBig;
+        #include <fog_pars_vertex>
+        void main(){
+          vec3 p = position;
+          p.x += sin(uTime * .05 + seed) * 1.6;
+          p.y += sin(uTime * .07 + seed * 1.7) * 1.2 + cos(uTime * .03 + seed) * .8;
+          vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mvPosition;
+          gl_PointSize = size * uPx * (60.0 / -mvPosition.z);
+          vCol = color; vBig = step(5.0, size) + step(60.0, size);
+          vA = .6 + .4 * sin(uTime * (.6 + fract(seed) * .9) + seed * 6.0);   // slow twinkle
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `
+        uniform float uReveal;
+        varying vec3 vCol; varying float vA; varying float vBig;
+        #include <fog_pars_fragment>
+        void main(){
+          float d = length(gl_PointCoord - .5);
+          float a = vBig > 1.5 ? pow(smoothstep(.5, .0, d), 2.0) * .1 : vBig > .5 ? smoothstep(.5, .0, d) * .22 : smoothstep(.5, .1, d) * .6;   // kept quiet: a background, not a feature
+          gl_FragColor = vec4(vCol, a * vA * uReveal);
+          #include <fog_fragment>
+        }`
+    });
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
+
+    const resize = () => {
+      const w = innerWidth, h = innerHeight;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    };
+    resize(); addEventListener('resize', resize);
+
+    // the pointer nudges the camera a little, for a sense of looking into the space
+    const mouse = { x: 0, y: 0 };
+    addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; }, { passive: true });
+
+    const clock = new THREE.Clock();
+    let camX = 0, camZ = 30, t = 0;
+    const frame = () => {
+      const visible = veil.style.visibility === 'visible' && getComputedStyle(veil).opacity !== '0';
+      if (visible && !document.hidden) {
+        const dt = Math.min(clock.getDelta(), .05);
+        if (!reduce) t += dt;
+        const hp = window.DQ_HZ ? window.DQ_HZ.progress() : 0;        // horizontal scroll progress
+        const op = window.DQ_OPEN ? window.DQ_OPEN.progress() : 1;    // opening progress
+        const tx = hp * SPAN * .55, tz = 30 - op * 6;                  // travel sideways with the projects; ease in as it opens
+        camX += (tx - camX) * .08; camZ += (tz - camZ) * .12;   // zoom-in follows the opening a bit faster
+        camera.position.x = camX + mouse.x * 2.2;
+        camera.position.y = -mouse.y * 1.4;
+        camera.position.z = camZ;
+        camera.lookAt(camX, 0, -20);
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uReveal.value = Math.min(1, op * 1.4);
+        renderer.render(scene, camera);
+      } else clock.getDelta();
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+}
+</script>
+
+<script>
+// ===== Keep the hero intro copy and the services list on one left edge (two-column layouts, 1000px and up).
+// Both sit against the right edge of the screen; the copy takes the list's width so their left edges match.
+(() => {
+  const lede = document.querySelector('.lede'), list = document.querySelector('.svc2-list');
+  if (!lede || !list) return;
+  const col = list.closest('.svc2-grid > *');
+  const xOf = el => window.gsap ? gsap.getProperty(el, 'x') : 0;   // ignore any sideways animation in progress
+  const align = () => {
+    lede.style.flexBasis = ''; lede.style.maxWidth = '';
+    if (innerWidth < 1000) return;
+    const lr = lede.getBoundingClientRect();
+    const hRight = Math.max(...[...document.querySelectorAll('#headline .hl')].map(e => e.getBoundingClientRect().right));
+    if (lr.left < hRight) return;                                    // the copy sits under the headline here: nothing to line up
+    const listLeft = list.getBoundingClientRect().left - xOf(col);
+    const x = listLeft, contentRight = lr.right, left = lr.left - xOf(lede);
+    if (x - hRight < 16 || contentRight - x < 320) return;           // would crowd the headline: leave as is
+    const w = (contentRight - x) + 'px'; lede.style.flexBasis = w; lede.style.maxWidth = w;   // both stay on the right edge; the copy takes the list's width
+  };
+  const run = () => { align(); window.ScrollTrigger && ScrollTrigger.refresh(); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(run));
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); });
+})();
+</script>
+</body>
+</html>
