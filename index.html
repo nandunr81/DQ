@@ -823,13 +823,16 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const sec = document.getElementById('services');
-    const words = SplitText.create('#services-title', { type: 'words' }).words;
-    // starts once the text block is just past the lower part of the screen; slow, unhurried reveal
+    // same reveal as the hero copy: headline letter by letter, then the paragraphs word by word, both from blur to clear;
+    // the right column (services list, then the button) starts with the headline, a beat later
+    const chars = SplitText.create('#services-title', { type: 'words,chars' }).chars;
+    const bodyWords = SplitText.create('.svc2-body', { type: 'words' }).words;
+    const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
     gsap.timeline({ scrollTrigger: { trigger: sec.querySelector('.svc2-grid'), start: 'top 62%', once: true } })
-      .from(words, { autoAlpha: 0, filter: 'blur(10px)', y: 10, duration: 1.4, stagger: .07, ease: 'power2.out' })
-      .from('.svc2-body', { autoAlpha: 0, y: 16, duration: 1.25, stagger: .18, ease: 'power3.out' }, '-=.7')
-      .from('.svc2-list li', { autoAlpha: 0, filter: 'blur(10px)', y: 26, duration: 1.35, stagger: .1, ease: 'power2.out', clearProps: 'filter' }, '-=.2')   // blurs in like the title, once the left-side intro has played
-      .from('.svc2-all', { autoAlpha: 0, y: 12, duration: 1, ease: 'power3.out' }, '-=.5');
+      .from(chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' }, 0)
+      .from(bodyWords, { ...blurIn, duration: 1, stagger: .05, ease: 'power2.out' }, '-=.7')
+      .from('.svc2-list li', { ...blurIn, duration: 1.1, stagger: .12, ease: 'power2.out', clearProps: 'filter' }, .25)
+      .from('.svc2-all', { autoAlpha: 0, y: 6, duration: 1, ease: 'power2.out' }, .25 + .12 * 4);
   });
 });
 </script>
