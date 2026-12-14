@@ -827,7 +827,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     gsap.timeline({ scrollTrigger: { trigger: sec.querySelector('.svc2-grid'), start: 'top 62%', once: true } })
       .from(words, { autoAlpha: 0, filter: 'blur(10px)', y: 10, duration: 1.4, stagger: .07, ease: 'power2.out' })
       .from('.svc2-body', { autoAlpha: 0, y: 16, duration: 1.25, stagger: .18, ease: 'power3.out' }, '-=.7')
-      .from('.svc2-list li', { autoAlpha: 0, filter: 'blur(10px)', y: 26, duration: 1.35, stagger: .1, ease: 'power2.out', clearProps: 'filter' }, 0.25)   // blurs in like the title
+      .from('.svc2-list li', { autoAlpha: 0, filter: 'blur(10px)', y: 26, duration: 1.35, stagger: .1, ease: 'power2.out', clearProps: 'filter' }, '-=.2')   // blurs in like the title, once the left-side intro has played
       .from('.svc2-all', { autoAlpha: 0, y: 12, duration: 1, ease: 'power3.out' }, '-=.5');
   });
 });
