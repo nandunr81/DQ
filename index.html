@@ -154,6 +154,9 @@
   .roll span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:100%}
   @media (hover:hover) and (pointer:fine){.svc2-list a:hover .roll span{transform:translateY(-100%)}}
   .svc2-list a:focus-visible .roll span{transform:translateY(-100%)}
+  /* hover colour: the line that rolls in takes a colour from the logo gradient, one per service */
+  .svc2-list li:nth-child(1){--hc:#FF4A39}.svc2-list li:nth-child(2){--hc:#2F7F7A}.svc2-list li:nth-child(3){--hc:#804353}.svc2-list li:nth-child(4){--hc:#E02631}
+  .svc2-list .roll span::after{color:var(--hc,currentColor)}
   .svc2-list a:focus-visible,.svc2-all:focus-visible{outline:2px solid #16181B;outline-offset:4px}
   /* Explore services: same tween as Start a project, inverted for the white section. The black fill swells
      out of the circle into a pill; the label flips from dark to white exactly where the fill passes under it.
