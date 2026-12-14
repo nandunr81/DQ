@@ -209,11 +209,11 @@
   .work-pin{height:100vh;height:100svh;overflow:hidden}
   .work-track{display:flex;align-items:center;height:100%;width:max-content;gap:clamp(1.5rem,4vw,4rem);will-change:transform}
   .work-intro{flex:none;width:100vw;margin-right:calc(-1 * clamp(1.5rem,4vw,4rem));display:flex;align-items:center;justify-content:center}
-  .work-card{flex:none;margin:0;width:min(58vw,calc(62vh * 1.6));width:min(58vw,calc(62svh * 1.6))}
-  /* the whole screenshot shows, on a white mount; it drifts a little inside the white border */
-  .work-shot{position:relative;overflow:hidden;background:#fff;border-radius:0.25rem;padding:clamp(0.75rem,2vw,1.75rem)}
+  .work-card{flex:none;margin:0;width:min(35vw,calc(37vh * 1.7778));width:min(35vw,calc(37svh * 1.7778))}
+  /* the whole screenshot shows edge to edge: no mount, border, padding or rounded corners */
+  .work-shot{position:relative;overflow:hidden}
   .work-shot picture,.work-shot img{display:block;width:100%;height:auto}
-  .work-shot picture{aspect-ratio:16/10;will-change:transform}
+  .work-shot picture{aspect-ratio:16/9}
   .work-dim{position:absolute;inset:0;background:#0B0B0B;opacity:.6;pointer-events:none}
   .work-card{will-change:transform}.work-card figcaption{will-change:transform}
   .work-card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.25rem}
@@ -412,38 +412,38 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
       <div class="work-intro"><div class="work-head"><h2 id="work-title">Our Work</h2><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
       <figure class="work-card">
         <div class="work-shot"><picture>
-          <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
-          <img src="img/sosl-website-1920.jpg" srcset="img/sosl-website-960.jpg 960w, img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="lazy" decoding="async" fetchpriority="low">
+          <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 36vw">
+          <img src="img/sosl-website-1920.jpg" srcset="img/sosl-website-960.jpg 960w, img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 36vw" width="1920" height="1080" alt="Spirit of Sri Lanka website homepage with an aerial view of Sigiriya rock fortress surrounded by forest" loading="lazy" decoding="async" fetchpriority="low">
         </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
       </figure>
       <figure class="work-card">
         <div class="work-shot"><picture>
-          <source type="image/webp" srcset="img/menik-co-website-960.webp 960w, img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
-          <img src="img/menik-co-website-1920.jpg" srcset="img/menik-co-website-960.jpg 960w, img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async" fetchpriority="low">
-        </picture><span class="work-dim" aria-hidden="true"></span></div>
-        <figcaption><h3>Menik &amp; Co.</h3><p>Website design &amp; development</p></figcaption>
-      </figure>
-      <figure class="work-card">
-        <div class="work-shot"><picture>
-          <source type="image/webp" srcset="img/sosl-brand-identity-960.webp 960w, img/sosl-brand-identity-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
-          <img src="img/sosl-brand-identity-1920.jpg" srcset="img/sosl-brand-identity-960.jpg 960w, img/sosl-brand-identity-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka billboard showing Sigiriya rock at sunrise with the SOSL logo" loading="lazy" decoding="async" fetchpriority="low">
+          <source type="image/webp" srcset="img/sosl-brand-identity-960.webp 960w, img/sosl-brand-identity-1920.webp 1920w" sizes="(max-width:767px) 80vw, 36vw">
+          <img src="img/sosl-brand-identity-1920.jpg" srcset="img/sosl-brand-identity-960.jpg 960w, img/sosl-brand-identity-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 36vw" width="1920" height="1080" alt="Spirit of Sri Lanka posters on a bus shelter and a street display, with the SOSL logo" loading="lazy" decoding="async" fetchpriority="low">
         </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Spirit of Sri Lanka</h3><p>Logo &amp; brand identity</p></figcaption>
       </figure>
       <figure class="work-card">
         <div class="work-shot"><picture>
-          <source type="image/webp" srcset="img/menik-co-website-960.webp 960w, img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
-          <img src="img/menik-co-website-1920.jpg" srcset="img/menik-co-website-960.jpg 960w, img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated sapphires" loading="lazy" decoding="async" fetchpriority="low">
+          <source type="image/webp" srcset="img/sosl-campaign-960.webp 960w, img/sosl-campaign-1920.webp 1920w" sizes="(max-width:767px) 80vw, 36vw">
+          <img src="img/sosl-campaign-1920.jpg" srcset="img/sosl-campaign-960.jpg 960w, img/sosl-campaign-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 36vw" width="1920" height="1080" alt="Spirit of Sri Lanka billboard of a blue train crossing the Nine Arch Bridge, with the line Modern journeys, rooted stories" loading="lazy" decoding="async" fetchpriority="low">
+        </picture><span class="work-dim" aria-hidden="true"></span></div>
+        <figcaption><h3>Spirit of Sri Lanka</h3><p>Brand campaign</p></figcaption>
+      </figure>
+      <figure class="work-card">
+        <div class="work-shot"><picture>
+          <source type="image/webp" srcset="img/menik-co-website-960.webp 960w, img/menik-co-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 36vw">
+          <img src="img/menik-co-website-1920.jpg" srcset="img/menik-co-website-960.jpg 960w, img/menik-co-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 36vw" width="1920" height="1080" alt="Menik &amp; Co. website homepage with a hand-drawn gem cutter and calibrated Ceylon gemstones" loading="lazy" decoding="async" fetchpriority="low">
         </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Menik &amp; Co.</h3><p>Website design &amp; development</p></figcaption>
       </figure>
       <figure class="work-card">
         <div class="work-shot"><picture>
-          <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 58vw">
-          <img src="img/sosl-website-1920.jpg" srcset="img/sosl-website-960.jpg 960w, img/sosl-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 58vw" width="1920" height="1200" alt="Spirit of Sri Lanka website homepage with a surfer riding a wave at a palm-lined Sri Lankan beach" loading="lazy" decoding="async" fetchpriority="low">
+          <source type="image/webp" srcset="img/novacorp-website-960.webp 960w, img/novacorp-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 36vw">
+          <img src="img/novacorp-website-1920.jpg" srcset="img/novacorp-website-960.jpg 960w, img/novacorp-website-1920.jpg 1920w" sizes="(max-width:767px) 80vw, 36vw" width="1920" height="1080" alt="Nova Corp website homepage for managed security and IT services, with key figures such as 24x7 monitoring and 99.9% uptime" loading="lazy" decoding="async" fetchpriority="low">
         </picture><span class="work-dim" aria-hidden="true"></span></div>
-        <figcaption><h3>Spirit of Sri Lanka</h3><p>Website design &amp; development</p></figcaption>
+        <figcaption><h3>Nova Corp</h3><p>Website design &amp; development</p></figcaption>
       </figure>
       <div class="work-end"><p class="stmt" id="stmt">We build websites people remember.<br> We give brands a sharper sense of self.</p></div>
     </div>
@@ -929,13 +929,12 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     function swap(on) { document.querySelector('.work-intro').classList.toggle('on', on); gsap.set('.work-veil .work-head', { autoAlpha: on ? 0 : 1 }); }
 
     // depth: each project grows as it reaches the middle and shrinks as it leaves (always on the same line), brightens in the
-    // middle, its screenshot drifts the other way inside the frame, and its caption trails behind
+    // middle, and its caption trails behind (the screenshot itself stays still in its frame)
     gsap.utils.toArray('.work-card').forEach(card => {
       const st = { trigger: card, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true };
       gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
         .fromTo(card, { scale: .8 }, { scale: 1, duration: 1 }).to(card, { scale: .8, duration: 1 })
         .fromTo(card.querySelector('.work-dim'), { opacity: .65 }, { opacity: 0, duration: 1 }, 0).to(card.querySelector('.work-dim'), { opacity: .65, duration: 1 }, 1)
-        .fromTo(card.querySelector('picture'), { xPercent: -2.5 }, { xPercent: 2.5, duration: 2, ease: 'none' }, 0)
         .fromTo(card.querySelector('figcaption'), { x: 80 }, { x: -80, duration: 2, ease: 'none' }, 0);
     });
 
