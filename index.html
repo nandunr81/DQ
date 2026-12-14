@@ -823,16 +823,16 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const sec = document.getElementById('services');
-    // same reveal as the hero copy: headline letter by letter, then the paragraphs word by word, both from blur to clear;
-    // the right column (services list, then the button) starts with the headline, a beat later
+    // headline letter by letter, from blur to clear (same as the hero copy); the paragraphs come in whole, as the
+    // headline finishes; the services follow one by one straight after the headline, then the button
     const chars = SplitText.create('#services-title', { type: 'words,chars' }).chars;
-    const bodyWords = SplitText.create('.svc2-body', { type: 'words' }).words;
     const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
     gsap.timeline({ scrollTrigger: { trigger: sec.querySelector('.svc2-grid'), start: 'top 62%', once: true } })
       .from(chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' }, 0)
-      .from(bodyWords, { ...blurIn, duration: 1, stagger: .05, ease: 'power2.out' }, '-=.7')
-      .from('.svc2-list li', { ...blurIn, duration: 1.1, stagger: .12, ease: 'power2.out', clearProps: 'filter' }, .25)
-      .from('.svc2-all', { autoAlpha: 0, y: 6, duration: 1, ease: 'power2.out' }, .25 + .12 * 4);
+      .addLabel('headline')
+      .from('.svc2-body', { ...blurIn, duration: 1, ease: 'power2.out', clearProps: 'filter' }, 'headline-=.7')
+      .from('.svc2-list li', { ...blurIn, duration: .8, stagger: .3, ease: 'power2.out', clearProps: 'filter' }, 'headline')
+      .from('.svc2-all', { autoAlpha: 0, y: 6, duration: .8, ease: 'power2.out' }, '>-.3');
   });
 });
 </script>
