@@ -245,6 +245,7 @@
   .proc-flow{position:relative;padding-top:22vh;padding-bottom:clamp(10rem,40vh,22rem)}
   .proc-flow::before,.proc-end::before{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}
   .proc-flow::before{bottom:0}
+  .proc-flow::before,.proc-end::before{transform-origin:50% 0;transform:scaleY(var(--draw,1))}
   /* whole pixels, so the line is equally crisp in every part (no half-pixel blur on odd widths) */
   @supports (left:round(down,50%,1px)){.proc-lead,.proc-flow::before,.proc-end::before{left:round(down,50%,1px)}}
 
@@ -1264,25 +1265,31 @@ if (veil) {
     gsap.fromTo('.proc-head', { y: -70 * k }, { y: 90 * k, ease: 'none',
       scrollTrigger: { trigger: '.proc-head', start: 'top bottom', end: 'bottom top', scrub: 2 } });
 
-    steps.forEach(li => {
-      const n = li.querySelector('.proc-n'), num = n.querySelector('b'), txt = li.querySelector('.proc-txt');
-      const st = { trigger: li, start: 'top bottom', end: 'bottom top', scrub: 2 };
-      gsap.fromTo(txt, { y: 28 * k }, { y: -28 * k, ease: 'none', scrollTrigger: st });
-      // the number grows slightly towards the middle of the screen (on the glyph, so it never fights the hold below)
-      gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
-        .fromTo(num, { scale: .9 }, { scale: 1, duration: 1 }).to(num, { scale: .9, duration: 1 });
-      if (small) return;
-      // hold: the number's top meets the top of the screen (with a little air), and stays there
-      // until the step's text has scrolled up past it; then it leaves with the page
-      const air = () => Math.round(innerHeight * .06);
-      const over = () => (num.offsetHeight - n.offsetHeight) / 2;   // how far the glyph reaches above its row
-      ScrollTrigger.create({ trigger: n, pin: n, pinSpacing: false, anticipatePin: 1, invalidateOnRefresh: true,
-        start: () => 'top top+=' + (air() + over()),
-        endTrigger: txt, end: () => 'bottom top+=' + air() });
-    });
-    gsap.set('.proc-n b', { transformOrigin: small ? 'left center' : 'right center' });
+    // the line draws down as you scroll: its tip stays about three quarters of the way down the screen
+    const TIP = 'top 75%';
+    const flow = sec.querySelector('.proc-flow');
+    gsap.fromTo(flow, { '--draw': 0 }, { '--draw': 1, ease: 'none',
+      scrollTrigger: { trigger: flow, start: TIP, end: 'bottom 75%', scrub: 1.2 } });
+    gsap.fromTo(end, { '--draw': 0 }, { '--draw': 1, ease: 'none',
+      scrollTrigger: { trigger: end, start: TIP, end: 'center 75%', scrub: 1.2 } });
 
-    gsap.from(mark, { scale: 0, autoAlpha: 0, duration: 1.4, ease: 'back.out(1.6)', scrollTrigger: { trigger: end, start: 'top 30%', once: true } });
+    steps.forEach(li => {
+      const n = li.querySelector('.proc-n'), txt = li.querySelector('.proc-txt');
+      // each point appears on the line as the line's tip reaches it (and goes again if you scroll back up)
+      gsap.fromTo(li.querySelector('.proc-dot i'), { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .9, ease: 'back.out(1.8)',
+        scrollTrigger: { trigger: li.querySelector('.proc-dot'), start: 'center 75%', toggleActions: 'play none none reverse' } });
+      // depth while each step passes: the number drifts a little faster than the text (a nearer layer, kept slow),
+      // and grows slightly towards the middle of the screen
+      const st = { trigger: li, start: 'top bottom', end: 'bottom top', scrub: 2 };
+      gsap.fromTo(n, { y: 70 * k }, { y: -70 * k, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(txt, { y: 28 * k }, { y: -28 * k, ease: 'none', scrollTrigger: st });
+      gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
+        .fromTo(n, { scale: .86 }, { scale: 1, duration: 1 }).to(n, { scale: .86, duration: 1 });
+    });
+    gsap.set('.proc-n', { transformOrigin: small ? 'left center' : 'right center' });
+
+    gsap.set(mark, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
+    gsap.fromTo(mark, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.2, ease: 'back.out(1.6)', scrollTrigger: { trigger: end, start: 'center 75%', toggleActions: 'play none none reverse' } });
 
     b.r = 0; drawBloom();
     ScrollTrigger.addEventListener('refresh', drawBloom);
