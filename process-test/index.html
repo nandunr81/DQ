@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js">
@@ -241,10 +241,12 @@
      The line ends in the DQ mark, and the brand gradient blooms out of it as the closing call to action. */
   .proc{--line:#FC3224;--dot:1.5rem;--lead:40vh;position:relative;z-index:3;color:#F4F5F3;background:transparent}   /* the work particles stay behind it */
   /* the lead: the part of the line above the section, which grows up towards the work statement as the scroll begins */
-  .proc-lead{position:absolute;left:50%;bottom:100%;width:1px;margin-left:-.5px;height:var(--lead);background:var(--line);pointer-events:none;clip-path:inset(100% 0 0 0)}
-  .proc-flow{position:relative;padding-top:62vh;padding-bottom:clamp(10rem,40vh,22rem)}
-  .proc-flow::before,.proc-end::before{content:"";position:absolute;left:50%;top:0;width:1px;margin-left:-.5px;background:var(--line);pointer-events:none}
+  .proc-lead{position:absolute;left:50%;bottom:100%;width:2px;margin-left:-1px;height:var(--lead);background:var(--line);pointer-events:none;clip-path:inset(100% 0 0 0)}
+  .proc-flow{position:relative;padding-top:22vh;padding-bottom:clamp(10rem,40vh,22rem)}
+  .proc-flow::before,.proc-end::before{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}
   .proc-flow::before{bottom:0}
+  /* whole pixels, so the line is equally crisp in every part (no half-pixel blur on odd widths) */
+  @supports (left:round(down,50%,1px)){.proc-lead,.proc-flow::before,.proc-end::before{left:round(down,50%,1px)}}
 
   /* heading: the line fades out behind it */
   .proc-head{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding:4rem 1.25rem}
@@ -258,7 +260,7 @@
   .proc-step{--tl:calc(var(--fs-h3) * 1.2);display:grid;grid-template-columns:minmax(0,1fr) var(--dot) minmax(0,1fr);grid-template-areas:"num dot txt";
     column-gap:clamp(1.75rem,3vw,3rem);align-items:start}
   .proc-n{grid-area:num;justify-self:end;height:var(--tl);display:flex;align-items:center;
-    font-weight:600;font-size:clamp(5.5rem,9vw,9.5rem);line-height:.8;letter-spacing:-0.04em;color:var(--line);font-variant-numeric:lining-nums}
+    font-weight:300;font-size:clamp(8rem,14vw,15rem);line-height:.8;letter-spacing:-0.05em;color:var(--line);font-variant-numeric:lining-nums}
   .proc-n b{display:block;font-weight:inherit;will-change:transform}
   .proc-n,.proc-txt,.proc-head{will-change:transform}
   .proc-dot{grid-area:dot;height:var(--tl);display:grid;place-items:center}
@@ -298,12 +300,12 @@
     .proc{--lx:calc(1.25rem + var(--dot) / 2)}
     .proc-flow::before,.proc-end::before{left:var(--lx)}
     .proc-lead{left:var(--lx)}
-    .proc-flow{padding-top:70vh}
+    .proc-flow{padding-top:18vh}
     .proc-head{align-items:flex-start;text-align:left;padding:3rem 0 3rem calc(var(--dot) + 1.25rem)}
     .proc-head::before{display:none}
     .proc-steps{margin-top:6rem;row-gap:6rem}
     .proc-step{grid-template-columns:var(--dot) minmax(0,1fr);grid-template-areas:". num" "dot txt";column-gap:1.25rem;row-gap:.75rem}
-    .proc-n{justify-self:start;height:auto;font-size:4rem}
+    .proc-n{justify-self:start;height:auto;font-size:6rem}
     .proc-end::before{height:30%}
     .proc-mark{left:var(--lx);top:30%;width:2.25rem}
   }
@@ -1249,8 +1251,8 @@ if (veil) {
       scrollTrigger: { trigger: sec, start: 'top bottom', end: () => '+=' + innerHeight * .35, scrub: 2.5 } });
 
     // particles: the camera pulls back across the whole section
-    gsap.fromTo(window.DQ_PZ, { p: 0 }, { p: 1, ease: 'sine.inOut',
-      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: 3 } });
+    gsap.fromTo(window.DQ_PZ, { p: 0 }, { p: 1, ease: 'power1.out',
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: 1.5 } });
 
     // heading: letters, then the subline by lines (lines are put back once shown, so resizing reflows normally)
     const chars = SplitText.create('#process-title', { type: 'words,chars' }).chars;
