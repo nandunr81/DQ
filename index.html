@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js">
@@ -198,7 +198,7 @@
   .work-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .work-veil > .work-head{position:relative;z-index:1}
   .work-head{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding-inline:1.25rem}
-  .work-head h2,.work-head .h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;white-space:nowrap}
+  .work-head h2,.work-head .h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:none;white-space:nowrap}
   .work-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;white-space:nowrap}
   @media (max-width:767px){.work-head p{white-space:normal;max-width:20rem}}
   .work-intro .work-head{visibility:hidden}
@@ -233,6 +233,89 @@
   @media (prefers-reduced-motion:reduce){
     .work-veil{display:none}.work-pin{height:auto;overflow-x:auto}.work-track{height:100vh}
   }
+
+  /* ===== Section 4 · Process (dark) =====
+     A thin coral line runs down the centre of the screen. It rises from the bottom as the work statement leaves,
+     passes behind "How we work", then each step sits on it: number on the left, a dot on the line, text on the right.
+     After the last step the dark space closes the way Work opened, back onto a white enquiry screen. */
+  .proc{--line:#FC3224;--dot:1.5rem;--lead:40vh;position:relative;z-index:3;color:#F4F5F3;background:transparent}   /* the work particles stay behind it */
+  /* the lead: the part of the line above the section, which grows up towards the work statement as the scroll begins */
+  .proc-lead{position:absolute;left:50%;bottom:100%;width:2px;margin-left:-1px;height:var(--lead);background:var(--line);pointer-events:none;clip-path:inset(100% 0 0 0)}
+  .proc-flow{position:relative;padding-top:22vh;padding-bottom:clamp(10rem,40vh,22rem)}
+  /* the line: a dark grey track (::before) that fills with coral as you scroll (::after) */
+  .proc-flow::before,.proc-flow::after{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}
+  .proc-flow::before{background:#2A2E33}
+  .proc-flow::before,.proc-flow::after{bottom:0}
+  /* the coral fill is revealed by clipping (so the colour stays fixed to the line), and its last stretch turns from coral to white,
+     so the end of the line is white where it meets the white enquiry screen */
+  .proc-flow::after{clip-path:inset(0 0 calc((1 - var(--draw,1)) * 100%) 0);
+    background:linear-gradient(to bottom,var(--line) 0,var(--line) calc(100% - 30vh),#fff 100%)}
+  /* whole pixels, so the line is equally crisp in every part (no half-pixel blur on odd widths) */
+  @supports (left:round(down,50%,1px)){.proc-lead,.proc-flow::before,.proc-flow::after{left:round(down,50%,1px)}}
+
+  /* heading: the line fades out behind it */
+  .proc-head{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding:4rem 1.25rem}
+  .proc-head::before{content:"";position:absolute;inset:-4rem -2rem;z-index:-1;pointer-events:none;
+    background:radial-gradient(closest-side,#0B0B0B 62%,rgba(11,11,11,0))}
+  .proc-head h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:none}
+  .proc-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;color:var(--c-lede);max-width:34em}
+
+  /* steps */
+  .proc-steps{list-style:none;margin:clamp(8rem,30vh,18rem) 0 0;padding:0;display:grid;row-gap:clamp(9rem,38vh,22rem)}
+  .proc-step{--tl:calc(var(--fs-h3) * 1.2);display:grid;grid-template-columns:minmax(0,1fr) var(--dot) minmax(0,1fr);grid-template-areas:"num dot txt";
+    column-gap:clamp(1.75rem,3vw,3rem);align-items:start}
+  .proc-n{grid-area:num;justify-self:end;height:var(--tl);display:flex;align-items:center;
+    font-weight:100;font-size:clamp(7.5rem,13vw,13.5rem);line-height:.8;letter-spacing:-0.05em;color:#F4F5F3;font-variant-numeric:lining-nums}
+  .proc-n b{display:block;position:relative;top:.22em;font-weight:inherit;will-change:transform}   /* sits a little below the title line */
+  .proc-n,.proc-txt,.proc-head{will-change:transform}
+  .proc-dot{grid-area:dot;height:var(--tl);display:grid;place-items:center}
+  .proc-dot i{display:block;width:var(--dot);height:var(--dot);border-radius:50%;box-sizing:border-box;border:1px solid var(--line);
+    background:radial-gradient(circle,var(--line) 0 .4rem,#0B0B0B calc(.4rem + .5px))}
+  .proc-txt{grid-area:txt;max-width:34rem}
+  .proc.is-live .proc-txt{opacity:.4;filter:grayscale(1);transition:opacity 1.2s ease,filter 1.2s ease}
+  .proc.is-live .proc-txt h3,.proc.is-live .proc-txt p{transition:color 1.2s ease}
+  .proc.is-live .proc-step:not(.lit) .proc-txt h3{color:#8A9096}
+  .proc.is-live .proc-step:not(.lit) .proc-txt p{color:#6E757B}
+  .proc.is-live .proc-step.lit .proc-txt{opacity:1;filter:none}
+  @media (prefers-reduced-motion:reduce){.proc.is-live .proc-txt,.proc.is-live .proc-txt h3,.proc.is-live .proc-txt p{transition:none}}
+  .proc-step h3{margin:0;font-weight:700;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-0.01em}
+  .proc-step p{margin:1.125rem 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:var(--c-body);text-wrap:pretty}
+
+  /* phones: the line moves to the left edge; number above the title */
+  @media (max-width:767px){
+    .proc{--lx:calc(1.25rem + var(--dot) / 2)}
+    .proc-flow::before,.proc-flow::after{left:var(--lx)}
+    .proc-lead{left:var(--lx)}
+    .proc-flow{padding-top:18vh}
+    .proc-head{align-items:flex-start;text-align:left;padding:3rem 0 3rem calc(var(--dot) + 1.25rem)}
+    .proc-head::before{display:none}
+    .proc-steps{margin-top:6rem;row-gap:6rem}
+    .proc-step{grid-template-columns:var(--dot) minmax(0,1fr);grid-template-areas:". num" "dot txt";column-gap:1.25rem;row-gap:.75rem}
+    .proc-n{justify-self:start;height:auto;font-size:6rem}
+    .proc-n b{top:0}
+  }
+
+  /* ===== Section 5 · Enquiry (white) =====
+     The way out of the dark: as the last process step reaches the top of the screen, this white screen rises from the bottom
+     over the dark space (its top edge softly bowed while it travels), the dark recedes behind it, and the copy rises in,
+     blurred to sharp. No-JS and "Reduce motion": a plain section. */
+  .enq{position:relative;z-index:4;background:#fff;color:#16181B}
+  .enq-stage{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:6rem}
+  .enq-grid{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .enq-copy{display:contents}
+  .enq-title{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;color:#16181B}   /* same as the Our Work / How We Work headings */
+  @media (max-width:767px){.enq-title br{display:none}}
+  .enq-sub{margin:1.25rem auto 0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;color:#4A5056;max-width:34em}   /* same as their sublines */
+  .enq-list{list-style:none;margin:clamp(2.5rem,6vh,4rem) 0 0;padding:0;display:grid;justify-items:center;row-gap:.5rem}
+  .enq-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:clamp(1.75rem,2.9vw,2.75rem);font-weight:400;letter-spacing:-0.015em;padding-block:.25rem}
+  .enq-list .roll span::after{color:#FF4A39}
+  @media (hover:hover) and (pointer:fine){.enq-list a:hover .roll span{transform:translateY(-100%)}}
+  .enq-list a:focus-visible .roll span{transform:translateY(-100%)}
+  .enq-list a:focus-visible{outline:2px solid #16181B;outline-offset:4px}
+  
+  /* live: it lies over the last screen of the process (so it starts as the last step reaches the top), held while it opens */
+  .enq.is-live{margin-top:-100vh;margin-top:-100svh;height:100vh;height:100svh;visibility:hidden}
+  .enq.is-live .enq-stage{height:100%;min-height:0;padding-block:0}
 </style>
 </head>
 <body>
@@ -344,7 +427,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
       </svg>
     </a>
     <div class="navbar" id="navbar">
-      <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#work"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#"><span class="clip"><span data-text="Process">Process</span></span></a><a href="#"><span class="clip"><span data-text="About">About</span></span></a>
+      <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#work"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#process"><span class="clip"><span data-text="Process">Process</span></span></a><a href="#"><span class="clip"><span data-text="About">About</span></span></a>
     </div>
     <a class="navcta" href="#"><span>Start a project</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </nav>
@@ -449,6 +532,42 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     </div>
   </div>
 </section>
+
+<!-- ===== Section 4 · Process ===== -->
+<section class="proc" id="process" aria-labelledby="process-title">
+  <div class="proc-lead" aria-hidden="true"></div>
+  <div class="proc-flow wrap">
+    <header class="proc-head">
+      <h2 id="process-title">How We Work</h2>
+      <p>A clear process, faster delivery, and a team that checks everything.</p>
+    </header>
+    <ol class="proc-steps">
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>1</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Discover &amp; Plan</h3><p>We start with your business, not the brief. Goals, audience, competitors, sitemaps and user flows, all agreed before any pixels.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>2</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Design</h3><p>Wireframes become polished, on-brand interfaces in Figma. You see real screens early, give feedback and approve before development starts.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>3</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Build</h3><p>Clean, fast, SEO-ready code, from custom sites to Shopify, WooCommerce and mobile apps. AI speeds up the work, and our team reviews every line.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>4</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Test</h3><p>We check every device, every browser, speed, accessibility and search readiness. Nothing goes live until it's right.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>5</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Launch &amp; Grow</h3><p>We go live with no surprises, then keep things updated, fix problems fast and improve based on real data.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Section 5 · Enquiry ===== -->
+<section class="enq" id="contact" aria-labelledby="contact-title">
+  <div class="enq-stage">
+    <div class="wrap enq-grid">
+      <div class="enq-copy">
+        <h2 class="enq-title" id="contact-title">Let's build something <br>people remember.</h2>
+        <p class="enq-sub">Tell us what you're planning. We'll get back to you within one working day.</p>
+      </div>
+      <ul class="enq-list">
+        <li><a href="mailto:hello@digiquarters.com"><span class="roll"><span data-text="hello@digiquarters.com">hello@digiquarters.com</span></span></a></li>
+        <li><a href="tel:+94000000000"><span class="roll"><span data-text="+94 00 000 0000">+94 00 000 0000</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
 
 
 
@@ -787,6 +906,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
       // a trackpad sends a fast stream of small steps and races through the projects; slow it there only
       virtualScroll: d => {
         const e = d.event;
+        if (window.DQ_IN_PROC && e.type === 'wheel') { d.deltaY *= 0.7; d.deltaX *= 0.7; }   // process: slower, steadier
         if (window.DQ_IN_WORK && e.type === 'wheel') {
           const pad = e.wheelDeltaY ? Math.abs(e.wheelDeltaY) === Math.abs(e.deltaY) * 3 : (e.deltaMode === 0 && !Number.isInteger(e.deltaY));
           if (pad) { d.deltaY *= 0.45; d.deltaX *= 0.45; }
@@ -874,29 +994,32 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
 });
 </script>
 <script>
-// ===== Section 3 + 4: black opens over services from a vertical line, "Our Work" slides left and the projects follow, statement lights up
+// ===== Section 3 + 4: the dark slides in over services from the right (bowed edge), "Our Work" slides left and the projects follow, statement lights up
 (window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
-    //     then the black opens from a dot in the centre, slowly, with the "Work" title already inside it
+    //     then the dark slides in from the right, slowly, with the "Work" title already inside it
     const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.6, total = ease + hold + open;
-    // a thin full-height line in the centre widens left and right to fill the screen; scrolling back up narrows it away
-    const c = { v: 0, h: 0 };
+    // the dark comes in from the right like a sheet sliding over the services, matching the way out at the end of Process:
+    // its leading edge is softly bowed (furthest forward in the middle of the screen) while it travels, and straightens as it
+    // reaches the left edge. Scrolling back up slides it away to the right.
+    const c = { v: 1, h: 0 };
     const clip = () => {
-      // a slightly leaning line (about 6°, 3.5° on phones) through the centre that widens until it covers the screen
-      const W = innerWidth, H = innerHeight, s = H / 2 * Math.tan((W < 768 ? 3.5 : 6) * Math.PI / 180);   // a gentler lean on tall phone screens
-      const hw = .5 + (W / 2 + s) * c.h, cx = W / 2;
-      gsap.set('.work-veil', { clipPath: `polygon(${cx - hw + s}px 0px, ${cx + hw + s}px 0px, ${cx + hw - s}px ${H}px, ${cx - hw - s}px ${H}px)`,
+      const W = innerWidth, H = innerHeight;
+      const apex = W * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(W * .08, 120), side = apex + bow;
+      gsap.set('.work-veil', { clipPath: c.h > .9995 ? 'none'
+          : `path("M${W} 0 L${side.toFixed(1)} 0 Q${(apex - bow).toFixed(1)} ${H / 2} ${side.toFixed(1)} ${H} L${W} ${H} Z")`,
         visibility: c.h > 0.0005 ? 'visible' : 'hidden' });   // hidden until the opening starts
     };
-    c.v = 1;   // full height from the start: a thin vertical line that only widens
+    const pushX = () => -Math.min(90, innerWidth * .07);
     const opening = window.DQ_OPEN = gsap.timeline({ paused: true, onUpdate: clip })
-      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'sine.inOut' })
-      // as the black widens, the services copy slowly blurs and fades (like the headline's entrance, in reverse), each column easing outwards: left to the left, right to the right
-      .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => -Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0)
-      .fromTo('.svc2-grid > :last-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0);
+      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'power2.inOut' })
+      // the services copy is pushed gently to the left as the dark arrives, blurring and fading: the right column first
+      // (the dark reaches it first), then the left
+      .fromTo('.svc2-grid > :last-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: pushX, autoAlpha: 0, filter: 'blur(14px)', duration: .55, ease: 'sine.inOut', immediateRender: false }, .05)
+      .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: pushX, autoAlpha: 0, filter: 'blur(14px)', duration: .6, ease: 'sine.inOut', immediateRender: false }, .35);
     clip();
     ScrollTrigger.addEventListener('refresh', clip);
     let seek;
@@ -979,15 +1102,28 @@ if (veil) {
     camera.position.set(0, 0, 30);
 
     // particles spread through a long, deep box (the camera travels along it as the projects scroll)
-    const N = small ? 420 : 950, SPAN = 120;
-    const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), seed = new Float32Array(N), size = new Float32Array(N);
+    // N0: the field seen in the work section. NO: an outer field around it, invisible in Work, which fades in through Process
+    // so that when the camera pulls back the screen stays filled to every edge
+    const N0 = small ? 420 : 950, NO = small ? 380 : 900, N = N0 + NO, SPAN = 120;
+    const outer = new Float32Array(N);
+    const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), tint = new Float32Array(N * 3), seed = new Float32Array(N), size = new Float32Array(N);
+    // process section: each particle eases to a colour from the logo gradient (salmon, peach, teal, coral), only lightly
+    // softened towards white so they read as colour, not white
+    const tints = ['#F2836B', '#FFBD89', '#5CC9C9', '#FC3224', '#7FB8BC'].map(c => new THREE.Color(c).lerp(new THREE.Color('#F4F5F3'), .08));
     const palette = ['#FC3224', '#DF111D', '#A7112A', '#FFBD89', '#F4F5F3'].map(c => new THREE.Color(c));
     for (let i = 0; i < N; i++) {
-      pos[i * 3]     = (Math.random() - .5) * (SPAN + 60);
-      pos[i * 3 + 1] = (Math.random() - .5) * 46;
+      if (i < N0) {
+        pos[i * 3]     = (Math.random() - .5) * (SPAN + 60);
+        pos[i * 3 + 1] = (Math.random() - .5) * 46;
+      } else {   // outer field: anywhere in a much wider, taller box, but outside the work field
+        let x, y;
+        do { x = (Math.random() - .5) * 360; y = (Math.random() - .5) * 170; } while (Math.abs(x) < (SPAN + 60) / 2 && Math.abs(y) < 23);
+        pos[i * 3] = x; pos[i * 3 + 1] = y; outer[i] = 1;
+      }
       pos[i * 3 + 2] = -Math.random() * 70 + 12;             // from just in front of the projects to far behind them
       const r = Math.random(), c = palette[r < .34 ? 0 : r < .58 ? 1 : r < .74 ? 2 : r < .9 ? 3 : 4];
       col.set([c.r, c.g, c.b], i * 3);
+      const tc = tints[Math.floor(Math.random() * tints.length)]; tint.set([tc.r, tc.g, tc.b], i * 3);
       seed[i] = Math.random() * 100;
       const r2 = Math.random();
       size[i] = r2 < .012 ? 70 + Math.random() * 90 : r2 < .08 ? 8 + Math.random() * 14 : 1.2 + Math.random() * 2.6;   // a few wide red glows, some soft bokeh, mostly fine dust
@@ -996,16 +1132,18 @@ if (veil) {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
     geo.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
     geo.setAttribute('size', new THREE.BufferAttribute(size, 1));
+    geo.setAttribute('outer', new THREE.BufferAttribute(outer, 1));
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true,
-      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uReveal: { value: 0 },
+      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uReveal: { value: 0 }, uTint: { value: 0 }, uOuter: { value: 0 }, uTints: { value: tints },
                   fogColor: { value: scene.fog.color }, fogDensity: { value: scene.fog.density } },
       vertexShader: `
-        attribute float seed; attribute float size; attribute vec3 color;
-        uniform float uTime; uniform float uPx;
-        varying vec3 vCol; varying float vA; varying float vBig;
+        attribute float seed; attribute float size; attribute vec3 color; attribute vec3 tint; attribute float outer;
+        uniform float uTime; uniform float uPx; uniform float uTint; uniform float uOuter; uniform vec3 uTints[5];
+        varying vec3 vCol; varying float vA; varying float vBig; varying float vOut;
         #include <fog_pars_vertex>
         void main(){
           vec3 p = position;
@@ -1013,19 +1151,22 @@ if (veil) {
           p.y += sin(uTime * .07 + seed * 1.7) * 1.2 + cos(uTime * .03 + seed) * .8;
           vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = size * uPx * (60.0 / -mvPosition.z);
-          vCol = color; vBig = step(5.0, size) + step(60.0, size);
+          gl_PointSize = size * uPx * (60.0 / -mvPosition.z) * (size < 5.0 ? mix(1.0, 1.8, uTint) : 1.0);   // dust a little larger (softer) in Process
+          vOut = mix(1.0, uOuter, outer);
+          float kq = fract(seed * 7.31);   // which logo colour this particle takes in Process
+          vec3 tc = kq < .2 ? uTints[0] : kq < .4 ? uTints[1] : kq < .6 ? uTints[2] : kq < .8 ? uTints[3] : uTints[4];
+          vCol = mix(color, tc, uTint); vBig = step(5.0, size) + step(60.0, size);
           vA = .6 + .4 * sin(uTime * (.6 + fract(seed) * .9) + seed * 6.0);   // slow twinkle
           #include <fog_vertex>
         }`,
       fragmentShader: `
-        uniform float uReveal;
-        varying vec3 vCol; varying float vA; varying float vBig;
+        uniform float uReveal; uniform float uTint;
+        varying vec3 vCol; varying float vA; varying float vBig; varying float vOut;
         #include <fog_pars_fragment>
         void main(){
           float d = length(gl_PointCoord - .5);
-          float a = vBig > 1.5 ? pow(smoothstep(.5, .0, d), 2.0) * .1 : vBig > .5 ? smoothstep(.5, .0, d) * .22 : smoothstep(.5, .1, d) * .6;   // kept quiet: a background, not a feature
-          gl_FragColor = vec4(vCol, a * vA * uReveal);
+          float a = vBig > 1.5 ? pow(smoothstep(.5, .0, d), 2.0) * .1 : vBig > .5 ? smoothstep(.5, .0, d) * .22 : smoothstep(.5, mix(.1, -.3, uTint), d) * mix(.6, .9, uTint);   // kept quiet: a background, not a feature (softer, less pin-sharp in Process)
+          gl_FragColor = vec4(vCol, a * vA * uReveal * vOut);
           #include <fog_fragment>
         }`
     });
@@ -1048,17 +1189,23 @@ if (veil) {
       const visible = veil.style.visibility === 'visible';
       if (visible && !document.hidden) {
         const dt = Math.min(clock.getDelta(), .05);
-        if (!reduce) t += dt;
+        if (!reduce) t += dt * (1 + (window.DQ_PZ ? window.DQ_PZ.p : 0) * 2.2);   // the drift speeds up through the process section
         const hp = window.DQ_HZ ? window.DQ_HZ.progress() : 0;        // horizontal scroll progress
         const op = window.DQ_OPEN ? window.DQ_OPEN.progress() : 1;    // opening progress
-        const tx = hp * SPAN * .55, tz = 30 - op * 6;                  // travel sideways with the projects; ease in as it opens
+        const zp = window.DQ_PZ ? window.DQ_PZ.p + (window.DQ_PZ.q || 0) * .6 : 0;   // + a little more while the dark closes                  // process section: 0 → 1, the camera pulls back
+        const sh = window.DQ_PZ ? window.DQ_PZ.s : 0;                   // early shift: sideways → centre + first part of the pull-back
+        const tx = hp * SPAN * .55 * (1 - sh), tz = 30 - op * 6 + sh * 22 + zp * 38;                  // travel sideways with the projects; ease in as it opens
         camX += (tx - camX) * .08; camZ += (tz - camZ) * .12;   // zoom-in follows the opening a bit faster
         camera.position.x = camX + mouse.x * 2.2;
-        camera.position.y = -mouse.y * 1.4;
+        camera.position.y = -mouse.y * 1.4 - zp * 16;                  // process: the field rises past as you scroll down
         camera.position.z = camZ;
         camera.lookAt(camX, 0, -20);
         mat.uniforms.uTime.value = t;
         mat.uniforms.uReveal.value = Math.min(1, op * 1.4);
+        mat.uniforms.uTint.value = Math.min(1, zp * 2.2);
+        mat.uniforms.uOuter.value = Math.max(sh, Math.min(1, zp * 2.5));             // process: the outer field fades in as the camera pulls back              // process: full colour → brand tints, early in the section
+        scene.fog.density = .018 * (1 - Math.min(1, zp) * .8);         // thinner fog as it pulls back, so the field (and its colour) stays visible
+                                                                        // (set on the scene: three.js copies it into the material every frame)
         renderer.render(scene, camera);
       } else clock.getDelta();
       requestAnimationFrame(frame);
@@ -1091,6 +1238,131 @@ if (veil) {
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(run));
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); });
 })();
+</script>
+
+<script>
+// ===== Section 4 · Process, and the way out to Section 5 · Enquiry. Everything here moves slowly and steadily.
+//  · the line rises from the bottom of the screen towards the work statement as the scroll begins, then draws down as you scroll
+//  · the heading comes in the way the hero and services copy do (letter by letter, blurred to sharp)
+//  · each point appears as the line reaches it and its text lights up; numbers drift slightly (depth)
+//  · the work particles stay behind the section and the camera slowly pulls back (zoom out) as you scroll down
+//  · when the last step reaches the top of the screen, the dark space closes the way Work opened, in reverse,
+//    onto the white enquiry screen
+(window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
+  if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  const sec = document.getElementById('process'), enq = document.getElementById('contact');
+  if (!sec) return;
+  const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
+  const lead = sec.querySelector('.proc-lead'), flow = sec.querySelector('.proc-flow');
+  const steps = gsap.utils.toArray('.proc-step', sec), last = steps[steps.length - 1];
+  const mm = gsap.matchMedia();
+  window.DQ_PZ = { p: 0, q: 0, s: 0 };   // s = the quick early shift (sideways travel → zoom out), done before the heading arrives
+    // read by the particle field: p = pull-back through the process, q = the extra pull-back while it closes
+
+  // the lead reaches up to just under the statement (the statement sits in the middle of the pinned work screen)
+  const sizeLead = () => {
+    const st = document.getElementById('stmt');
+    const h = st ? innerHeight / 2 - st.offsetHeight / 2 - Math.min(64, innerHeight * .07) : innerHeight * .4;
+    sec.style.setProperty('--lead', Math.max(0, h) + 'px');
+  };
+  sizeLead(); ScrollTrigger.addEventListener('refreshInit', sizeLead);
+
+  // while the section is on screen the wheel scrolls a little slower, so the whole section feels steady
+  ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom bottom', onToggle: self => { window.DQ_IN_PROC = self.isActive; } });
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const small = innerWidth < 768, k = small ? .45 : 1;
+    sec.classList.add('is-live');
+
+    // the line grows upwards from the bottom of the screen as the statement starts to leave
+    gsap.fromTo(lead, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', ease: 'sine.inOut',
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: () => '+=' + innerHeight * .35, scrub: 2.5 } });
+
+    // particles: the camera pulls back across the whole section
+    gsap.fromTo(window.DQ_PZ, { p: 0 }, { p: 1, ease: 'power1.out',
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: 1 } });
+    // the shift itself (stop travelling sideways, come back to the centre, start pulling back) happens early: it begins
+    // as soon as the work statement starts to leave and is done before "How We Work" comes in
+    gsap.fromTo(window.DQ_PZ, { s: 0 }, { s: 1, ease: 'sine.inOut',
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: () => '+=' + innerHeight * .3, scrub: .8 } });
+
+    // heading: letters, then the subline by lines (lines are put back once shown, so resizing reflows normally)
+    const chars = SplitText.create('#process-title', { type: 'words,chars' }).chars;
+    const sub = SplitText.create('.proc-head p', { type: 'lines' });
+    gsap.timeline({ scrollTrigger: { trigger: '.proc-head', start: 'top 80%', once: true }, onComplete: () => sub.revert() })
+      .from(chars, { ...blurIn, duration: 1.6, stagger: .05, ease: 'power2.out' })
+      .from(sub.lines, { ...blurIn, duration: 1.6, stagger: .15, ease: 'power2.out' }, .6);
+    // the heading drifts slower than the page, so it feels further back
+    gsap.fromTo('.proc-head', { y: -70 * k }, { y: 90 * k, ease: 'none',
+      scrollTrigger: { trigger: '.proc-head', start: 'top bottom', end: 'bottom top', scrub: 2 } });
+
+    // the line draws down as you scroll: its tip stays about three quarters of the way down the screen
+    gsap.fromTo(flow, { '--draw': 0 }, { '--draw': 1, ease: 'none',
+      scrollTrigger: { trigger: flow, start: 'top 75%', end: 'bottom bottom', scrub: .6 } });
+
+    steps.forEach(li => {
+      const n = li.querySelector('.proc-n'), txt = li.querySelector('.proc-txt');
+      // each point appears on the line as the line's tip reaches it, and its text lights up with it (grey and dim until then)
+      gsap.fromTo(li.querySelector('.proc-dot i'), { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .9, ease: 'back.out(1.8)',
+        scrollTrigger: { trigger: li.querySelector('.proc-dot'), start: 'center 75%', toggleActions: 'play none none reverse',
+          onEnter: () => li.classList.add('lit'), onLeaveBack: () => li.classList.remove('lit') } });
+      // depth while each step passes: the number drifts a little faster than the text, and grows slightly towards the middle
+      const st = { trigger: li, start: 'top bottom', end: 'bottom top', scrub: 3 };
+      gsap.fromTo(n, { y: 36 * k }, { y: -36 * k, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(txt, { y: 14 * k }, { y: -14 * k, ease: 'none', scrollTrigger: st });
+      gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
+        .fromTo(n, { scale: .86 }, { scale: 1, duration: 1 }).to(n, { scale: .86, duration: 1 });
+    });
+    gsap.set('.proc-n', { transformOrigin: small ? 'left center' : 'right center' });
+
+    if (!enq) return () => { sec.classList.remove('is-live'); steps.forEach(li => li.classList.remove('lit')); };
+
+    // ----- the way out. The enquiry screen lies over the process's last screen. The coral line ends a short way below the
+    //       last step, and the white rises with that end: the line's tip touches the top of the white the whole way up,
+    //       as if the line were pulling the white sheet up over the dark.
+    enq.classList.add('is-live');
+    const fitEnd = () => { flow.style.paddingBottom = Math.max(innerHeight * .3, innerHeight * .62 - last.offsetHeight) + 'px'; };
+    fitEnd(); ScrollTrigger.addEventListener('refreshInit', fitEnd);
+
+    // the white's top edge: its highest point sits exactly on the end of the line, with the sides a little lower
+    // (a soft bow that is strongest mid-way and flattens out as it reaches the top of the screen)
+    const c = { h: 0 };
+    const lineX = W => innerWidth < 768 ? parseFloat(getComputedStyle(document.documentElement).fontSize) * 2 : W / 2;
+    const clip = () => {
+      const W = enq.clientWidth, H = enq.clientHeight;
+      const apex = H * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(H * .12, 120), side = apex + bow;
+      enq.style.clipPath = c.h > .9995 ? 'none'
+        : `path("M0 ${H} L0 ${side.toFixed(1)} Q${lineX(W).toFixed(1)} ${(apex - bow).toFixed(1)} ${W} ${side.toFixed(1)} L${W} ${H} Z")`;
+      enq.style.visibility = c.h < .0005 ? 'hidden' : 'visible';
+      window.DQ_PZ.q = c.h;
+    };
+    // the enquiry copy rises into place on the white, blurred to sharp, one piece after another
+    const copy = gsap.timeline({ paused: true })
+      .fromTo(['.enq-title', '.enq-sub', '.enq-list'], { y: 70, autoAlpha: 0, filter: 'blur(14px)' },
+        { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .45, stagger: .12, ease: 'power3.out' }, .45)
+      .to({}, { duration: .01 }, 1);
+    clip();
+    ScrollTrigger.addEventListener('refresh', clip);
+    // the white travels one screen (in step with the line's end, so 1:1 with the scroll), then a short rest once it's white
+    const travel = () => innerHeight, rest = () => innerHeight * .35;
+    let seek;
+    ScrollTrigger.create({ trigger: enq, start: 'top top', end: () => '+=' + (travel() + rest()), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: self => {
+        c.h = gsap.utils.clamp(0, 1, (self.scroll() - self.start) / travel());
+        clip();
+        seek && seek.kill(); seek = gsap.to(copy, { progress: c.h, duration: .8, ease: 'power2.out' });
+      } });
+
+    return () => {
+      sec.classList.remove('is-live'); enq.classList.remove('is-live'); steps.forEach(li => li.classList.remove('lit'));
+      ScrollTrigger.removeEventListener('refreshInit', fitEnd); ScrollTrigger.removeEventListener('refresh', clip);
+      flow.style.paddingBottom = ''; enq.style.clipPath = ''; enq.style.visibility = ''; window.DQ_PZ.q = 0;
+    };
+  });
+
+  ScrollTrigger.refresh();
+});
 </script>
 </body>
 </html>
