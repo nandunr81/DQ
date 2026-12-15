@@ -1194,7 +1194,8 @@ if (veil) {
         const hp = window.DQ_HZ ? window.DQ_HZ.progress() : 0;        // horizontal scroll progress
         const op = window.DQ_OPEN ? window.DQ_OPEN.progress() : 1;    // opening progress
         const zp = window.DQ_PZ ? window.DQ_PZ.p + (window.DQ_PZ.q || 0) * .6 : 0;   // + a little more while the dark closes                  // process section: 0 → 1, the camera pulls back
-        const tx = hp * SPAN * .55 * (1 - Math.min(1, zp * 1.6)), tz = 30 - op * 6 + zp * 55;                  // travel sideways with the projects; ease in as it opens
+        const sh = window.DQ_PZ ? window.DQ_PZ.s : 0;                   // early shift: sideways → centre + first part of the pull-back
+        const tx = hp * SPAN * .55 * (1 - sh), tz = 30 - op * 6 + sh * 22 + zp * 38;                  // travel sideways with the projects; ease in as it opens
         camX += (tx - camX) * .08; camZ += (tz - camZ) * .12;   // zoom-in follows the opening a bit faster
         camera.position.x = camX + mouse.x * 2.2;
         camera.position.y = -mouse.y * 1.4 - zp * 16;                  // process: the field rises past as you scroll down
@@ -1203,7 +1204,7 @@ if (veil) {
         mat.uniforms.uTime.value = t;
         mat.uniforms.uReveal.value = Math.min(1, op * 1.4);
         mat.uniforms.uTint.value = Math.min(1, zp * 2.2);
-        mat.uniforms.uOuter.value = Math.min(1, zp * 2.5);             // process: the outer field fades in as the camera pulls back              // process: full colour → brand tints, early in the section
+        mat.uniforms.uOuter.value = Math.max(sh, Math.min(1, zp * 2.5));             // process: the outer field fades in as the camera pulls back              // process: full colour → brand tints, early in the section
         scene.fog.density = .018 * (1 - Math.min(1, zp) * .8);         // thinner fog as it pulls back, so the field (and its colour) stays visible
                                                                         // (set on the scene: three.js copies it into the material every frame)
         renderer.render(scene, camera);
@@ -1257,7 +1258,8 @@ if (veil) {
   const lead = sec.querySelector('.proc-lead'), flow = sec.querySelector('.proc-flow');
   const steps = gsap.utils.toArray('.proc-step', sec), last = steps[steps.length - 1];
   const mm = gsap.matchMedia();
-  window.DQ_PZ = { p: 0, q: 0 };   // read by the particle field: p = pull-back through the process, q = the extra pull-back while it closes
+  window.DQ_PZ = { p: 0, q: 0, s: 0 };   // s = the quick early shift (sideways travel → zoom out), done before the heading arrives
+    // read by the particle field: p = pull-back through the process, q = the extra pull-back while it closes
 
   // the lead reaches up to just under the statement (the statement sits in the middle of the pinned work screen)
   const sizeLead = () => {
@@ -1281,6 +1283,10 @@ if (veil) {
     // particles: the camera pulls back across the whole section
     gsap.fromTo(window.DQ_PZ, { p: 0 }, { p: 1, ease: 'power1.out',
       scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: 1 } });
+    // the shift itself (stop travelling sideways, come back to the centre, start pulling back) happens early: it begins
+    // as soon as the work statement starts to leave and is done before "How We Work" comes in
+    gsap.fromTo(window.DQ_PZ, { s: 0 }, { s: 1, ease: 'sine.inOut',
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: () => '+=' + innerHeight * .3, scrub: .8 } });
 
     // heading: letters, then the subline by lines (lines are put back once shown, so resizing reflows normally)
     const chars = SplitText.create('#process-title', { type: 'words,chars' }).chars;
