@@ -199,7 +199,7 @@
   .work-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .work-veil > .work-head{position:relative;z-index:1}
   .work-head{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding-inline:1.25rem}
-  .work-head h2,.work-head .h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;white-space:nowrap}
+  .work-head h2,.work-head .h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:none;white-space:nowrap}
   .work-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;white-space:nowrap}
   @media (max-width:767px){.work-head p{white-space:normal;max-width:20rem}}
   .work-intro .work-head{visibility:hidden}
@@ -255,7 +255,7 @@
   .proc-head{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding:4rem 1.25rem}
   .proc-head::before{content:"";position:absolute;inset:-4rem -2rem;z-index:-1;pointer-events:none;
     background:radial-gradient(closest-side,#0B0B0B 62%,rgba(11,11,11,0))}
-  .proc-head h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase}
+  .proc-head h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:none}
   .proc-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;color:var(--c-lede);max-width:34em}
 
   /* steps */
@@ -536,7 +536,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
   <div class="proc-lead" aria-hidden="true"></div>
   <div class="proc-flow wrap">
     <header class="proc-head">
-      <h2 id="process-title">How we work</h2>
+      <h2 id="process-title">How We Work</h2>
       <p>A clear process, faster delivery, and a team that checks everything.</p>
     </header>
     <ol class="proc-steps">
