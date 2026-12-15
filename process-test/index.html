@@ -1272,7 +1272,7 @@ if (veil) {
 
     // the line draws down as you scroll: its tip stays about three quarters of the way down the screen
     gsap.fromTo(flow, { '--draw': 0 }, { '--draw': 1, ease: 'none',
-      scrollTrigger: { trigger: flow, start: 'top 75%', end: 'bottom 75%', scrub: 1.2 } });
+      scrollTrigger: { trigger: flow, start: 'top 75%', end: 'bottom bottom', scrub: .6 } });
 
     steps.forEach(li => {
       const n = li.querySelector('.proc-n'), txt = li.querySelector('.proc-txt');
@@ -1291,47 +1291,46 @@ if (veil) {
 
     if (!enq) return () => { sec.classList.remove('is-live'); steps.forEach(li => li.classList.remove('lit')); };
 
-    // ----- the way out. The enquiry screen lies over the process's last screen, so it takes over exactly as the last step
-    //       reaches the top: the process ends one screen below that step's top.
+    // ----- the way out. The enquiry screen lies over the process's last screen. The coral line ends a short way below the
+    //       last step, and the white rises with that end: the line's tip touches the top of the white the whole way up,
+    //       as if the line were pulling the white sheet up over the dark.
     enq.classList.add('is-live');
-    const fitEnd = () => { flow.style.paddingBottom = Math.max(0, innerHeight - last.offsetHeight) + 'px'; };
+    const fitEnd = () => { flow.style.paddingBottom = Math.max(innerHeight * .3, innerHeight * .62 - last.offsetHeight) + 'px'; };
     fitEnd(); ScrollTrigger.addEventListener('refreshInit', fitEnd);
 
-    // the white rises from the bottom of the screen like a sheet coming up over the dark. Its top edge bows upwards a little
-    // in the middle while it travels (a soft, physical curve) and flattens out as it reaches the top.
+    // the white's top edge: its highest point sits exactly on the end of the line, with the sides a little lower
+    // (a soft bow that is strongest mid-way and flattens out as it reaches the top of the screen)
     const c = { h: 0 };
+    const lineX = W => innerWidth < 768 ? parseFloat(getComputedStyle(document.documentElement).fontSize) * 2 : W / 2;
     const clip = () => {
       const W = enq.clientWidth, H = enq.clientHeight;
-      const y = H * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(H * .14, 140);
+      const apex = H * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(H * .12, 120), side = apex + bow;
       enq.style.clipPath = c.h > .9995 ? 'none'
-        : `path("M0 ${H} L0 ${y.toFixed(1)} Q${W / 2} ${(y - bow * 2).toFixed(1)} ${W} ${y.toFixed(1)} L${W} ${H} Z")`;
+        : `path("M0 ${H} L0 ${side.toFixed(1)} Q${lineX(W).toFixed(1)} ${(apex - bow).toFixed(1)} ${W} ${side.toFixed(1)} L${W} ${H} Z")`;
       enq.style.visibility = c.h < .0005 ? 'hidden' : 'visible';
       window.DQ_PZ.q = c.h;
     };
-    // behind it, the dark space recedes (shrinks back and dims) and the particles pull further away;
     // the enquiry copy rises into place on the white, blurred to sharp, one piece after another
-    gsap.set(flow, { transformOrigin: '50% 100%' });
-    const closing = gsap.timeline({ paused: true, onUpdate: clip })
-      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'power2.inOut' })
-      .fromTo(flow, { scale: 1, autoAlpha: 1 }, { scale: .92, autoAlpha: .25, duration: 1, ease: 'power1.in' }, 0)
+    const copy = gsap.timeline({ paused: true })
       .fromTo(['.enq-title', '.enq-sub', '.enq-list'], { y: 70, autoAlpha: 0, filter: 'blur(14px)' },
-        { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .55, stagger: .12, ease: 'power3.out' }, .45);
+        { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .45, stagger: .12, ease: 'power3.out' }, .45)
+      .to({}, { duration: .01 }, 1);
     clip();
     ScrollTrigger.addEventListener('refresh', clip);
-    // held for the same scroll length as the opening, plus a short rest once it's white
-    const open = () => innerHeight * 1.6, rest = () => innerHeight * .35;
+    // the white travels one screen (in step with the line's end, so 1:1 with the scroll), then a short rest once it's white
+    const travel = () => innerHeight, rest = () => innerHeight * .35;
     let seek;
-    ScrollTrigger.create({ trigger: enq, start: 'top top', end: () => '+=' + (open() + rest()), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-      // like the opening, it trails the scroll a little, so it always moves softly (and re-opens softly on the way back up)
+    ScrollTrigger.create({ trigger: enq, start: 'top top', end: () => '+=' + (travel() + rest()), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: self => {
-        const p = gsap.utils.clamp(0, 1, self.progress * (open() + rest()) / open());
-        seek && seek.kill(); seek = gsap.to(closing, { progress: p, duration: 1.1, ease: 'power3.out' });
+        c.h = gsap.utils.clamp(0, 1, (self.scroll() - self.start) / travel());
+        clip();
+        seek && seek.kill(); seek = gsap.to(copy, { progress: c.h, duration: .8, ease: 'power2.out' });
       } });
 
     return () => {
       sec.classList.remove('is-live'); enq.classList.remove('is-live'); steps.forEach(li => li.classList.remove('lit'));
       ScrollTrigger.removeEventListener('refreshInit', fitEnd); ScrollTrigger.removeEventListener('refresh', clip);
-      flow.style.paddingBottom = ''; gsap.set(flow, { clearProps: 'transform,opacity,visibility' }); enq.style.clipPath = ''; enq.style.visibility = ''; window.DQ_PZ.q = 0;
+      flow.style.paddingBottom = ''; enq.style.clipPath = ''; enq.style.visibility = ''; window.DQ_PZ.q = 0;
     };
   });
 
