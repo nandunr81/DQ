@@ -239,8 +239,9 @@
      A thin coral line runs down the centre of the screen. It rises from the bottom as the work statement leaves,
      passes behind "How we work", then each step sits on it: number on the left, a dot on the line, text on the right.
      The line ends in the DQ mark, and the brand gradient blooms out of it as the closing call to action. */
-  .proc{--line:#FC3224;--dot:1.5rem;position:relative;z-index:3;color:#F4F5F3;
-    background:linear-gradient(to bottom,rgba(11,11,11,0) 0,rgba(11,11,11,.35) 25vh,rgba(11,11,11,.8) 45vh,#0B0B0B 60vh)}
+  .proc{--line:#FC3224;--dot:1.5rem;--lead:40vh;position:relative;z-index:3;color:#F4F5F3;background:transparent}   /* the work particles stay behind it */
+  /* the lead: the part of the line above the section, which grows up towards the work statement as the scroll begins */
+  .proc-lead{position:absolute;left:50%;bottom:100%;width:1px;margin-left:-.5px;height:var(--lead);background:var(--line);pointer-events:none;clip-path:inset(100% 0 0 0)}
   .proc-flow{position:relative;padding-top:62vh;padding-bottom:clamp(10rem,40vh,22rem)}
   .proc-flow::before,.proc-end::before{content:"";position:absolute;left:50%;top:0;width:1px;margin-left:-.5px;background:var(--line);pointer-events:none}
   .proc-flow::before{bottom:0}
@@ -258,6 +259,8 @@
     column-gap:clamp(1.75rem,3vw,3rem);align-items:start}
   .proc-n{grid-area:num;justify-self:end;height:var(--tl);display:flex;align-items:center;
     font-weight:600;font-size:clamp(5.5rem,9vw,9.5rem);line-height:.8;letter-spacing:-0.04em;color:var(--line);font-variant-numeric:lining-nums}
+  .proc-n b{display:block;font-weight:inherit;will-change:transform}
+  .proc-n,.proc-txt,.proc-head{will-change:transform}
   .proc-dot{grid-area:dot;height:var(--tl);display:grid;place-items:center}
   .proc-dot i{display:block;width:var(--dot);height:var(--dot);border-radius:50%;box-sizing:border-box;border:1px solid var(--line);
     background:radial-gradient(circle,var(--line) 0 .4rem,#0B0B0B calc(.4rem + .5px))}
@@ -266,7 +269,7 @@
   .proc-step p{margin:1.125rem 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:var(--c-body);text-wrap:pretty}
 
   /* the end: the line runs into the DQ mark in the middle of the screen; the gradient blooms out of it */
-  .proc-end{position:relative;height:100vh;height:100svh;background:#0B0B0B;overflow:hidden}
+  .proc-end{position:relative;height:100vh;height:100svh;overflow:hidden}
   .proc-end::before{height:50%}
   .proc-mark{position:absolute;left:50%;top:50%;width:2.75rem;height:auto;transform:translate(-50%,-50%);overflow:visible;display:block}
   .proc-mark path{fill:var(--line)}
@@ -294,6 +297,7 @@
   @media (max-width:767px){
     .proc{--lx:calc(1.25rem + var(--dot) / 2)}
     .proc-flow::before,.proc-end::before{left:var(--lx)}
+    .proc-lead{left:var(--lx)}
     .proc-flow{padding-top:70vh}
     .proc-head{align-items:flex-start;text-align:left;padding:3rem 0 3rem calc(var(--dot) + 1.25rem)}
     .proc-head::before{display:none}
@@ -522,17 +526,18 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
 
 <!-- ===== Section 4 · Process ===== -->
 <section class="proc" id="process" aria-labelledby="process-title">
+  <div class="proc-lead" aria-hidden="true"></div>
   <div class="proc-flow wrap">
     <header class="proc-head">
       <h2 id="process-title">How we work</h2>
       <p>A clear process, faster delivery, and a team that checks everything.</p>
     </header>
     <ol class="proc-steps">
-      <li class="proc-step"><span class="proc-n" aria-hidden="true">1</span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Discover &amp; Plan</h3><p>We start with your business, not the brief. Goals, audience, competitors, sitemaps and user flows, all agreed before any pixels.</p></div></li>
-      <li class="proc-step"><span class="proc-n" aria-hidden="true">2</span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Design</h3><p>Wireframes become polished, on-brand interfaces in Figma. You see real screens early, give feedback and approve before development starts.</p></div></li>
-      <li class="proc-step"><span class="proc-n" aria-hidden="true">3</span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Build</h3><p>Clean, fast, SEO-ready code, from custom sites to Shopify, WooCommerce and mobile apps. AI speeds up the work, and our team reviews every line.</p></div></li>
-      <li class="proc-step"><span class="proc-n" aria-hidden="true">4</span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Test</h3><p>We check every device, every browser, speed, accessibility and search readiness. Nothing goes live until it's right.</p></div></li>
-      <li class="proc-step"><span class="proc-n" aria-hidden="true">5</span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Launch &amp; Grow</h3><p>We go live with no surprises, then keep things updated, fix problems fast and improve based on real data.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>1</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Discover &amp; Plan</h3><p>We start with your business, not the brief. Goals, audience, competitors, sitemaps and user flows, all agreed before any pixels.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>2</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Design</h3><p>Wireframes become polished, on-brand interfaces in Figma. You see real screens early, give feedback and approve before development starts.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>3</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Build</h3><p>Clean, fast, SEO-ready code, from custom sites to Shopify, WooCommerce and mobile apps. AI speeds up the work, and our team reviews every line.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>4</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Test</h3><p>We check every device, every browser, speed, accessibility and search readiness. Nothing goes live until it's right.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>5</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Launch &amp; Grow</h3><p>We go live with no surprises, then keep things updated, fix problems fast and improve based on real data.</p></div></li>
     </ol>
   </div>
   <div class="proc-end">
@@ -886,6 +891,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
       // a trackpad sends a fast stream of small steps and races through the projects; slow it there only
       virtualScroll: d => {
         const e = d.event;
+        if (window.DQ_IN_PROC && e.type === 'wheel') { d.deltaY *= 0.7; d.deltaX *= 0.7; }   // process: slower, steadier
         if (window.DQ_IN_WORK && e.type === 'wheel') {
           const pad = e.wheelDeltaY ? Math.abs(e.wheelDeltaY) === Math.abs(e.deltaY) * 3 : (e.deltaMode === 0 && !Number.isInteger(e.deltaY));
           if (pad) { d.deltaY *= 0.45; d.deltaX *= 0.45; }
@@ -1150,7 +1156,8 @@ if (veil) {
         if (!reduce) t += dt;
         const hp = window.DQ_HZ ? window.DQ_HZ.progress() : 0;        // horizontal scroll progress
         const op = window.DQ_OPEN ? window.DQ_OPEN.progress() : 1;    // opening progress
-        const tx = hp * SPAN * .55, tz = 30 - op * 6;                  // travel sideways with the projects; ease in as it opens
+        const zp = window.DQ_PZ ? window.DQ_PZ.p : 0;                  // process section: 0 → 1, the camera pulls back
+        const tx = hp * SPAN * .55, tz = 30 - op * 6 + zp * 34;                  // travel sideways with the projects; ease in as it opens
         camX += (tx - camX) * .08; camZ += (tz - camZ) * .12;   // zoom-in follows the opening a bit faster
         camera.position.x = camX + mouse.x * 2.2;
         camera.position.y = -mouse.y * 1.4;
@@ -1158,6 +1165,7 @@ if (veil) {
         camera.lookAt(camX, 0, -20);
         mat.uniforms.uTime.value = t;
         mat.uniforms.uReveal.value = Math.min(1, op * 1.4);
+        mat.uniforms.fogDensity.value = .018 * (1 - zp * .5);          // thinner fog as it pulls back, so the field stays visible
         renderer.render(scene, camera);
       } else clock.getDelta();
       requestAnimationFrame(frame);
@@ -1193,17 +1201,32 @@ if (veil) {
 </script>
 
 <script>
-// ===== Section 4 · Process: the coral line rises from the bottom as the work statement leaves; the heading and each step
-//       come in the way the hero and services copy do (letter by letter, blurred to sharp); then the gradient blooms out of the mark
+// ===== Section 4 · Process. Everything here moves slowly and steadily: long, soft entrances and heavily smoothed scrubs.
+//  · the line rises from the bottom of the screen towards the work statement as the scroll begins
+//  · heading and steps come in the way the hero and services copy do (letter by letter, blurred to sharp)
+//  · depth: numbers travel faster than the text (a nearer layer), steps brighten and grow as they reach the middle
+//  · the work particles stay behind the section and the camera slowly pulls back (zoom out) as you scroll down
+//  · at the end the brand gradient blooms out of the DQ mark
 (window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const sec = document.getElementById('process');
   if (!sec) return;
   const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
+  const lead = sec.querySelector('.proc-lead');
   const end = sec.querySelector('.proc-end'), bloom = sec.querySelector('.proc-bloom'), bloomBg = sec.querySelector('.proc-bloom-bg');
   const mark = sec.querySelector('.proc-mark');
+  const steps = gsap.utils.toArray('.proc-step', sec);
   const mm = gsap.matchMedia();
+  window.DQ_PZ = { p: 0 };   // read by the particle field: 0 = as in the work section, 1 = fully pulled back
+
+  // the lead reaches up to just under the statement (the statement sits in the middle of the pinned work screen)
+  const sizeLead = () => {
+    const st = document.getElementById('stmt');
+    const h = st ? innerHeight / 2 - st.offsetHeight / 2 - Math.min(64, innerHeight * .07) : innerHeight * .4;
+    sec.style.setProperty('--lead', Math.max(0, h) + 'px');
+  };
+  sizeLead(); ScrollTrigger.addEventListener('refreshInit', sizeLead);
 
   // the bloom is a circle growing out of the centre of the mark
   const b = { r: 0 };
@@ -1215,29 +1238,56 @@ if (veil) {
     bloom.style.visibility = b.r > .0005 ? 'visible' : 'hidden';
   };
 
+  // while the section is on screen the wheel scrolls a little slower, so the whole section feels steady
+  ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom bottom', onToggle: self => { window.DQ_IN_PROC = self.isActive; } });
+
   mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const small = innerWidth < 768, k = small ? .45 : 1;
+
+    // the line grows upwards from the bottom of the screen as the statement starts to leave
+    gsap.fromTo(lead, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', ease: 'sine.inOut',
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: () => '+=' + innerHeight * .35, scrub: 2.5 } });
+
+    // particles: the camera pulls back across the whole section
+    gsap.fromTo(window.DQ_PZ, { p: 0 }, { p: 1, ease: 'sine.inOut',
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: 3 } });
+
     // heading: letters, then the subline by lines (lines are put back once shown, so resizing reflows normally)
     const chars = SplitText.create('#process-title', { type: 'words,chars' }).chars;
     const sub = SplitText.create('.proc-head p', { type: 'lines' });
-    gsap.timeline({ scrollTrigger: { trigger: '.proc-head', start: 'top 78%', once: true }, onComplete: () => sub.revert() })
-      .from(chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' })
-      .from(sub.lines, { ...blurIn, duration: 1.1, stagger: .12, ease: 'power2.out' }, .4);
+    gsap.timeline({ scrollTrigger: { trigger: '.proc-head', start: 'top 80%', once: true }, onComplete: () => sub.revert() })
+      .from(chars, { ...blurIn, duration: 1.6, stagger: .05, ease: 'power2.out' })
+      .from(sub.lines, { ...blurIn, duration: 1.6, stagger: .15, ease: 'power2.out' }, .6);
+    // the heading drifts slower than the page, so it feels further back
+    gsap.fromTo('.proc-head', { y: -70 * k }, { y: 90 * k, ease: 'none',
+      scrollTrigger: { trigger: '.proc-head', start: 'top bottom', end: 'bottom top', scrub: 2 } });
 
-    // steps: the dot pops onto the line, the number sharpens, then the title letter by letter and the copy line by line
-    gsap.utils.toArray('.proc-step', sec).forEach(li => {
+    steps.forEach(li => {
+      const n = li.querySelector('.proc-n'), txt = li.querySelector('.proc-txt');
       const t = SplitText.create(li.querySelector('h3'), { type: 'words,chars' }).chars;
       const d = SplitText.create(li.querySelector('p'), { type: 'lines' });
-      gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 74%', once: true }, onComplete: () => d.revert() })
-        .from(li.querySelector('.proc-dot i'), { scale: 0, duration: .7, ease: 'back.out(2.2)' })
-        .from(li.querySelector('.proc-n'), { ...blurIn, y: 18, duration: 1.2, ease: 'power2.out' }, .05)
-        .from(t, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out' }, .15)
-        .from(d.lines, { ...blurIn, duration: 1.1, stagger: .1, ease: 'power2.out' }, .4);
+      // entrance: the dot settles onto the line, the number sharpens, then the title letter by letter and the copy line by line
+      gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 76%', once: true }, onComplete: () => d.revert() })
+        .from(li.querySelector('.proc-dot i'), { scale: 0, duration: 1.2, ease: 'back.out(1.6)' })
+        .from(n.querySelector('b'), { ...blurIn, y: 24, duration: 1.8, ease: 'power2.out' }, .1)
+        .from(t, { ...blurIn, duration: 1.4, stagger: .04, ease: 'power2.out' }, .3)
+        .from(d.lines, { ...blurIn, duration: 1.6, stagger: .14, ease: 'power2.out' }, .6);
+      // depth while it passes: the number is the nearest layer (moves furthest), the text a middle layer, the dot stays on the line;
+      // each step grows slightly and brightens towards the middle of the screen, and dims as it leaves
+      const st = { trigger: li, start: 'top bottom', end: 'bottom top', scrub: 2 };
+      gsap.fromTo(n, { y: 150 * k }, { y: -150 * k, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(txt, { y: 55 * k }, { y: -55 * k, ease: 'none', scrollTrigger: st });
+      gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
+        .fromTo(n, { scale: .82 }, { scale: 1, duration: 1 }).to(n, { scale: .82, duration: 1 })
+        .fromTo(li, { opacity: .35 }, { opacity: 1, duration: .8 }, 0).to(li, { opacity: .35, duration: .8 }, 1.2);
     });
-    gsap.from(mark, { scale: 0, autoAlpha: 0, duration: .8, ease: 'back.out(2)', scrollTrigger: { trigger: end, start: 'top 30%', once: true } });
+    gsap.set('.proc-n', { transformOrigin: small ? 'left center' : 'right center' });
+
+    gsap.from(mark, { scale: 0, autoAlpha: 0, duration: 1.4, ease: 'back.out(1.6)', scrollTrigger: { trigger: end, start: 'top 30%', once: true } });
 
     b.r = 0; drawBloom();
     ScrollTrigger.addEventListener('refresh', drawBloom);
-    return () => { ScrollTrigger.removeEventListener('refresh', drawBloom); bloom.style.clipPath = ''; bloom.style.visibility = ''; };
+    return () => { ScrollTrigger.removeEventListener('refresh', drawBloom); bloom.style.clipPath = ''; bloom.style.visibility = ''; window.DQ_PZ.p = 0; };
   });
 
   const cta = () => SplitText.create('.proc-cta h2, .proc-cta p', { type: 'lines', mask: 'lines' }).lines;
@@ -1245,18 +1295,18 @@ if (veil) {
   // desktop: the end holds while the gradient blooms out of the mark and the call to action rises in
   mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({ defaults: { ease: 'none' },
-      scrollTrigger: { trigger: end, start: 'top top', end: '+=170%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } })
-      .to({}, { duration: .15 })
-      .fromTo(b, { r: 0 }, { r: 1, duration: 1, ease: 'power2.in', onUpdate: drawBloom })
-      .fromTo(bloomBg, { scale: 1.25 }, { scale: 1, duration: 1.4, ease: 'power2.out' }, .15)
-      .fromTo(cta(), { yPercent: 110 }, { yPercent: 0, duration: .35, stagger: .06, ease: 'power3.out' }, .95)
-      .fromTo('.proc-btn', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .3, ease: 'power3.out' }, 1.15)
-      .to({}, { duration: .2 });
+      scrollTrigger: { trigger: end, start: 'top top', end: '+=200%', pin: true, scrub: 2.5, anticipatePin: 1, invalidateOnRefresh: true } })
+      .to({}, { duration: .2 })
+      .fromTo(b, { r: 0 }, { r: 1, duration: 1.1, ease: 'power2.in', onUpdate: drawBloom })
+      .fromTo(bloomBg, { scale: 1.3 }, { scale: 1, duration: 1.6, ease: 'sine.out' }, .2)
+      .fromTo(cta(), { yPercent: 110 }, { yPercent: 0, duration: .45, stagger: .08, ease: 'power3.out' }, 1.05)
+      .fromTo('.proc-btn', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power3.out' }, 1.3)
+      .to({}, { duration: .25 });
   });
 
   // phones: no hold; the bloom grows out of the mark as the end scrolls up
   mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
-    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: end, start: 'top 60%', end: 'top top', scrub: .6 } })
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: end, start: 'top 60%', end: 'top top', scrub: 1.5 } })
       .fromTo(b, { r: 0 }, { r: 1, duration: 1, ease: 'power2.in', onUpdate: drawBloom })
       .fromTo(cta(), { yPercent: 110 }, { yPercent: 0, duration: .35, stagger: .06, ease: 'power3.out' }, .7);
   });
