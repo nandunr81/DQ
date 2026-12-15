@@ -152,8 +152,8 @@
   .roll{display:block;overflow:hidden;line-height:1.25;height:1.25em}
   .roll span{display:block;position:relative;transition:transform 380ms var(--ease-in-out)}
   .roll span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:100%}
-  @media (hover:hover) and (pointer:fine){.svc2-list a:hover .roll span{transform:translateY(-100%)}}
-  .svc2-list a:focus-visible .roll span{transform:translateY(-100%)}
+  @media (hover:hover) and (pointer:fine){.svc2-list li:hover .roll span{transform:translateY(-100%)}}   /* the whole row (name + description) keeps the coral name rolled in */
+  .svc2-list li:has(a:focus-visible) .roll span{transform:translateY(-100%)}
   /* hover colour: the line that rolls in is the logo's coral */
   .svc2-list .roll span::after{color:#FF4A39}
   .svc2-list a:focus-visible,.svc2-all:focus-visible{outline:2px solid #16181B;outline-offset:4px}
@@ -163,7 +163,7 @@
   .svc2-desc span{display:block;padding:0.375rem 0 1.25rem;font-size:1.0625rem;line-height:1.5;color:#4A5056;max-width:26rem;text-wrap:pretty;
     opacity:0;transform:translateY(-0.5rem);transition:opacity 320ms ease,transform 480ms var(--ease-in-out)}
   @media (hover:hover) and (pointer:fine){.svc2-list li:hover{grid-template-rows:auto 1fr}.svc2-list li:hover .svc2-desc span{opacity:1;transform:none;transition-delay:80ms}}
-  .svc2-list li:focus-within{grid-template-rows:auto 1fr}.svc2-list li:focus-within .svc2-desc span{opacity:1;transform:none}
+  .svc2-list li:has(a:focus-visible){grid-template-rows:auto 1fr}.svc2-list li:has(a:focus-visible) .svc2-desc span{opacity:1;transform:none}
   @media (hover:none){.svc2-list li{grid-template-rows:auto 1fr}.svc2-desc span{opacity:1;transform:none}}   /* touch screens: always shown */
   @media (prefers-reduced-motion:reduce){.svc2-list li,.svc2-desc span{transition:none}}
   /* Explore services: same tween as Start a project, inverted for the white section. The black fill swells
