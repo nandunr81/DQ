@@ -1103,14 +1103,23 @@ if (veil) {
     camera.position.set(0, 0, 30);
 
     // particles spread through a long, deep box (the camera travels along it as the projects scroll)
-    const N = small ? 420 : 950, SPAN = 120;
+    // N0: the field seen in the work section. NO: an outer field around it, invisible in Work, which fades in through Process
+    // so that when the camera pulls back the screen stays filled to every edge
+    const N0 = small ? 420 : 950, NO = small ? 380 : 900, N = N0 + NO, SPAN = 120;
+    const outer = new Float32Array(N);
     const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), tint = new Float32Array(N * 3), seed = new Float32Array(N), size = new Float32Array(N);
     // process section: each particle eases to a soft tint of a brand colour (coral, peach, teal, plum mixed well towards white)
     const tints = ['#FC3224', '#FFBD89', '#5CC9C9', '#8E5C99'].map(c => new THREE.Color(c).lerp(new THREE.Color('#F4F5F3'), .62));
     const palette = ['#FC3224', '#DF111D', '#A7112A', '#FFBD89', '#F4F5F3'].map(c => new THREE.Color(c));
     for (let i = 0; i < N; i++) {
-      pos[i * 3]     = (Math.random() - .5) * (SPAN + 60);
-      pos[i * 3 + 1] = (Math.random() - .5) * 46;
+      if (i < N0) {
+        pos[i * 3]     = (Math.random() - .5) * (SPAN + 60);
+        pos[i * 3 + 1] = (Math.random() - .5) * 46;
+      } else {   // outer field: anywhere in a much wider, taller box, but outside the work field
+        let x, y;
+        do { x = (Math.random() - .5) * 360; y = (Math.random() - .5) * 170; } while (Math.abs(x) < (SPAN + 60) / 2 && Math.abs(y) < 23);
+        pos[i * 3] = x; pos[i * 3 + 1] = y; outer[i] = 1;
+      }
       pos[i * 3 + 2] = -Math.random() * 70 + 12;             // from just in front of the projects to far behind them
       const r = Math.random(), c = palette[r < .34 ? 0 : r < .58 ? 1 : r < .74 ? 2 : r < .9 ? 3 : 4];
       col.set([c.r, c.g, c.b], i * 3);
@@ -1126,14 +1135,15 @@ if (veil) {
     geo.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
     geo.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
     geo.setAttribute('size', new THREE.BufferAttribute(size, 1));
+    geo.setAttribute('outer', new THREE.BufferAttribute(outer, 1));
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true,
-      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uReveal: { value: 0 }, uTint: { value: 0 },
+      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uReveal: { value: 0 }, uTint: { value: 0 }, uOuter: { value: 0 },
                   fogColor: { value: scene.fog.color }, fogDensity: { value: scene.fog.density } },
       vertexShader: `
-        attribute float seed; attribute float size; attribute vec3 color; attribute vec3 tint;
-        uniform float uTime; uniform float uPx; uniform float uTint;
-        varying vec3 vCol; varying float vA; varying float vBig;
+        attribute float seed; attribute float size; attribute vec3 color; attribute vec3 tint; attribute float outer;
+        uniform float uTime; uniform float uPx; uniform float uTint; uniform float uOuter;
+        varying vec3 vCol; varying float vA; varying float vBig; varying float vOut;
         #include <fog_pars_vertex>
         void main(){
           vec3 p = position;
@@ -1142,18 +1152,19 @@ if (veil) {
           vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mvPosition;
           gl_PointSize = size * uPx * (60.0 / -mvPosition.z);
+          vOut = mix(1.0, uOuter, outer);
           vCol = mix(color, tint, uTint); vBig = step(5.0, size) + step(60.0, size);
           vA = .6 + .4 * sin(uTime * (.6 + fract(seed) * .9) + seed * 6.0);   // slow twinkle
           #include <fog_vertex>
         }`,
       fragmentShader: `
         uniform float uReveal;
-        varying vec3 vCol; varying float vA; varying float vBig;
+        varying vec3 vCol; varying float vA; varying float vBig; varying float vOut;
         #include <fog_pars_fragment>
         void main(){
           float d = length(gl_PointCoord - .5);
           float a = vBig > 1.5 ? pow(smoothstep(.5, .0, d), 2.0) * .1 : vBig > .5 ? smoothstep(.5, .0, d) * .22 : smoothstep(.5, .1, d) * .6;   // kept quiet: a background, not a feature
-          gl_FragColor = vec4(vCol, a * vA * uReveal);
+          gl_FragColor = vec4(vCol, a * vA * uReveal * vOut);
           #include <fog_fragment>
         }`
     });
@@ -1180,7 +1191,7 @@ if (veil) {
         const hp = window.DQ_HZ ? window.DQ_HZ.progress() : 0;        // horizontal scroll progress
         const op = window.DQ_OPEN ? window.DQ_OPEN.progress() : 1;    // opening progress
         const zp = window.DQ_PZ ? window.DQ_PZ.p + (window.DQ_PZ.q || 0) * .6 : 0;   // + a little more while the dark closes                  // process section: 0 → 1, the camera pulls back
-        const tx = hp * SPAN * .55, tz = 30 - op * 6 + zp * 55;                  // travel sideways with the projects; ease in as it opens
+        const tx = hp * SPAN * .55 * (1 - Math.min(1, zp * 1.6)), tz = 30 - op * 6 + zp * 55;                  // travel sideways with the projects; ease in as it opens
         camX += (tx - camX) * .08; camZ += (tz - camZ) * .12;   // zoom-in follows the opening a bit faster
         camera.position.x = camX + mouse.x * 2.2;
         camera.position.y = -mouse.y * 1.4 - zp * 16;                  // process: the field rises past as you scroll down
@@ -1188,7 +1199,8 @@ if (veil) {
         camera.lookAt(camX, 0, -20);
         mat.uniforms.uTime.value = t;
         mat.uniforms.uReveal.value = Math.min(1, op * 1.4);
-        mat.uniforms.uTint.value = Math.min(1, zp * 2.2);              // process: full colour → brand tints, early in the section
+        mat.uniforms.uTint.value = Math.min(1, zp * 2.2);
+        mat.uniforms.uOuter.value = Math.min(1, zp * 2.5);             // process: the outer field fades in as the camera pulls back              // process: full colour → brand tints, early in the section
         mat.uniforms.fogDensity.value = .018 * (1 - zp * .62);          // thinner fog as it pulls back, so the field stays visible
         renderer.render(scene, camera);
       } else clock.getDelta();
