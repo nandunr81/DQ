@@ -1108,8 +1108,9 @@ if (veil) {
     const N0 = small ? 420 : 950, NO = small ? 380 : 900, N = N0 + NO, SPAN = 120;
     const outer = new Float32Array(N);
     const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), tint = new Float32Array(N * 3), seed = new Float32Array(N), size = new Float32Array(N);
-    // process section: each particle eases to a soft tint of a brand colour (coral, peach, teal, plum mixed well towards white)
-    const tints = ['#FC3224', '#FFBD89', '#5CC9C9', '#8E5C99'].map(c => new THREE.Color(c).lerp(new THREE.Color('#F4F5F3'), .62));
+    // process section: each particle eases to a colour from the logo gradient (salmon, peach, teal, coral), only lightly
+    // softened towards white so they read as colour, not white
+    const tints = ['#F2836B', '#FFBD89', '#5CC9C9', '#FC3224', '#7FB8BC'].map(c => new THREE.Color(c).lerp(new THREE.Color('#F4F5F3'), .08));
     const palette = ['#FC3224', '#DF111D', '#A7112A', '#FFBD89', '#F4F5F3'].map(c => new THREE.Color(c));
     for (let i = 0; i < N; i++) {
       if (i < N0) {
@@ -1138,11 +1139,11 @@ if (veil) {
     geo.setAttribute('outer', new THREE.BufferAttribute(outer, 1));
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true,
-      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uReveal: { value: 0 }, uTint: { value: 0 }, uOuter: { value: 0 },
+      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uReveal: { value: 0 }, uTint: { value: 0 }, uOuter: { value: 0 }, uTints: { value: tints },
                   fogColor: { value: scene.fog.color }, fogDensity: { value: scene.fog.density } },
       vertexShader: `
         attribute float seed; attribute float size; attribute vec3 color; attribute vec3 tint; attribute float outer;
-        uniform float uTime; uniform float uPx; uniform float uTint; uniform float uOuter;
+        uniform float uTime; uniform float uPx; uniform float uTint; uniform float uOuter; uniform vec3 uTints[5];
         varying vec3 vCol; varying float vA; varying float vBig; varying float vOut;
         #include <fog_pars_vertex>
         void main(){
@@ -1151,19 +1152,21 @@ if (veil) {
           p.y += sin(uTime * .07 + seed * 1.7) * 1.2 + cos(uTime * .03 + seed) * .8;
           vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = size * uPx * (60.0 / -mvPosition.z);
+          gl_PointSize = size * uPx * (60.0 / -mvPosition.z) * (size < 5.0 ? mix(1.0, 1.8, uTint) : 1.0);   // dust a little larger (softer) in Process
           vOut = mix(1.0, uOuter, outer);
-          vCol = mix(color, tint, uTint); vBig = step(5.0, size) + step(60.0, size);
+          float kq = fract(seed * 7.31);   // which logo colour this particle takes in Process
+          vec3 tc = kq < .2 ? uTints[0] : kq < .4 ? uTints[1] : kq < .6 ? uTints[2] : kq < .8 ? uTints[3] : uTints[4];
+          vCol = mix(color, tc, uTint); vBig = step(5.0, size) + step(60.0, size);
           vA = .6 + .4 * sin(uTime * (.6 + fract(seed) * .9) + seed * 6.0);   // slow twinkle
           #include <fog_vertex>
         }`,
       fragmentShader: `
-        uniform float uReveal;
+        uniform float uReveal; uniform float uTint;
         varying vec3 vCol; varying float vA; varying float vBig; varying float vOut;
         #include <fog_pars_fragment>
         void main(){
           float d = length(gl_PointCoord - .5);
-          float a = vBig > 1.5 ? pow(smoothstep(.5, .0, d), 2.0) * .1 : vBig > .5 ? smoothstep(.5, .0, d) * .22 : smoothstep(.5, .1, d) * .6;   // kept quiet: a background, not a feature
+          float a = vBig > 1.5 ? pow(smoothstep(.5, .0, d), 2.0) * .1 : vBig > .5 ? smoothstep(.5, .0, d) * .22 : smoothstep(.5, mix(.1, -.3, uTint), d) * mix(.6, .9, uTint);   // kept quiet: a background, not a feature (softer, less pin-sharp in Process)
           gl_FragColor = vec4(vCol, a * vA * uReveal * vOut);
           #include <fog_fragment>
         }`
@@ -1201,7 +1204,8 @@ if (veil) {
         mat.uniforms.uReveal.value = Math.min(1, op * 1.4);
         mat.uniforms.uTint.value = Math.min(1, zp * 2.2);
         mat.uniforms.uOuter.value = Math.min(1, zp * 2.5);             // process: the outer field fades in as the camera pulls back              // process: full colour → brand tints, early in the section
-        mat.uniforms.fogDensity.value = .018 * (1 - zp * .62);          // thinner fog as it pulls back, so the field stays visible
+        scene.fog.density = .018 * (1 - Math.min(1, zp) * .8);         // thinner fog as it pulls back, so the field (and its colour) stays visible
+                                                                        // (set on the scene: three.js copies it into the material every frame)
         renderer.render(scene, camera);
       } else clock.getDelta();
       requestAnimationFrame(frame);
