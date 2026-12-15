@@ -157,6 +157,15 @@
   /* hover colour: the line that rolls in is the logo's coral */
   .svc2-list .roll span::after{color:#FF4A39}
   .svc2-list a:focus-visible,.svc2-all:focus-visible{outline:2px solid #16181B;outline-offset:4px}
+  /* service descriptions: hidden under each service, they open below it on hover (or keyboard focus) and push the rest of the list down */
+  .svc2-list li{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows 480ms var(--ease-in-out)}
+  .svc2-desc{margin:0;min-height:0;overflow:hidden;width:0;min-width:100%}   /* width:0 + min-width:100% keeps the copy from widening the list column */
+  .svc2-desc span{display:block;padding:0.375rem 0 1.25rem;font-size:1.0625rem;line-height:1.5;color:#4A5056;max-width:26rem;text-wrap:pretty;
+    opacity:0;transform:translateY(-0.5rem);transition:opacity 320ms ease,transform 480ms var(--ease-in-out)}
+  @media (hover:hover) and (pointer:fine){.svc2-list li:hover{grid-template-rows:auto 1fr}.svc2-list li:hover .svc2-desc span{opacity:1;transform:none;transition-delay:80ms}}
+  .svc2-list li:focus-within{grid-template-rows:auto 1fr}.svc2-list li:focus-within .svc2-desc span{opacity:1;transform:none}
+  @media (hover:none){.svc2-list li{grid-template-rows:auto 1fr}.svc2-desc span{opacity:1;transform:none}}   /* touch screens: always shown */
+  @media (prefers-reduced-motion:reduce){.svc2-list li,.svc2-desc span{transition:none}}
   /* Explore services: same tween as Start a project, inverted for the white section. The black fill swells
      out of the circle into a pill; the label flips from dark to white exactly where the fill passes under it.
      The pill padding is pulled back with a negative margin so the label stays aligned with the list. */
@@ -475,10 +484,10 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     </div>
     <nav aria-label="Services">
       <ul class="svc2-list">
-          <li><a href="#"><span class="roll"><span data-text="Web Design &amp; Development">Web Design &amp; Development</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="E-commerce Stores">E-commerce Stores</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="Mobile Apps">Mobile Apps</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="Logo &amp; Brand Identity">Logo &amp; Brand Identity</span></span></a></li>
+          <li><a href="#"><span class="roll"><span data-text="Web Design &amp; Development">Web Design &amp; Development</span></span></a><p class="svc2-desc"><span>We plan, design and build fast, search-ready websites that turn visitors into clients.</span></p></li>
+          <li><a href="#"><span class="roll"><span data-text="E-commerce Stores">E-commerce Stores</span></span></a><p class="svc2-desc"><span>We create Shopify and WooCommerce stores that make browsing easy and buying easier.</span></p></li>
+          <li><a href="#"><span class="roll"><span data-text="Mobile Apps">Mobile Apps</span></span></a><p class="svc2-desc"><span>We design and develop iOS and Android apps people open, use and come back to.</span></p></li>
+          <li><a href="#"><span class="roll"><span data-text="Logo &amp; Brand Identity">Logo &amp; Brand Identity</span></span></a><p class="svc2-desc"><span>We shape logos and brand systems that make companies recognisable at a glance.</span></p></li>
       </ul>
       <a class="svc2-all" href="#"><span class="lbl">Explore services</span><span class="dot-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </nav>
