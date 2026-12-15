@@ -995,29 +995,32 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
 });
 </script>
 <script>
-// ===== Section 3 + 4: black opens over services from a vertical line, "Our Work" slides left and the projects follow, statement lights up
+// ===== Section 3 + 4: the dark slides in over services from the right (bowed edge), "Our Work" slides left and the projects follow, statement lights up
 (window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
-    //     then the black opens from a dot in the centre, slowly, with the "Work" title already inside it
+    //     then the dark slides in from the right, slowly, with the "Work" title already inside it
     const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.6, total = ease + hold + open;
-    // a thin full-height line in the centre widens left and right to fill the screen; scrolling back up narrows it away
-    const c = { v: 0, h: 0 };
+    // the dark comes in from the right like a sheet sliding over the services, matching the way out at the end of Process:
+    // its leading edge is softly bowed (furthest forward in the middle of the screen) while it travels, and straightens as it
+    // reaches the left edge. Scrolling back up slides it away to the right.
+    const c = { v: 1, h: 0 };
     const clip = () => {
-      // a slightly leaning line (about 6°, 3.5° on phones) through the centre that widens until it covers the screen
-      const W = innerWidth, H = innerHeight, s = H / 2 * Math.tan((W < 768 ? 3.5 : 6) * Math.PI / 180);   // a gentler lean on tall phone screens
-      const hw = .5 + (W / 2 + s) * c.h, cx = W / 2;
-      gsap.set('.work-veil', { clipPath: `polygon(${cx - hw + s}px 0px, ${cx + hw + s}px 0px, ${cx + hw - s}px ${H}px, ${cx - hw - s}px ${H}px)`,
+      const W = innerWidth, H = innerHeight;
+      const apex = W * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(W * .08, 120), side = apex + bow;
+      gsap.set('.work-veil', { clipPath: c.h > .9995 ? 'none'
+          : `path("M${W} 0 L${side.toFixed(1)} 0 Q${(apex - bow).toFixed(1)} ${H / 2} ${side.toFixed(1)} ${H} L${W} ${H} Z")`,
         visibility: c.h > 0.0005 ? 'visible' : 'hidden' });   // hidden until the opening starts
     };
-    c.v = 1;   // full height from the start: a thin vertical line that only widens
+    const pushX = () => -Math.min(90, innerWidth * .07);
     const opening = window.DQ_OPEN = gsap.timeline({ paused: true, onUpdate: clip })
-      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'sine.inOut' })
-      // as the black widens, the services copy slowly blurs and fades (like the headline's entrance, in reverse), each column easing outwards: left to the left, right to the right
-      .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => -Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0)
-      .fromTo('.svc2-grid > :last-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: () => Math.min(80, innerWidth * .06), autoAlpha: 0, filter: 'blur(14px)', duration: .9, ease: 'sine.inOut', immediateRender: false }, 0);
+      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'power2.inOut' })
+      // the services copy is pushed gently to the left as the dark arrives, blurring and fading: the right column first
+      // (the dark reaches it first), then the left
+      .fromTo('.svc2-grid > :last-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: pushX, autoAlpha: 0, filter: 'blur(14px)', duration: .55, ease: 'sine.inOut', immediateRender: false }, .05)
+      .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: pushX, autoAlpha: 0, filter: 'blur(14px)', duration: .6, ease: 'sine.inOut', immediateRender: false }, .35);
     clip();
     ScrollTrigger.addEventListener('refresh', clip);
     let seek;
