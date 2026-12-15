@@ -247,7 +247,10 @@
   .proc-flow::before,.proc-flow::after{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}
   .proc-flow::before{background:#2A2E33}
   .proc-flow::before,.proc-flow::after{bottom:0}
-  .proc-flow::after{transform-origin:50% 0;transform:scaleY(var(--draw,1))}
+  /* the coral fill is revealed by clipping (so the colour stays fixed to the line), and its last stretch turns from coral to white,
+     so the end of the line is white where it meets the white enquiry screen */
+  .proc-flow::after{clip-path:inset(0 0 calc((1 - var(--draw,1)) * 100%) 0);
+    background:linear-gradient(to bottom,var(--line) 0,var(--line) calc(100% - 30vh),#fff 100%)}
   /* whole pixels, so the line is equally crisp in every part (no half-pixel blur on odd widths) */
   @supports (left:round(down,50%,1px)){.proc-lead,.proc-flow::before,.proc-flow::after{left:round(down,50%,1px)}}
 
