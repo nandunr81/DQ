@@ -243,11 +243,13 @@
   /* the lead: the part of the line above the section, which grows up towards the work statement as the scroll begins */
   .proc-lead{position:absolute;left:50%;bottom:100%;width:2px;margin-left:-1px;height:var(--lead);background:var(--line);pointer-events:none;clip-path:inset(100% 0 0 0)}
   .proc-flow{position:relative;padding-top:22vh;padding-bottom:clamp(10rem,40vh,22rem)}
-  .proc-flow::before,.proc-end::before{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}
-  .proc-flow::before{bottom:0}
-  .proc-flow::before,.proc-end::before{transform-origin:50% 0;transform:scaleY(var(--draw,1))}
+  /* the line: a dark grey track (::before) that fills with coral as you scroll (::after) */
+  .proc-flow::before,.proc-flow::after,.proc-end::before,.proc-end::after{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}
+  .proc-flow::before,.proc-end::before{background:#2A2E33}
+  .proc-flow::before,.proc-flow::after{bottom:0}
+  .proc-flow::after,.proc-end::after{transform-origin:50% 0;transform:scaleY(var(--draw,1))}
   /* whole pixels, so the line is equally crisp in every part (no half-pixel blur on odd widths) */
-  @supports (left:round(down,50%,1px)){.proc-lead,.proc-flow::before,.proc-end::before{left:round(down,50%,1px)}}
+  @supports (left:round(down,50%,1px)){.proc-lead,.proc-flow::before,.proc-flow::after,.proc-end::before,.proc-end::after{left:round(down,50%,1px)}}
 
   /* heading: the line fades out behind it */
   .proc-head{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding:4rem 1.25rem}
@@ -261,19 +263,25 @@
   .proc-step{--tl:calc(var(--fs-h3) * 1.2);display:grid;grid-template-columns:minmax(0,1fr) var(--dot) minmax(0,1fr);grid-template-areas:"num dot txt";
     column-gap:clamp(1.75rem,3vw,3rem);align-items:start}
   .proc-n{grid-area:num;justify-self:end;height:var(--tl);display:flex;align-items:center;
-    font-weight:100;font-size:clamp(8rem,14vw,15rem);line-height:.8;letter-spacing:-0.05em;color:var(--line);font-variant-numeric:lining-nums}
+    font-weight:100;font-size:clamp(9.5rem,17vw,18rem);line-height:.8;letter-spacing:-0.05em;color:#F4F5F3;font-variant-numeric:lining-nums}
   .proc-n b{display:block;font-weight:inherit;will-change:transform}
   .proc-n,.proc-txt,.proc-head{will-change:transform}
   .proc-dot{grid-area:dot;height:var(--tl);display:grid;place-items:center}
   .proc-dot i{display:block;width:var(--dot);height:var(--dot);border-radius:50%;box-sizing:border-box;border:1px solid var(--line);
     background:radial-gradient(circle,var(--line) 0 .4rem,#0B0B0B calc(.4rem + .5px))}
   .proc-txt{grid-area:txt;max-width:34rem}
+  .proc.is-live .proc-txt{opacity:.4;filter:grayscale(1);transition:opacity 1.2s ease,filter 1.2s ease}
+  .proc.is-live .proc-txt h3,.proc.is-live .proc-txt p{transition:color 1.2s ease}
+  .proc.is-live .proc-step:not(.lit) .proc-txt h3{color:#8A9096}
+  .proc.is-live .proc-step:not(.lit) .proc-txt p{color:#6E757B}
+  .proc.is-live .proc-step.lit .proc-txt{opacity:1;filter:none}
+  @media (prefers-reduced-motion:reduce){.proc.is-live .proc-txt,.proc.is-live .proc-txt h3,.proc.is-live .proc-txt p{transition:none}}
   .proc-step h3{margin:0;font-weight:700;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-0.01em}
   .proc-step p{margin:1.125rem 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:var(--c-body);text-wrap:pretty}
 
   /* the end: the line runs into the DQ mark in the middle of the screen; the gradient blooms out of it */
   .proc-end{position:relative;height:100vh;height:100svh;overflow:hidden}
-  .proc-end::before{height:50%}
+  .proc-end::before,.proc-end::after{height:50%}
   .proc-mark{position:absolute;left:50%;top:50%;width:2.75rem;height:auto;transform:translate(-50%,-50%);overflow:visible;display:block}
   .proc-mark path{fill:var(--line)}
   .proc-bloom{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
@@ -299,15 +307,15 @@
   /* phones: the line moves to the left edge; number above the title */
   @media (max-width:767px){
     .proc{--lx:calc(1.25rem + var(--dot) / 2)}
-    .proc-flow::before,.proc-end::before{left:var(--lx)}
+    .proc-flow::before,.proc-flow::after,.proc-end::before,.proc-end::after{left:var(--lx)}
     .proc-lead{left:var(--lx)}
     .proc-flow{padding-top:18vh}
     .proc-head{align-items:flex-start;text-align:left;padding:3rem 0 3rem calc(var(--dot) + 1.25rem)}
     .proc-head::before{display:none}
     .proc-steps{margin-top:6rem;row-gap:6rem}
     .proc-step{grid-template-columns:var(--dot) minmax(0,1fr);grid-template-areas:". num" "dot txt";column-gap:1.25rem;row-gap:.75rem}
-    .proc-n{justify-self:start;height:auto;font-size:6rem}
-    .proc-end::before{height:30%}
+    .proc-n{justify-self:start;height:auto;font-size:7rem}
+    .proc-end::before,.proc-end::after{height:30%}
     .proc-mark{left:var(--lx);top:30%;width:2.25rem}
   }
 </style>
@@ -1267,6 +1275,7 @@ if (veil) {
 
     // the line draws down as you scroll: its tip stays about three quarters of the way down the screen
     const TIP = 'top 75%';
+    sec.classList.add('is-live');
     const flow = sec.querySelector('.proc-flow');
     gsap.fromTo(flow, { '--draw': 0 }, { '--draw': 1, ease: 'none',
       scrollTrigger: { trigger: flow, start: TIP, end: 'bottom 75%', scrub: 1.2 } });
@@ -1276,13 +1285,15 @@ if (veil) {
     steps.forEach(li => {
       const n = li.querySelector('.proc-n'), txt = li.querySelector('.proc-txt');
       // each point appears on the line as the line's tip reaches it (and goes again if you scroll back up)
+      // ...and its text lights up with it (grey and dim until then)
       gsap.fromTo(li.querySelector('.proc-dot i'), { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .9, ease: 'back.out(1.8)',
-        scrollTrigger: { trigger: li.querySelector('.proc-dot'), start: 'center 75%', toggleActions: 'play none none reverse' } });
+        scrollTrigger: { trigger: li.querySelector('.proc-dot'), start: 'center 75%', toggleActions: 'play none none reverse',
+          onEnter: () => li.classList.add('lit'), onLeaveBack: () => li.classList.remove('lit') } });
       // depth while each step passes: the number drifts a little faster than the text (a nearer layer, kept slow),
       // and grows slightly towards the middle of the screen
-      const st = { trigger: li, start: 'top bottom', end: 'bottom top', scrub: 2 };
-      gsap.fromTo(n, { y: 70 * k }, { y: -70 * k, ease: 'none', scrollTrigger: st });
-      gsap.fromTo(txt, { y: 28 * k }, { y: -28 * k, ease: 'none', scrollTrigger: st });
+      const st = { trigger: li, start: 'top bottom', end: 'bottom top', scrub: 3 };
+      gsap.fromTo(n, { y: 36 * k }, { y: -36 * k, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(txt, { y: 14 * k }, { y: -14 * k, ease: 'none', scrollTrigger: st });
       gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
         .fromTo(n, { scale: .86 }, { scale: 1, duration: 1 }).to(n, { scale: .86, duration: 1 });
     });
@@ -1293,7 +1304,7 @@ if (veil) {
 
     b.r = 0; drawBloom();
     ScrollTrigger.addEventListener('refresh', drawBloom);
-    return () => { ScrollTrigger.removeEventListener('refresh', drawBloom); bloom.style.clipPath = ''; bloom.style.visibility = ''; window.DQ_PZ.p = 0; };
+    return () => { sec.classList.remove('is-live'); steps.forEach(li => li.classList.remove('lit')); ScrollTrigger.removeEventListener('refresh', drawBloom); bloom.style.clipPath = ''; bloom.style.visibility = ''; window.DQ_PZ.p = 0; };
   });
 
   const cta = () => SplitText.create('.proc-cta h2, .proc-cta p', { type: 'lines', mask: 'lines' }).lines;
