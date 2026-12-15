@@ -1266,22 +1266,13 @@ if (veil) {
 
     steps.forEach(li => {
       const n = li.querySelector('.proc-n'), txt = li.querySelector('.proc-txt');
-      const t = SplitText.create(li.querySelector('h3'), { type: 'words,chars' }).chars;
-      const d = SplitText.create(li.querySelector('p'), { type: 'lines' });
-      // entrance: the dot settles onto the line, the number sharpens, then the title letter by letter and the copy line by line
-      gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 76%', once: true }, onComplete: () => d.revert() })
-        .from(li.querySelector('.proc-dot i'), { scale: 0, duration: 1.2, ease: 'back.out(1.6)' })
-        .from(n.querySelector('b'), { ...blurIn, y: 24, duration: 1.8, ease: 'power2.out' }, .1)
-        .from(t, { ...blurIn, duration: 1.4, stagger: .04, ease: 'power2.out' }, .3)
-        .from(d.lines, { ...blurIn, duration: 1.6, stagger: .14, ease: 'power2.out' }, .6);
-      // depth while it passes: the number is the nearest layer (moves furthest), the text a middle layer, the dot stays on the line;
-      // each step grows slightly and brightens towards the middle of the screen, and dims as it leaves
+      // no entrance: the steps are simply there. Depth while each one passes: the number drifts a little faster than the text
+      // (a nearer layer, kept slow), the dot stays on the line, and the number grows slightly towards the middle of the screen
       const st = { trigger: li, start: 'top bottom', end: 'bottom top', scrub: 2 };
-      gsap.fromTo(n, { y: 150 * k }, { y: -150 * k, ease: 'none', scrollTrigger: st });
-      gsap.fromTo(txt, { y: 55 * k }, { y: -55 * k, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(n, { y: 70 * k }, { y: -70 * k, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(txt, { y: 28 * k }, { y: -28 * k, ease: 'none', scrollTrigger: st });
       gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
-        .fromTo(n, { scale: .82 }, { scale: 1, duration: 1 }).to(n, { scale: .82, duration: 1 })
-        .fromTo(li, { opacity: .35 }, { opacity: 1, duration: .8 }, 0).to(li, { opacity: .35, duration: .8 }, 1.2);
+        .fromTo(n, { scale: .86 }, { scale: 1, duration: 1 }).to(n, { scale: .86, duration: 1 });
     });
     gsap.set('.proc-n', { transformOrigin: small ? 'left center' : 'right center' });
 
