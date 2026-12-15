@@ -294,9 +294,9 @@
   }
 
   /* ===== Section 5 · Enquiry (white) =====
-     The way out of the dark: as the last process step reaches the top of the screen, the dark space closes the way Work opened,
-     in reverse (a vertical band narrowing to nothing in the middle), uncovering this white screen. Its two columns come in
-     from the sides, blurred to sharp: the reverse of how the services copy left. No-JS and "Reduce motion": a plain section. */
+     The way out of the dark: as the last process step reaches the top of the screen, this white screen rises from the bottom
+     over the dark space (its top edge softly bowed while it travels), the dark recedes behind it, and the copy rises in,
+     blurred to sharp. No-JS and "Reduce motion": a plain section. */
   .enq{position:relative;z-index:4;background:#fff;color:#16181B}
   .enq-stage{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:6rem}
   .enq-grid{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -1292,22 +1292,25 @@ if (veil) {
     const fitEnd = () => { flow.style.paddingBottom = Math.max(0, innerHeight - last.offsetHeight) + 'px'; };
     fitEnd(); ScrollTrigger.addEventListener('refreshInit', fitEnd);
 
-    // the white is the whole screen minus a vertical band in the middle, narrowing to nothing
-    const c = { h: 1 };
+    // the white rises from the bottom of the screen like a sheet coming up over the dark. Its top edge bows upwards a little
+    // in the middle while it travels (a soft, physical curve) and flattens out as it reaches the top.
+    const c = { h: 0 };
     const clip = () => {
-      const W = enq.clientWidth, H = enq.clientHeight, s = 0;   // straight up and down, no lean
-      const hw = .5 + (W / 2 + s) * c.h, cx = W / 2;
-      const band = c.h < .0005 ? '' : ` M${cx - hw + s} 0 L${cx + hw + s} 0 L${cx + hw - s} ${H} L${cx - hw - s} ${H} Z`;
-      enq.style.clipPath = `path(evenodd, "M0 0 L${W} 0 L${W} ${H} L0 ${H} Z${band}")`;
-      enq.style.visibility = c.h > .9995 ? 'hidden' : 'visible';
-      window.DQ_PZ.q = 1 - c.h;
+      const W = enq.clientWidth, H = enq.clientHeight;
+      const y = H * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(H * .14, 140);
+      enq.style.clipPath = c.h > .9995 ? 'none'
+        : `path("M0 ${H} L0 ${y.toFixed(1)} Q${W / 2} ${(y - bow * 2).toFixed(1)} ${W} ${y.toFixed(1)} L${W} ${H} Z")`;
+      enq.style.visibility = c.h < .0005 ? 'hidden' : 'visible';
+      window.DQ_PZ.q = c.h;
     };
-    const dx = () => Math.min(80, innerWidth * .06);
-    // the reverse of Work's opening: the band narrows, and the two columns come in from the sides, blurred to sharp
+    // behind it, the dark space recedes (shrinks back and dims) and the particles pull further away;
+    // the enquiry copy rises into place on the white, blurred to sharp, one piece after another
+    gsap.set(flow, { transformOrigin: '50% 100%' });
     const closing = gsap.timeline({ paused: true, onUpdate: clip })
-      .fromTo(c, { h: 1 }, { h: 0, duration: 1, ease: 'sine.inOut' })
-      .fromTo('.enq-title, .enq-sub', { x: () => -dx(), autoAlpha: 0, filter: 'blur(14px)' }, { x: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .9, ease: 'sine.inOut' }, .1)
-      .fromTo('.enq-list', { x: () => dx(), autoAlpha: 0, filter: 'blur(14px)' }, { x: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .9, ease: 'sine.inOut' }, .1);
+      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'power2.inOut' })
+      .fromTo(flow, { scale: 1, autoAlpha: 1 }, { scale: .92, autoAlpha: .25, duration: 1, ease: 'power1.in' }, 0)
+      .fromTo(['.enq-title', '.enq-sub', '.enq-list'], { y: 70, autoAlpha: 0, filter: 'blur(14px)' },
+        { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .55, stagger: .12, ease: 'power3.out' }, .45);
     clip();
     ScrollTrigger.addEventListener('refresh', clip);
     // held for the same scroll length as the opening, plus a short rest once it's white
@@ -1323,7 +1326,7 @@ if (veil) {
     return () => {
       sec.classList.remove('is-live'); enq.classList.remove('is-live'); steps.forEach(li => li.classList.remove('lit'));
       ScrollTrigger.removeEventListener('refreshInit', fitEnd); ScrollTrigger.removeEventListener('refresh', clip);
-      flow.style.paddingBottom = ''; enq.style.clipPath = ''; enq.style.visibility = ''; window.DQ_PZ.q = 0;
+      flow.style.paddingBottom = ''; gsap.set(flow, { clearProps: 'transform,opacity,visibility' }); enq.style.clipPath = ''; enq.style.visibility = ''; window.DQ_PZ.q = 0;
     };
   });
 
