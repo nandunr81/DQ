@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js">
@@ -267,7 +267,7 @@
   .proc-dot i{display:block;width:var(--dot);height:var(--dot);border-radius:50%;box-sizing:border-box;border:1px solid var(--line);
     background:radial-gradient(circle,var(--line) 0 .4rem,#0B0B0B calc(.4rem + .5px))}
   .proc-txt{grid-area:txt;max-width:34rem}
-  .proc-step h3{margin:0;font-weight:500;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-0.01em}
+  .proc-step h3{margin:0;font-weight:700;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-0.01em}
   .proc-step p{margin:1.125rem 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:var(--c-body);text-wrap:pretty}
 
   /* the end: the line runs into the DQ mark in the middle of the screen; the gradient blooms out of it */
@@ -1155,19 +1155,19 @@ if (veil) {
       const visible = veil.style.visibility === 'visible';
       if (visible && !document.hidden) {
         const dt = Math.min(clock.getDelta(), .05);
-        if (!reduce) t += dt;
+        if (!reduce) t += dt * (1 + (window.DQ_PZ ? window.DQ_PZ.p : 0) * 2.2);   // the drift speeds up through the process section
         const hp = window.DQ_HZ ? window.DQ_HZ.progress() : 0;        // horizontal scroll progress
         const op = window.DQ_OPEN ? window.DQ_OPEN.progress() : 1;    // opening progress
         const zp = window.DQ_PZ ? window.DQ_PZ.p : 0;                  // process section: 0 → 1, the camera pulls back
-        const tx = hp * SPAN * .55, tz = 30 - op * 6 + zp * 34;                  // travel sideways with the projects; ease in as it opens
+        const tx = hp * SPAN * .55, tz = 30 - op * 6 + zp * 55;                  // travel sideways with the projects; ease in as it opens
         camX += (tx - camX) * .08; camZ += (tz - camZ) * .12;   // zoom-in follows the opening a bit faster
         camera.position.x = camX + mouse.x * 2.2;
-        camera.position.y = -mouse.y * 1.4;
+        camera.position.y = -mouse.y * 1.4 - zp * 16;                  // process: the field rises past as you scroll down
         camera.position.z = camZ;
         camera.lookAt(camX, 0, -20);
         mat.uniforms.uTime.value = t;
         mat.uniforms.uReveal.value = Math.min(1, op * 1.4);
-        mat.uniforms.fogDensity.value = .018 * (1 - zp * .5);          // thinner fog as it pulls back, so the field stays visible
+        mat.uniforms.fogDensity.value = .018 * (1 - zp * .62);          // thinner fog as it pulls back, so the field stays visible
         renderer.render(scene, camera);
       } else clock.getDelta();
       requestAnimationFrame(frame);
@@ -1252,7 +1252,7 @@ if (veil) {
 
     // particles: the camera pulls back across the whole section
     gsap.fromTo(window.DQ_PZ, { p: 0 }, { p: 1, ease: 'power1.out',
-      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: 1.5 } });
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: 1 } });
 
     // heading: letters, then the subline by lines (lines are put back once shown, so resizing reflows normally)
     const chars = SplitText.create('#process-title', { type: 'words,chars' }).chars;
@@ -1265,16 +1265,22 @@ if (veil) {
       scrollTrigger: { trigger: '.proc-head', start: 'top bottom', end: 'bottom top', scrub: 2 } });
 
     steps.forEach(li => {
-      const n = li.querySelector('.proc-n'), txt = li.querySelector('.proc-txt');
-      // no entrance: the steps are simply there. Depth while each one passes: the number drifts a little faster than the text
-      // (a nearer layer, kept slow), the dot stays on the line, and the number grows slightly towards the middle of the screen
+      const n = li.querySelector('.proc-n'), num = n.querySelector('b'), txt = li.querySelector('.proc-txt');
       const st = { trigger: li, start: 'top bottom', end: 'bottom top', scrub: 2 };
-      gsap.fromTo(n, { y: 70 * k }, { y: -70 * k, ease: 'none', scrollTrigger: st });
       gsap.fromTo(txt, { y: 28 * k }, { y: -28 * k, ease: 'none', scrollTrigger: st });
+      // the number grows slightly towards the middle of the screen (on the glyph, so it never fights the hold below)
       gsap.timeline({ scrollTrigger: st, defaults: { ease: 'sine.inOut' } })
-        .fromTo(n, { scale: .86 }, { scale: 1, duration: 1 }).to(n, { scale: .86, duration: 1 });
+        .fromTo(num, { scale: .9 }, { scale: 1, duration: 1 }).to(num, { scale: .9, duration: 1 });
+      if (small) return;
+      // hold: the number's top meets the top of the screen (with a little air), and stays there
+      // until the step's text has scrolled up past it; then it leaves with the page
+      const air = () => Math.round(innerHeight * .06);
+      const over = () => (num.offsetHeight - n.offsetHeight) / 2;   // how far the glyph reaches above its row
+      ScrollTrigger.create({ trigger: n, pin: n, pinSpacing: false, anticipatePin: 1, invalidateOnRefresh: true,
+        start: () => 'top top+=' + (air() + over()),
+        endTrigger: txt, end: () => 'bottom top+=' + air() });
     });
-    gsap.set('.proc-n', { transformOrigin: small ? 'left center' : 'right center' });
+    gsap.set('.proc-n b', { transformOrigin: small ? 'left center' : 'right center' });
 
     gsap.from(mark, { scale: 0, autoAlpha: 0, duration: 1.4, ease: 'back.out(1.6)', scrollTrigger: { trigger: end, start: 'top 30%', once: true } });
 
