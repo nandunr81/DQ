@@ -263,8 +263,8 @@
   .proc-step{--tl:calc(var(--fs-h3) * 1.2);display:grid;grid-template-columns:minmax(0,1fr) var(--dot) minmax(0,1fr);grid-template-areas:"num dot txt";
     column-gap:clamp(1.75rem,3vw,3rem);align-items:start}
   .proc-n{grid-area:num;justify-self:end;height:var(--tl);display:flex;align-items:center;
-    font-weight:100;font-size:clamp(9.5rem,17vw,18rem);line-height:.8;letter-spacing:-0.05em;color:#F4F5F3;font-variant-numeric:lining-nums}
-  .proc-n b{display:block;font-weight:inherit;will-change:transform}
+    font-weight:100;font-size:clamp(7.5rem,13vw,13.5rem);line-height:.8;letter-spacing:-0.05em;color:#F4F5F3;font-variant-numeric:lining-nums}
+  .proc-n b{display:block;position:relative;top:.22em;font-weight:inherit;will-change:transform}   /* sits a little below the title line */
   .proc-n,.proc-txt,.proc-head{will-change:transform}
   .proc-dot{grid-area:dot;height:var(--tl);display:grid;place-items:center}
   .proc-dot i{display:block;width:var(--dot);height:var(--dot);border-radius:50%;box-sizing:border-box;border:1px solid var(--line);
@@ -289,28 +289,28 @@
     .proc-head::before{display:none}
     .proc-steps{margin-top:6rem;row-gap:6rem}
     .proc-step{grid-template-columns:var(--dot) minmax(0,1fr);grid-template-areas:". num" "dot txt";column-gap:1.25rem;row-gap:.75rem}
-    .proc-n{justify-self:start;height:auto;font-size:7rem}
+    .proc-n{justify-self:start;height:auto;font-size:6rem}
+    .proc-n b{top:0}
   }
 
   /* ===== Section 5 · Enquiry (white) =====
      The way out of the dark: as the last process step reaches the top of the screen, the dark space closes the way Work opened,
-     in reverse (a 6° leaning band narrowing to nothing in the middle), uncovering this white screen. Its two columns come in
+     in reverse (a vertical band narrowing to nothing in the middle), uncovering this white screen. Its two columns come in
      from the sides, blurred to sharp: the reverse of how the services copy left. No-JS and "Reduce motion": a plain section. */
   .enq{position:relative;z-index:4;background:#fff;color:#16181B}
   .enq-stage{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:6rem}
-  .enq-grid{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(2.5rem,6vw,6rem);row-gap:clamp(2.5rem,6vh,4rem);align-items:end}
+  .enq-grid{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
   .enq-copy{display:contents}
-  .enq-title{grid-column:1/-1}
   .enq-title{margin:0;font-weight:600;font-size:var(--fs-display);line-height:1.02;letter-spacing:-0.02em;color:#16181B}
   @media (max-width:767px){.enq-title br{display:none}}
-  .enq-sub{margin:0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:#4A5056;max-width:32em}
-  .enq-list{list-style:none;margin:0;padding:0;display:grid;row-gap:.5rem}
+  .enq-sub{margin:clamp(1.5rem,4vh,2.25rem) auto 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:#4A5056;max-width:32em}
+  .enq-list{list-style:none;margin:clamp(2.5rem,6vh,4rem) 0 0;padding:0;display:grid;justify-items:center;row-gap:.5rem}
   .enq-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:clamp(1.75rem,2.9vw,2.75rem);font-weight:400;letter-spacing:-0.015em;padding-block:.25rem}
   .enq-list .roll span::after{color:#FF4A39}
   @media (hover:hover) and (pointer:fine){.enq-list a:hover .roll span{transform:translateY(-100%)}}
   .enq-list a:focus-visible .roll span{transform:translateY(-100%)}
   .enq-list a:focus-visible{outline:2px solid #16181B;outline-offset:4px}
-  @media (max-width:999px){.enq-grid{grid-template-columns:1fr;align-items:start;row-gap:2rem}}
+  
   /* live: it lies over the last screen of the process (so it starts as the last step reaches the top), held while it opens */
   .enq.is-live{margin-top:-100vh;margin-top:-100svh;height:100vh;height:100svh;visibility:hidden}
   .enq.is-live .enq-stage{height:100%;min-height:0;padding-block:0}
@@ -1292,10 +1292,10 @@ if (veil) {
     const fitEnd = () => { flow.style.paddingBottom = Math.max(0, innerHeight - last.offsetHeight) + 'px'; };
     fitEnd(); ScrollTrigger.addEventListener('refreshInit', fitEnd);
 
-    // the white is the whole screen minus a band: the same 6° leaning band (3.5° on phones) that opened Work, narrowing to nothing
+    // the white is the whole screen minus a vertical band in the middle, narrowing to nothing
     const c = { h: 1 };
     const clip = () => {
-      const W = enq.clientWidth, H = enq.clientHeight, s = H / 2 * Math.tan((W < 768 ? 3.5 : 6) * Math.PI / 180);
+      const W = enq.clientWidth, H = enq.clientHeight, s = 0;   // straight up and down, no lean
       const hw = .5 + (W / 2 + s) * c.h, cx = W / 2;
       const band = c.h < .0005 ? '' : ` M${cx - hw + s} 0 L${cx + hw + s} 0 L${cx + hw - s} ${H} L${cx - hw - s} ${H} Z`;
       enq.style.clipPath = `path(evenodd, "M0 0 L${W} 0 L${W} ${H} L0 ${H} Z${band}")`;
