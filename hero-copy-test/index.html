@@ -168,8 +168,11 @@
   .roll span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:100%}
   @media (hover:hover) and (pointer:fine){.svc2-list li:hover .roll span{transform:translateY(-100%)}}   /* the whole row (name + description) keeps the coral name rolled in */
   .svc2-list li:has(a:focus-visible) .roll span{transform:translateY(-100%)}
-  /* hover colour: the line that rolls in is the logo's coral */
-  .svc2-list .roll span::after{color:#FF4A39}
+  /* hover: the hovered service stays black (the roll is a movement cue only) and the other services fade to light grey */
+  .svc2-list .roll span::after{color:inherit}
+  .svc2-list a{transition:color 420ms ease}
+  @media (hover:hover) and (pointer:fine){.svc2-list:has(li:hover) li:not(:hover) > a{color:#B9BEC3}}
+  .svc2-list:has(a:focus-visible) li:not(:has(a:focus-visible)) > a{color:#B9BEC3}
   .svc2-list a:focus-visible,.svc2-all:focus-visible{outline:2px solid #16181B;outline-offset:4px}
   /* service descriptions: hidden under each service, they open below it on hover (or keyboard focus) and push the rest of the list down */
   .svc2-list li{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows 480ms var(--ease-in-out)}
