@@ -956,7 +956,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const id = a.getAttribute('href'); e.preventDefault();
     if (id.length < 2) return;
     const el = document.querySelector(id); if (!el) return;
-    lenis ? lenis.scrollTo(el, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4) }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    lenis ? (window.DQ_NAV_SCROLL = true, lenis.scrollTo(el, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4), onComplete: () => { window.DQ_NAV_SCROLL = false; } })) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     history.replaceState(null, '', id);
   });
 }
@@ -1392,25 +1392,27 @@ if (veil) {
 });
 </script>
 <script>
-// ===== Hero → services snap: if the scroll stops between the hero and the point where services comes to rest,
-// glide to whichever of the two the visitor was heading for, so the page never sits half-way through the fade.
+// ===== Hero → services glide: the first scroll between the hero and services is taken over and carried, in one
+// continuous eased move, to where services comes to rest (or back to the top on the way up). No stop-and-go, and the
+// page never sits half-way through the fade.
 (window.DQ_READY || Promise.resolve()).then(() => {
   const lenis = window.lenis;
   if (!lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let timer, snapping = false, dir = 1, last = lenis.scroll;
-  const settle = () => {
-    if (snapping || !window.DQ_SVC_REST || lenis.isStopped) return;
-    const rest = window.DQ_SVC_REST(), y = lenis.scroll;
-    if (!(rest > 0) || y <= 4 || y >= rest - 4) return;                 // outside the zone, or already in place
-    const p = y / rest;
-    const to = dir > 0 ? (p > .06 ? rest : 0) : (p < .94 ? 0 : rest);     // follow the direction, unless it barely moved
-    snapping = true;
-    lenis.scrollTo(to, { duration: 1.3, easing: t => 1 - Math.pow(1 - t, 4), onComplete: () => { snapping = false; } });
-    setTimeout(() => { snapping = false; }, 1600);                     // safety: never stay locked out
+  let gliding = false, last = lenis.scroll;
+  const glide = to => {
+    gliding = true;
+    const dist = Math.abs(to - lenis.scroll), rest = window.DQ_SVC_REST();
+    const dur = 0.9 + 0.9 * Math.min(1, dist / rest);                    // a short hop is quick, the full way is unhurried
+    lenis.scrollTo(to, { duration: dur, easing: t => 1 - Math.pow(1 - t, 3), lock: true, force: true,
+      onComplete: () => { setTimeout(() => { gliding = false; last = lenis.scroll; }, 120); } });
+    setTimeout(() => { gliding = false; }, dur * 1000 + 400);           // safety: never stay locked
   };
   lenis.on('scroll', l => {
-    if (l.scroll !== last) dir = l.scroll > last ? 1 : -1; last = l.scroll;
-    clearTimeout(timer); timer = setTimeout(settle, 220);              // the scroll has come to a stop
+    const y = l.scroll, d = y - last; last = y;
+    if (gliding || window.DQ_NAV_SCROLL || !window.DQ_SVC_REST || Math.abs(d) < .5) return;
+    const rest = window.DQ_SVC_REST();
+    if (!(rest > 0) || y <= 1 || y >= rest - 1) return;                 // outside the hero → services stretch
+    glide(d > 0 ? rest : 0);
   });
 });
 </script>
