@@ -394,27 +394,30 @@
   @media (max-width:980px){
     nav.topbar{grid-template-columns:1fr auto}
     nav.topbar .navcta{display:none}
-    .navmenu{display:inline-flex;justify-self:end;flex-direction:column;justify-content:center;align-items:flex-end;gap:.375rem;width:3rem;height:3rem;margin-right:-.25rem;padding:0 .25rem 0 0;border:0;background:transparent;cursor:pointer}   /* three plain lines, right-aligned with the page edge; 48px tap area */
-    .navmenu span,.mnav-close span{display:block;width:1.5rem;height:2px;background:#F4F5F3;border-radius:1px}
+    /* menu icon: two lines; pressing it turns the two lines into a × (the menu's own close button starts as the same two lines,
+       in the same spot, and turns as the menu opens) */
+    .navmenu,.mnav-close{position:relative;display:block;justify-self:end;width:3rem;height:3rem;margin-right:-.25rem;padding:0;border:0;background:transparent;cursor:pointer}
+    .navmenu span,.mnav-close span{position:absolute;right:.25rem;top:50%;width:1.5rem;height:2px;margin-top:-1px;background:#F4F5F3;border-radius:1px;
+      transition:transform 450ms cubic-bezier(.65,0,.35,1)}
+    .navmenu span:first-child,.mnav-close span:first-child{transform:translateY(-.25rem)}
+    .navmenu span:last-child,.mnav-close span:last-child{transform:translateY(.25rem)}
+    .mnav.open .mnav-close span:first-child{transform:translateY(0) rotate(45deg)}
+    .mnav.open .mnav-close span:last-child{transform:translateY(0) rotate(-45deg)}
     .navmenu:focus-visible,.mnav-close:focus-visible,.mnav-links a:focus-visible{outline:2px solid #F4F5F3;outline-offset:3px}
-    .mnav{display:flex;position:fixed;inset:0;z-index:1000;flex-direction:column;background:#0B0B0B;color:#F4F5F3;padding:2rem 1.25rem 2.5rem;
+    .mnav{display:flex;position:fixed;inset:0;z-index:1000;flex-direction:column;background:#0B0B0B;color:#F4F5F3;padding:0 1.25rem 2.5rem;
       opacity:0;visibility:hidden;transition:opacity 350ms ease,visibility 0s linear 350ms}
     .mnav.open{opacity:1;visibility:visible;transition:opacity 350ms ease}
-    .mnav-top{display:flex;justify-content:flex-end}
-    .mnav-close{position:relative;width:3rem;height:3rem;margin-right:-.25rem;padding:0;border:0;background:transparent;cursor:pointer}   /* plain ×, no circle, matching the menu button */
-    .mnav-close span{position:absolute;right:0;top:50%;margin-top:-1px}   /* rotated, so the × lines up with the menu lines' right edge */
-    .mnav-close span:first-child{transform:rotate(45deg)}.mnav-close span:last-child{transform:rotate(-45deg)}
-    .mnav-links{margin-top:auto;display:flex;flex-direction:column}
-    .mnav-links a{color:#F4F5F3;text-decoration:none;font-weight:600;font-size:2rem;line-height:2.25rem;letter-spacing:-0.007em;padding-block:.5rem;
+    .mnav-top{display:flex;justify-content:flex-end;padding-top:var(--mt,2rem)}   /* --mt is set on open so the × sits exactly over the menu icon */
+    .mnav-links{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start}
+    .mnav-links a{display:inline-flex;align-items:center;gap:.75rem;color:#F4F5F3;text-decoration:none;font-weight:600;font-size:2rem;line-height:2.25rem;letter-spacing:-0.007em;padding-block:.5rem;
       opacity:0;transform:translateY(1rem);transition:opacity 450ms ease,transform 600ms var(--ease-in-out)}
+    .mnav-links a svg{width:1.75rem;height:1.75rem;flex:none}   /* Start a project: same style as the links, with the arrow */
     .mnav.open .mnav-links a{opacity:1;transform:none}
-    .mnav.open .mnav-links a:nth-child(2){transition-delay:60ms}.mnav.open .mnav-links a:nth-child(3){transition-delay:120ms}.mnav.open .mnav-links a:nth-child(4){transition-delay:180ms}
-    .mnav-foot{margin-top:2.5rem;opacity:0;transition:opacity 450ms ease 240ms}
-    .mnav.open .mnav-foot{opacity:1}
-    .mnav .navcta{justify-self:start;margin-left:-1rem}   /* label lines up with the links above */
+    .mnav.open .mnav-links a:nth-child(2){transition-delay:60ms}.mnav.open .mnav-links a:nth-child(3){transition-delay:120ms}
+    .mnav.open .mnav-links a:nth-child(4){transition-delay:180ms}.mnav.open .mnav-links a:nth-child(5){transition-delay:240ms}
   }
-  @media (min-width:768px) and (max-width:980px){.mnav{padding:3rem 3.6rem 3rem}}
-  @media (prefers-reduced-motion:reduce){.mnav,.mnav-links a,.mnav-foot{transition:none}}
+  @media (min-width:768px) and (max-width:980px){.mnav{padding:0 3.6rem 3rem}}
+  @media (prefers-reduced-motion:reduce){.mnav,.mnav-links a,.navmenu span,.mnav-close span{transition:none}}
   /* tablets (768–1024px): the hero headline and intro stack here too, so the gap tightens to 32px */
   @media (min-width:768px) and (max-width:1024px){.herorow{row-gap:2rem}}
   /* phones: tighter hero (headline to intro 24px) and 16px intro text in every section */
@@ -521,9 +524,8 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
   <div class="mnav-top"><button class="mnav-close" type="button" aria-label="Close menu"><span></span><span></span></button></div>
   <nav class="mnav-links" aria-label="Main">
-    <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#">About</a>
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#">About</a><a class="mnav-start" href="#">Start a project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </nav>
-  <div class="mnav-foot"><a class="navcta mnav-cta" href="#"><span>Start a project</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 </div>
 <div class="top-stack"><!-- hero + services, held together while services rests in the middle -->
 <section class="hero" id="hero">
@@ -546,7 +548,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
       <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#work"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#process"><span class="clip"><span data-text="Process">Process</span></span></a><a href="#"><span class="clip"><span data-text="About">About</span></span></a>
     </div>
     <a class="navcta" href="#"><span>Start a project</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <button class="navmenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    <button class="navmenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </nav>
 
   <div class="content wrap">
@@ -1524,7 +1526,9 @@ if (veil) {
   const btn = document.querySelector('.navmenu'), menu = document.getElementById('mnav');
   if (!btn || !menu) return;
   const close = menu.querySelector('.mnav-close');
+  const place = () => { const r = btn.getBoundingClientRect(); menu.style.setProperty('--mt', r.top + 'px'); };
   const set = on => {
+    if (on) place();
     menu.classList.toggle('open', on); menu.inert = !on; menu.setAttribute('aria-hidden', String(!on));
     btn.setAttribute('aria-expanded', String(on));
     if (window.lenis) on ? lenis.stop() : lenis.start();
