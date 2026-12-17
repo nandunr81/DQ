@@ -355,6 +355,14 @@
     .svc2-desc span,.work-card p{font-size:1rem;line-height:1.5rem}                                         /* Body */
     .bottombar,#preloader .pl-count,#preloader .pl-label{line-height:1rem}                                 /* Small */
   }
+  /* ===== Extra-large screens (1441px and up), Apple-style single step:
+     main headlines keep growing with the width from 54px at 1440 up to a 64px cap (about 1707px), so the services
+     heading keeps its line breaks; the Large level steps up to 36px on a 48px line (on the 8px rhythm). */
+  @media (min-width:1441px){
+    h1,.svc2-statement,.work-head h2,.work-head .h2,.stmt,.proc-head h2,.enq-title{font-size:clamp(3.375rem,3.75vw,4rem)}
+    .svc2-list a,.enq-list a{font-size:2.25rem}
+    .svc2-list .roll,.enq-list .roll{line-height:3rem;height:3rem}
+  }
 </style>
 </head>
 <body>
