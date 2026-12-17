@@ -389,6 +389,36 @@
     .proc-step{--tl:1.75rem}
     .proc-step h3,.work-card h3{font-size:1.25rem;line-height:1.75rem}             /* Title */
   }
+  /* ===== Phones and tablets: menu button and full-screen menu (the nav links and "Start a project" move into it) */
+  .navmenu,.mnav{display:none}
+  @media (max-width:980px){
+    nav.topbar .navcta{display:none}
+    .navmenu{display:inline-flex;justify-self:end;flex-direction:column;justify-content:center;align-items:center;gap:.4375rem;width:3rem;height:3rem;padding:0;border:1px solid rgba(244,245,243,.28);border-radius:50%;background:transparent;cursor:pointer}
+    .navmenu span,.mnav-close span{display:block;width:1.125rem;height:1.5px;background:#F4F5F3;border-radius:1px}
+    .navmenu:focus-visible,.mnav-close:focus-visible,.mnav-links a:focus-visible{outline:2px solid #F4F5F3;outline-offset:3px}
+    .mnav{display:flex;position:fixed;inset:0;z-index:1000;flex-direction:column;background:#0B0B0B;color:#F4F5F3;padding:2rem 1.25rem 2.5rem;
+      opacity:0;visibility:hidden;transition:opacity 350ms ease,visibility 0s linear 350ms}
+    .mnav.open{opacity:1;visibility:visible;transition:opacity 350ms ease}
+    .mnav-top{display:flex;justify-content:flex-end}
+    .mnav-close{position:relative;width:3rem;height:3rem;padding:0;border:1px solid rgba(244,245,243,.28);border-radius:50%;background:transparent;cursor:pointer}
+    .mnav-close span{position:absolute;left:50%;top:50%;margin:-.75px 0 0 -.5625rem}
+    .mnav-close span:first-child{transform:rotate(45deg)}.mnav-close span:last-child{transform:rotate(-45deg)}
+    .mnav-links{margin-top:auto;display:flex;flex-direction:column}
+    .mnav-links a{color:#F4F5F3;text-decoration:none;font-weight:600;font-size:2rem;line-height:2.25rem;letter-spacing:-0.007em;padding-block:.5rem;
+      opacity:0;transform:translateY(1rem);transition:opacity 450ms ease,transform 600ms var(--ease-in-out)}
+    .mnav.open .mnav-links a{opacity:1;transform:none}
+    .mnav.open .mnav-links a:nth-child(2){transition-delay:60ms}.mnav.open .mnav-links a:nth-child(3){transition-delay:120ms}.mnav.open .mnav-links a:nth-child(4){transition-delay:180ms}
+    .mnav-foot{margin-top:2.5rem;opacity:0;transition:opacity 450ms ease 240ms}
+    .mnav.open .mnav-foot{opacity:1}
+    .mnav .navcta{justify-self:start;margin-left:-1rem}   /* label lines up with the links above */
+  }
+  @media (min-width:768px) and (max-width:980px){.mnav{padding:3rem 3.6rem 3rem}}
+  @media (prefers-reduced-motion:reduce){.mnav,.mnav-links a,.mnav-foot{transition:none}}
+  /* phones: tighter hero (headline to intro 24px) and a 16px intro */
+  @media (max-width:767px){
+    .herorow{row-gap:1.5rem}
+    .lede{font-size:1rem;line-height:1.5rem}
+  }
 </style>
 </head>
 <body>
@@ -482,6 +512,13 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
   setTimeout(() => Object.keys(tasks).forEach(k => DQ_PRELOAD(k)), 8000);
 })();
 </script>
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+  <div class="mnav-top"><button class="mnav-close" type="button" aria-label="Close menu"><span></span><span></span></button></div>
+  <nav class="mnav-links" aria-label="Main">
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#">About</a>
+  </nav>
+  <div class="mnav-foot"><a class="navcta mnav-cta" href="#"><span>Start a project</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+</div>
 <div class="top-stack"><!-- hero + services, held together while services rests in the middle -->
 <section class="hero" id="hero">
   <canvas id="orb" aria-hidden="true"></canvas>
@@ -503,6 +540,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
       <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#work"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#process"><span class="clip"><span data-text="Process">Process</span></span></a><a href="#"><span class="clip"><span data-text="About">About</span></span></a>
     </div>
     <a class="navcta" href="#"><span>Start a project</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <button class="navmenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </nav>
 
   <div class="content wrap">
@@ -717,7 +755,7 @@ function init(){
   mm.add('(prefers-reduced-motion: reduce)', () => {
     gsap.set('#qfill', { opacity: 1 });
     gsap.set('#bigmark', { autoAlpha: 0 });
-    gsap.set(['#orb', '#navmark', '#wordmark path', '.navbar', '.navcta', '#bottombar', window.__chars, window.__lede], { autoAlpha: 1, clearProps: 'transform' });
+    gsap.set(['#orb', '#navmark', '#wordmark path', '.navbar', '.navcta', '.navmenu', '#bottombar', window.__chars, window.__lede], { autoAlpha: 1, clearProps: 'transform' });
     gsap.set('#nwave', { y: 0 });
     gsap.set([window.__chars, window.__lede], { filter: 'none' });
   });
@@ -731,7 +769,7 @@ function playIntro(){
   const wave = document.getElementById('nwave');
   const letters = gsap.utils.toArray('#wordmark path');
   const chars = window.__chars, ledeWords = window.__lede;
-  const links = gsap.utils.toArray('.navbar, .navcta');
+  const links = gsap.utils.toArray('.navbar, nav .navcta, .navmenu');
 
   // reset
   gsap.set(big, { x: 0, y: 0, scale: 1, autoAlpha: 1 });
@@ -1073,7 +1111,9 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
     //     then the dark slides in from the right, slowly, with the "Work" title already inside it
-    const ease = innerHeight * .5, hold = innerHeight * .05, open = innerHeight * 1.0, total = ease + hold + open;   // short pause, then the dark comes in promptly
+    // phones and tablets (up to 1024px): services never holds or sticks; it scrolls straight on while the dark slides in over it
+    const small = matchMedia('(max-width: 1024px)').matches;
+    const ease = small ? 0 : innerHeight * .5, hold = small ? 0 : innerHeight * .05, open = innerHeight * 1.0, total = ease + hold + open;   // short pause, then the dark comes in promptly
     // the dark comes in from the right like a sheet sliding over the services, matching the way out at the end of Process:
     // its leading edge is softly bowed (furthest forward in the middle of the screen) while it travels, and straightens as it
     // reaches the left edge. Scrolling back up slides it away to the right.
@@ -1095,7 +1135,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     clip();
     ScrollTrigger.addEventListener('refresh', clip);
     let seek;
-    const stay = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: '.top-stack', anticipatePin: 1,
+    const stay = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: small ? false : '.top-stack', anticipatePin: 1,
       // the opening (and closing, on the way back up) trails the scroll a little, so it always moves softly
       onUpdate: self => {
         const p = gsap.utils.clamp(0, 1, (self.progress * total - ease - hold) / open);
@@ -1114,6 +1154,12 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const lift = () => {
       const svc = document.querySelector('.svc2'), g = document.querySelector('.svc2-grid');
       workEl.style.marginTop = '0px';
+      if (small) {   // nothing is pinned: Work simply reaches the top of the screen as the dark finishes sliding in
+        const g2 = document.querySelector('.svc2-grid'), r = g2.getBoundingClientRect(), top = r.top + scrollY;
+        const start = g2.offsetHeight > innerHeight * .8 ? top + r.height - innerHeight * 1.25 + 48 : top + r.height / 2 - innerHeight * .75;
+        workEl.style.marginTop = (start + total - (workEl.getBoundingClientRect().top + scrollY)) + 'px';
+        return;
+      }
       const sb = svc.offsetTop + svc.offsetHeight, gt = svc.offsetTop + g.offsetTop, gh = g.offsetHeight;
       const below = gh > innerHeight * .8 ? sb - (gt + gh) + innerHeight - 48 : sb - (gt + gh / 2) + innerHeight / 2;   // svc2 bottom, measured from the top of the screen, when services rests
       workEl.style.marginTop = -(below + ease / 2) + 'px';   // + the distance services eased up while coming to rest
@@ -1446,7 +1492,7 @@ if (veil) {
 // page never sits half-way through the fade.
 (window.DQ_READY || Promise.resolve()).then(() => {
   const lenis = window.lenis;
-  if (!lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!lenis || matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(max-width: 1024px)').matches) return;   // no glides on phones and tablets
   let gliding = false, last = lenis.scroll;
   const glide = (to, a, b) => {
     gliding = true;
@@ -1465,6 +1511,28 @@ if (veil) {
     if (work > rest && y > rest + 1 && y < work - 1) return glide(d > 0 ? work : rest, rest, work);   // services ↔ Work
   });
 });
+</script>
+<script>
+// ===== Phones and tablets: open / close the full-screen menu
+(() => {
+  const btn = document.querySelector('.navmenu'), menu = document.getElementById('mnav');
+  if (!btn || !menu) return;
+  const close = menu.querySelector('.mnav-close');
+  const set = on => {
+    menu.classList.toggle('open', on); menu.inert = !on; menu.setAttribute('aria-hidden', String(!on));
+    btn.setAttribute('aria-expanded', String(on));
+    if (window.lenis) on ? lenis.stop() : lenis.start();
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    on ? close.focus() : btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', () => set(true));
+  close.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) set(false); });
+  // a link closes the menu first, then the page's own link handling glides to the section
+  menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); menu.inert = true; menu.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false'); if (window.lenis) lenis.start(); document.documentElement.style.overflow = ''; } });
+  matchMedia('(min-width: 981px)').addEventListener('change', m => { if (m.matches && menu.classList.contains('open')) set(false); });
+})();
 </script>
 </body>
 </html>
