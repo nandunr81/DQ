@@ -428,6 +428,7 @@
     .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1rem;line-height:1.5rem}   /* every intro line and the process descriptions: 16px on phones */
     .bottombar{font-size:0.6rem}   /* bottom bar tags: 9.6px on phones */
     .bottombar .scrollcue{display:none}   /* no scroll arrow on phones */
+    .svc2-lead{margin-top:1.5rem}   /* services headline to intro: 24px, same as the hero */
     .svc2-list a{font-size:1.25rem;font-weight:700;letter-spacing:-0.01em}   /* services list: same size and weight as the process step titles (20/28, 700), in black */
     .svc2-list .roll{line-height:1.75rem;height:1.75rem}
     :root{--fade:26vh;--overlap:18vh}   /* shorter hero-to-services blend: still a soft fade, much less empty space */
@@ -1069,12 +1070,14 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const chars = SplitText.create('#services-title', { type: 'words,chars' }).chars;
     const body = SplitText.create('.svc2-body', { type: 'lines' });
     const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
+    const phoneSvc = matchMedia('(max-width: 767px)').matches;
     gsap.timeline({ scrollTrigger: { trigger: sec.querySelector('.svc2-grid'), start: 'top 62%', once: true }, onComplete: () => body.revert() })
       .from(chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' }, 0)
       .addLabel('headline')
       .from(body.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out' }, 'headline-=.7')
-      .from('.svc2-list li', { ...blurIn, duration: .8, stagger: .3, ease: 'power2.out', clearProps: 'filter' }, 0)
-      .from('.svc2-all', { autoAlpha: 0, y: 6, duration: .8, ease: 'power2.out' }, .3 * 4 + .2);
+      // phones: the list waits until the headline and intro are in; larger screens: left and right start together
+      .from('.svc2-list li', { ...blurIn, duration: .8, stagger: phoneSvc ? .2 : .3, ease: 'power2.out', clearProps: 'filter' }, phoneSvc ? '>-.3' : 0)
+      .from('.svc2-all', { autoAlpha: 0, y: 6, duration: .8, ease: 'power2.out' }, phoneSvc ? '>-.4' : .3 * 4 + .2);
   });
 });
 </script>
@@ -1130,8 +1133,17 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     // its leading edge is softly bowed (furthest forward in the middle of the screen) while it travels, and straightens as it
     // reaches the left edge. Scrolling back up slides it away to the right.
     const c = { v: 1, h: 0 };
+    const phone = matchMedia('(max-width: 767px)').matches;
     const clip = () => {
       const W = innerWidth, H = innerHeight;
+      if (phone) {   // phones: the dark rises from the bottom, its top edge softly bowed, and straightens as it reaches the top
+        const top = H * (1 - c.h), bowV = Math.sin(Math.PI * c.h) * Math.min(H * .06, 60), sideV = top + bowV;
+        gsap.set('.work-veil', { clipPath: c.h > .9995 ? 'none'
+            : `path("M0 ${H} L0 ${sideV.toFixed(1)} Q${W / 2} ${(top - bowV).toFixed(1)} ${W} ${sideV.toFixed(1)} L${W} ${H} Z")`,
+          visibility: c.h > 0.0005 ? 'visible' : 'hidden' });
+        gsap.set('.work-veil .work-head', { y: (1 - c.h) * H * .6 });   // the Selected Work title rises with the dark and settles in the middle
+        return;
+      }
       const apex = W * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(W * .08, 120), side = apex + bow;
       gsap.set('.work-veil', { clipPath: c.h > .9995 ? 'none'
           : `path("M${W} 0 L${side.toFixed(1)} 0 Q${(apex - bow).toFixed(1)} ${H / 2} ${side.toFixed(1)} ${H} L${W} ${H} Z")`,
@@ -1139,9 +1151,10 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     };
     const pushX = () => -Math.min(90, innerWidth * .07);
     const opening = window.DQ_OPEN = gsap.timeline({ paused: true, onUpdate: clip })
-      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'power2.inOut' })
-      // the services copy is pushed gently to the left as the dark arrives, blurring and fading: the right column first
-      // (the dark reaches it first), then the left
+      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'power2.inOut' });
+    // the services copy is pushed gently to the left as the dark arrives, blurring and fading: the right column first
+    // (the dark reaches it first), then the left. Phones: no fade, the copy stays solid and the dark simply covers it
+    if (!phone) opening
       .fromTo('.svc2-grid > :last-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: pushX, autoAlpha: 0, filter: 'blur(14px)', duration: .55, ease: 'sine.inOut', immediateRender: false }, .05)
       .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: pushX, autoAlpha: 0, filter: 'blur(14px)', duration: .6, ease: 'sine.inOut', immediateRender: false }, .35);
     clip();
