@@ -427,6 +427,9 @@
     .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1rem;line-height:1.5rem}   /* every intro line and the process descriptions: 16px on phones */
     .bottombar{font-size:0.6rem}   /* bottom bar tags: 9.6px on phones */
     .bottombar .scrollcue{display:none}   /* no scroll arrow on phones */
+    #wordmark,.mnav-logo .wm{visibility:hidden}   /* phones: the logo mark only, no wordmark (the logo box keeps its size so the intro still lands the mark in place) */
+    .svc2-list a{font-size:1.25rem}                /* services list: same size as the process step titles (20/28), in black */
+    .svc2-list .roll{line-height:1.75rem;height:1.75rem}
     :root{--fade:26vh;--overlap:18vh}   /* shorter hero-to-services blend: still a soft fade, much less empty space */
   }
 </style>
@@ -1532,6 +1535,7 @@ if (veil) {
     const r = btn.getBoundingClientRect(); menu.style.setProperty('--mt', r.top + 'px');
     // copy the nav logo exactly as it is right now; ids are dropped so the copy keeps using the original's masks and gradient
     const copy = document.querySelector('nav.topbar .home').cloneNode(true);
+    const wm = copy.querySelector('#wordmark'); if (wm) wm.classList.add('wm');   // keeps the wordmark findable once the ids are gone
     copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     logoSlot.replaceChildren(copy); logoSlot.style.transform = '';
     const o = document.querySelector('nav.topbar .navlogo').getBoundingClientRect(), c = copy.querySelector('.navlogo').getBoundingClientRect();
