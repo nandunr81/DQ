@@ -317,7 +317,7 @@
     .proc-head::before{display:none}
     .proc-steps{margin-top:6rem;row-gap:6rem}
     .proc-step{grid-template-columns:var(--dot) minmax(0,1fr);grid-template-areas:". num" "dot txt";column-gap:1.25rem;row-gap:.75rem}
-    .proc-n{justify-self:start;height:auto;font-size:6rem}
+    .proc-n{justify-self:start;height:auto;font-size:3.5rem}   /* smaller step numbers on phones (was 6rem) */
     .proc-n b{top:0}
   }
 
@@ -429,6 +429,13 @@
     .bottombar{font-size:0.6rem}   /* bottom bar tags: 9.6px on phones */
     .bottombar .scrollcue{display:none}   /* no scroll arrow on phones */
     .svc2-lead{margin-top:1.5rem}   /* services headline to intro: 24px, same as the hero */
+    /* process on phones: no lead line under the statement; the heading sits closer to the statement, left-aligned with it;
+       the line starts just below the heading's second line (--lt is set by the script) */
+    .proc-lead{display:none}
+    .proc{margin-top:-26vh}
+    .proc-flow{padding-top:0}
+    .proc-head{padding:0 0 2rem 0}
+    .proc-flow::before,.proc-flow::after{top:var(--lt,0)}
     .svc2-list a{font-size:1.25rem;font-weight:700;letter-spacing:-0.01em}   /* services list: same size and weight as the process step titles (20/28, 700), in black */
     .svc2-list .roll{line-height:1.75rem;height:1.75rem}
     :root{--fade:26vh;--overlap:18vh}   /* shorter hero-to-services blend: still a soft fade, much less empty space */
@@ -1413,6 +1420,12 @@ if (veil) {
     sec.style.setProperty('--lead', Math.max(0, h) + 'px');
   };
   sizeLead(); ScrollTrigger.addEventListener('refreshInit', sizeLead);
+  // phones: the line starts just below the heading's second line
+  const phoneP = () => innerWidth < 768;
+  const head = sec.querySelector('.proc-head');
+  const lineTop = () => phoneP() ? head.offsetTop + head.offsetHeight : 0;
+  const setLt = () => flow.style.setProperty('--lt', lineTop() + 'px');
+  setLt(); ScrollTrigger.addEventListener('refreshInit', setLt);
 
   // while the section is on screen the wheel scrolls a little slower, so the whole section feels steady
   ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom bottom', onToggle: self => { window.DQ_IN_PROC = self.isActive; } });
@@ -1440,12 +1453,12 @@ if (veil) {
       .from(chars, { ...blurIn, duration: 1.6, stagger: .05, ease: 'power2.out' })
       .from(sub.lines, { ...blurIn, duration: 1.6, stagger: .15, ease: 'power2.out' }, .6);
     // the heading drifts slower than the page, so it feels further back
-    gsap.fromTo('.proc-head', { y: -70 * k }, { y: 90 * k, ease: 'none',
+    if (!small) gsap.fromTo('.proc-head', { y: -70 * k }, { y: 90 * k, ease: 'none',   // phones: no drift, so the line meets the heading exactly
       scrollTrigger: { trigger: '.proc-head', start: 'top bottom', end: 'bottom top', scrub: 2 } });
 
     // the line draws down as you scroll: its tip stays about three quarters of the way down the screen
     gsap.fromTo(flow, { '--draw': 0 }, { '--draw': 1, ease: 'none',
-      scrollTrigger: { trigger: flow, start: 'top 75%', end: 'bottom bottom', scrub: .6 } });
+      scrollTrigger: { trigger: flow, start: () => 'top+=' + lineTop() + ' 75%', end: 'bottom bottom', scrub: .6 } });
 
     steps.forEach(li => {
       const n = li.querySelector('.proc-n'), txt = li.querySelector('.proc-txt');
