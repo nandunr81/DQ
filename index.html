@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digi Quarters — Design &amp; engineering studio</title>
+<title>Web design and development studio in Sri Lanka | Digi Quarters</title>
+<meta name="description" content="Digi Quarters designs and builds websites, Shopify and WooCommerce stores, mobile apps and brands for ambitious companies in Sri Lanka and worldwide.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digi Quarters">
+<meta property="og:title" content="Web design and development studio in Sri Lanka | Digi Quarters">
+<meta property="og:description" content="Digi Quarters designs and builds websites, Shopify and WooCommerce stores, mobile apps and brands for ambitious companies in Sri Lanka and worldwide.">
+<meta property="og:url" content="https://nandunr81.github.io/DQ/">
+<meta property="og:image" content="https://nandunr81.github.io/DQ/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Digi Quarters: websites, apps and brands designed to reshape the markets they enter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Web design and development studio in Sri Lanka | Digi Quarters">
+<meta name="twitter:description" content="Digi Quarters designs and builds websites, Shopify and WooCommerce stores, mobile apps and brands for ambitious companies in Sri Lanka and worldwide.">
+<meta name="twitter:image" content="https://nandunr81.github.io/DQ/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +81,7 @@
   .bottombar a{color:var(--paper);text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem}
   @media (hover:hover) and (pointer:fine){.bottombar a:hover{color:#FC3224}}
   .dot{width:0.375rem;height:0.375rem;border-radius:50%;background:#FC3224;display:inline-block}
-  h1{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:uppercase;max-width:15.5em;text-wrap:balance;color:var(--c-head)}
+  h1{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;text-transform:none;max-width:15.5em;text-wrap:balance;color:var(--c-head)}
     .lede{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;font-weight:400;letter-spacing:0.03rem;color:var(--c-head);max-width:29.375rem;flex:0 1 29.375rem;text-wrap:pretty}
 
   /* idea 1 — the big mark that builds itself */
@@ -145,18 +159,30 @@
     background:linear-gradient(to bottom,rgba(255,255,255,0.0) calc(var(--overlap) * 0.0),rgba(255,255,255,0.02) calc(var(--overlap) * 0.083),rgba(255,255,255,0.074) calc(var(--overlap) * 0.167),rgba(255,255,255,0.156) calc(var(--overlap) * 0.25),rgba(255,255,255,0.259) calc(var(--overlap) * 0.333),rgba(255,255,255,0.376) calc(var(--overlap) * 0.417),rgba(255,255,255,0.5) calc(var(--overlap) * 0.5),rgba(255,255,255,0.624) calc(var(--overlap) * 0.583),rgba(255,255,255,0.741) calc(var(--overlap) * 0.667),rgba(255,255,255,0.844) calc(var(--overlap) * 0.75),rgba(255,255,255,0.926) calc(var(--overlap) * 0.833),rgba(255,255,255,0.98) calc(var(--overlap) * 0.917),rgba(255,255,255,1.0) calc(var(--overlap) * 1.0));
     padding-block:calc(var(--overlap) * .62) clamp(7rem,16vh,12.5rem)}
   .svc2-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(max-content,clamp(27rem,38%,48rem));column-gap:clamp(2.5rem,4vw,4rem);row-gap:3.5rem;align-items:start}
-  .svc2-statement{margin:0;font-weight:600;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 14.5));line-height:1.08;letter-spacing:-0.007em;color:#16181B;white-space:nowrap}  /* one beat per line, at every width */
+  .svc2-statement{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;color:#16181B;text-wrap:balance}  /* same size as every main headline; a beat wraps only on narrow screens */
   .svc2-body{margin:clamp(2rem,5vh,3.5rem) 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:#4A5056;max-width:38em;text-wrap:pretty}
   .svc2-list{list-style:none;margin:0;padding:0}
   .svc2-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:min(2.4rem,6.6vw);font-weight:400;letter-spacing:-0.015em;padding-block:0.25rem}
   .roll{display:block;overflow:hidden;line-height:1.25;height:1.25em}
   .roll span{display:block;position:relative;transition:transform 380ms var(--ease-in-out)}
   .roll span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:100%}
-  @media (hover:hover) and (pointer:fine){.svc2-list a:hover .roll span{transform:translateY(-100%)}}
-  .svc2-list a:focus-visible .roll span{transform:translateY(-100%)}
-  /* hover colour: the line that rolls in is the logo's coral */
-  .svc2-list .roll span::after{color:#FF4A39}
+  @media (hover:hover) and (pointer:fine){.svc2-list li:hover .roll span{transform:translateY(-100%)}}   /* the whole row (name + description) keeps the coral name rolled in */
+  .svc2-list li:has(a:focus-visible) .roll span{transform:translateY(-100%)}
+  /* hover: the hovered service stays black (the roll is a movement cue only) and the other services fade to light grey */
+  .svc2-list .roll span::after{color:inherit}
+  .svc2-list a{transition:color 420ms ease}
+  @media (hover:hover) and (pointer:fine){.svc2-list:has(li:hover) li:not(:hover) > a{color:#B9BEC3}}
+  .svc2-list:has(a:focus-visible) li:not(:has(a:focus-visible)) > a{color:#B9BEC3}
   .svc2-list a:focus-visible,.svc2-all:focus-visible{outline:2px solid #16181B;outline-offset:4px}
+  /* service descriptions: hidden under each service, they open below it on hover (or keyboard focus) and push the rest of the list down */
+  .svc2-list li{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows 480ms var(--ease-in-out)}
+  .svc2-desc{margin:0;min-height:0;overflow:hidden;width:0;min-width:100%}   /* width:0 + min-width:100% keeps the copy from widening the list column */
+  .svc2-desc span{display:block;padding:0.375rem 0 1.25rem;font-size:1.0625rem;line-height:1.5;color:#4A5056;max-width:26rem;text-wrap:pretty;
+    opacity:0;transform:translateY(-0.5rem);transition:opacity 320ms ease,transform 480ms var(--ease-in-out)}
+  @media (hover:hover) and (pointer:fine){.svc2-list li:hover{grid-template-rows:auto 1fr}.svc2-list li:hover .svc2-desc span{opacity:1;transform:none;transition-delay:80ms}}
+  .svc2-list li:has(a:focus-visible){grid-template-rows:auto 1fr}.svc2-list li:has(a:focus-visible) .svc2-desc span{opacity:1;transform:none}
+  @media (hover:none){.svc2-list li{grid-template-rows:auto 1fr}.svc2-desc span{opacity:1;transform:none}}   /* touch screens: always shown */
+  @media (prefers-reduced-motion:reduce){.svc2-list li,.svc2-desc span{transition:none}}
   /* Explore services: same tween as Start a project, inverted for the white section. The black fill swells
      out of the circle into a pill; the label flips from dark to white exactly where the fill passes under it.
      The pill padding is pulled back with a negative margin so the label stays aligned with the list. */
@@ -182,7 +208,7 @@
   .svc2-close{margin-top:1.25rem}
   @media (max-width:999px){.svc2-grid{grid-template-columns:1fr}}
   /* two columns: the list takes the width it needs at 2.4rem (scaling down a little below 1440px); the bold title never outgrows the rest */
-  @media (min-width:1000px){.svc2-grid > :first-child{container-type:inline-size}.svc2-statement{font-size:min(clamp(2rem,3.75vw,3.375rem),calc(100cqi / 14.6))}.svc2-list a{font-size:min(2.4rem,2.67vw)}}
+  @media (min-width:1000px){.svc2-grid > :first-child{container-type:inline-size}.svc2-list a{font-size:min(2.4rem,2.67vw)}}
   @media (prefers-reduced-motion:reduce){.roll span{transition:none}}
   /* ===== Parallax: lines become their own layers so each can move at its own speed ===== */
   .sl{display:inline-block}
@@ -198,7 +224,7 @@
   .work-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .work-veil > .work-head{position:relative;z-index:1}
   .work-head{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding-inline:1.25rem}
-  .work-head h2,.work-head .h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:none;white-space:nowrap}
+  .work-head h2,.work-head .h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;text-transform:none;white-space:nowrap}
   .work-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;white-space:nowrap}
   @media (max-width:767px){.work-head p{white-space:normal;max-width:20rem}}
   .work-intro .work-head{visibility:hidden}
@@ -227,7 +253,7 @@
   /* ===== Section 4 · Statement: words light up as you scroll ===== */
   /* the statement closes the horizontal line, right after the last project; same size as the hero headline */
   .work-end{flex:none;width:100vw;display:flex;align-items:center;justify-content:center;padding-inline:1.25rem}
-  .stmt{margin:0;font-weight:600;font-size:min(clamp(2rem,3.75vw,3.375rem),calc((100vw - 2.5rem) / 19.5));line-height:1.08;letter-spacing:-0.007em;white-space:nowrap}   /* one sentence per line */
+  .stmt{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;text-wrap:balance}   /* same size as every main headline; one sentence per line, wrapping only on narrow screens */
 
   /* without motion: the projects simply stack, full screen each, no pinning */
   @media (prefers-reduced-motion:reduce){
@@ -257,7 +283,7 @@
   .proc-head{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding:4rem 1.25rem}
   .proc-head::before{content:"";position:absolute;inset:-4rem -2rem;z-index:-1;pointer-events:none;
     background:radial-gradient(closest-side,#0B0B0B 62%,rgba(11,11,11,0))}
-  .proc-head h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;text-transform:none}
+  .proc-head h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;text-transform:none}
   .proc-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;color:var(--c-lede);max-width:34em}
 
   /* steps */
@@ -279,7 +305,7 @@
   .proc.is-live .proc-step.lit .proc-txt{opacity:1;filter:none}
   @media (prefers-reduced-motion:reduce){.proc.is-live .proc-txt,.proc.is-live .proc-txt h3,.proc.is-live .proc-txt p{transition:none}}
   .proc-step h3{margin:0;font-weight:700;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-0.01em}
-  .proc-step p{margin:1.125rem 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:var(--c-body);text-wrap:pretty}
+  .proc-step p{margin:1.125rem 0 0;font-size:1.24rem;line-height:1.5;color:var(--c-body);text-wrap:pretty}
 
   /* phones: the line moves to the left edge; number above the title */
   @media (max-width:767px){
@@ -291,7 +317,7 @@
     .proc-head::before{display:none}
     .proc-steps{margin-top:6rem;row-gap:6rem}
     .proc-step{grid-template-columns:var(--dot) minmax(0,1fr);grid-template-areas:". num" "dot txt";column-gap:1.25rem;row-gap:.75rem}
-    .proc-n{justify-self:start;height:auto;font-size:6rem}
+    .proc-n{justify-self:start;height:auto;font-size:3.5rem}   /* smaller step numbers on phones (was 6rem) */
     .proc-n b{top:0}
   }
 
@@ -303,7 +329,7 @@
   .enq-stage{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:6rem}
   .enq-grid{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
   .enq-copy{display:contents}
-  .enq-title{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.375rem);line-height:1.08;letter-spacing:-0.007em;color:#16181B}   /* same as the Our Work / How We Work headings */
+  .enq-title{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;color:#16181B}   /* same as the Our Work / How We Work headings */
   @media (max-width:767px){.enq-title br{display:none}}
   .enq-sub{margin:1.25rem auto 0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;color:#4A5056;max-width:34em}   /* same as their sublines */
   .enq-list{list-style:none;margin:clamp(2.5rem,6vh,4rem) 0 0;padding:0;display:grid;justify-items:center;row-gap:.5rem}
@@ -316,6 +342,105 @@
   /* live: it lies over the last screen of the process (so it starts as the last step reaches the top), held while it opens */
   .enq.is-live{margin-top:-100vh;margin-top:-100svh;height:100vh;height:100svh;visibility:hidden}
   .enq.is-live .enq-stage{height:100%;min-height:0;padding-block:0}
+  /* ===== Type scale · laptop, desktop and large screens (1000px and up)
+     perfect fourth (×1.333) from the 18px lead; line heights on an 8px rhythm (4px for the small sizes).
+     Main headlines are not part of this block: they stay at clamp(2rem,3.75vw,3.5rem).
+     Large 2rem/2.5rem · Title 1.5rem/2rem · Lead 1.125rem/1.75rem · Body 1rem/1.5rem · Small 0.75rem/1rem */
+  @media (min-width:1000px){
+    .svc2-list a{font-size:min(2rem,2.67vw)}                 /* Large (the roll gives a 1.25 = 2.5rem line); eases down only on narrow laptops so the column never overflows */
+    .enq-list a{font-size:2rem}                                /* Large */
+    .proc-step{--tl:2rem}                                       /* keeps the numbers and dots centred on the step title line */
+    .proc-step h3,.work-card h3{font-size:1.5rem;line-height:2rem}                                         /* Title */
+    .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1.125rem;line-height:1.75rem}   /* Lead */
+    .svc2-desc span,.work-card p{font-size:1rem;line-height:1.5rem}                                         /* Body */
+    .bottombar,#preloader .pl-count,#preloader .pl-label{line-height:1rem}                                 /* Small */
+  }
+  /* ===== Extra-large screens (1441px and up): main headlines stay at their 56px cap (the content is capped at 1440px,
+     so the page gains margin instead); only the Large level steps up, to 36px on a 48px line (on the 8px rhythm). */
+  /* ===== Content width cap: on screens wider than 1540px all page content (nav, hero text, services, process, contact)
+     keeps a 1540px layout, centred on one shared edge, and the margins grow (backgrounds, the dark space and the 3D hero
+     still fill the screen) */
+  .wrap{max-width:96.25rem;margin-inline:auto}
+  @media (min-width:1441px){
+    .svc2-list a,.enq-list a{font-size:2.25rem}
+    .svc2-list .roll,.enq-list .roll{line-height:3rem;height:3rem}
+  }
+  /* ===== Type scale · tablet and phones, same rhythm as desktop (perfect fourth, 8px line rhythm, 4px for small text)
+               Headline        Large           Title           Lead              Body          Small
+     desktop   up to 56/60     32/40 (36/48)   24/32           18/28             16/24         12/16
+     tablet    36/40           28/36           24/32           18/28             16/24         12/16
+     phone     32/36           24/32           20/28           18/28             16/24         12/16   */
+  @media (max-width:999px){
+    .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1.125rem;line-height:1.75rem}   /* Lead */
+    .svc2-desc span,.work-card p{font-size:1rem;line-height:1.5rem}                                                      /* Body */
+    .bottombar,#preloader .pl-count,#preloader .pl-label{line-height:1rem}                                              /* Small */
+  }
+  @media (min-width:768px) and (max-width:999px){
+    h1,.svc2-statement,.work-head h2,.work-head .h2,.stmt,.proc-head h2,.enq-title{font-size:2.25rem;line-height:2.5rem}                                     /* Headline */
+    .svc2-list a,.enq-list a{font-size:1.75rem}                                     /* Large */
+    .svc2-list .roll,.enq-list .roll{line-height:2.25rem;height:2.25rem}
+    .proc-step{--tl:2rem}
+    .proc-step h3,.work-card h3{font-size:1.5rem;line-height:2rem}                 /* Title */
+  }
+  @media (max-width:767px){
+    h1,.svc2-statement,.work-head h2,.work-head .h2,.stmt,.proc-head h2,.enq-title{font-size:2rem;line-height:2.25rem}                                        /* Headline */
+    .svc2-list a,.enq-list a{font-size:1.5rem}                                      /* Large */
+    .svc2-list .roll,.enq-list .roll{line-height:2rem;height:2rem}
+    .proc-step{--tl:1.75rem}
+    .proc-step h3,.work-card h3{font-size:1.25rem;line-height:1.75rem}             /* Title */
+  }
+  /* ===== Phones and tablets: menu button and full-screen menu (the nav links and "Start a project" move into it) */
+  .navmenu,.mnav{display:none}
+  @media (max-width:980px){
+    nav.topbar{grid-template-columns:1fr auto}
+    nav.topbar .navcta{display:none}
+    /* menu icon: two lines; pressing it turns the two lines into a × (the menu's own close button starts as the same two lines,
+       in the same spot, and turns as the menu opens) */
+    .navmenu,.mnav-close{position:relative;display:block;justify-self:end;width:3rem;height:3rem;margin-right:-.25rem;padding:0;border:0;background:transparent;cursor:pointer}
+    .navmenu span,.mnav-close span{position:absolute;right:.25rem;top:50%;width:1.5rem;height:2px;margin-top:-1px;background:#F4F5F3;border-radius:1px;
+      transition:transform 450ms cubic-bezier(.65,0,.35,1)}
+    .navmenu span:first-child,.mnav-close span:first-child{transform:translateY(-.25rem)}
+    .navmenu span:last-child,.mnav-close span:last-child{transform:translateY(.25rem)}
+    .mnav.open .mnav-close span:first-child{transform:translateY(0) rotate(45deg)}
+    .mnav.open .mnav-close span:last-child{transform:translateY(0) rotate(-45deg)}
+    .navmenu:focus-visible,.mnav-close:focus-visible,.mnav-links a:focus-visible{outline:2px solid #F4F5F3;outline-offset:3px}
+    .mnav{display:flex;position:fixed;inset:0;z-index:1000;flex-direction:column;background:#0B0B0B;color:#F4F5F3;padding:0 1.25rem 2.5rem;
+      opacity:0;visibility:hidden;transition:opacity 350ms ease,visibility 0s linear 350ms}
+    .mnav.open{opacity:1;visibility:visible;transition:opacity 350ms ease}
+    .mnav-top{display:flex;justify-content:space-between;align-items:center;padding-top:var(--mt,2rem)}
+    .mnav-logo .home{display:inline-flex}
+    .mnav-logo .wm{visibility:hidden}   /* in the open menu: the logo mark only, in the same place; the nav keeps the full logo */   /* an exact copy of the nav logo, in the same place, so it stays put when the menu opens */   /* --mt is set on open so the × sits exactly over the menu icon */
+    .mnav-links{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start}
+    .mnav-links a{display:inline-flex;align-items:center;gap:.75rem;color:#F4F5F3;text-decoration:none;font-weight:600;font-size:2rem;line-height:2.25rem;letter-spacing:-0.007em;padding-block:.5rem;
+      opacity:0;transform:translateY(1rem);transition:opacity 450ms ease,transform 600ms var(--ease-in-out)}
+    .mnav-links a svg{width:1.75rem;height:1.75rem;flex:none}   /* Start a project: same style as the links, with the arrow */
+    .mnav.open .mnav-links a{opacity:1;transform:none}
+    .mnav.open .mnav-links a:nth-child(2){transition-delay:60ms}.mnav.open .mnav-links a:nth-child(3){transition-delay:120ms}
+    .mnav.open .mnav-links a:nth-child(4){transition-delay:180ms}.mnav.open .mnav-links a:nth-child(5){transition-delay:240ms}
+  }
+  @media (min-width:768px) and (max-width:980px){.mnav{padding:0 3.6rem 3rem}}
+  @media (prefers-reduced-motion:reduce){.mnav,.mnav-links a,.navmenu span,.mnav-close span{transition:none}}
+  /* tablets (768–1024px): the hero headline and intro stack here too, so the gap tightens to 32px */
+  @media (min-width:768px) and (max-width:1024px){.herorow{row-gap:2rem}}
+  /* phones: tighter hero (headline to intro 24px) and 16px intro text in every section */
+  @media (max-width:767px){
+    .herorow{row-gap:1.5rem}
+    .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1rem;line-height:1.5rem}   /* every intro line and the process descriptions: 16px on phones */
+    .bottombar{font-size:0.6rem}   /* bottom bar tags: 9.6px on phones */
+    .bottombar .scrollcue{display:none}   /* no scroll arrow on phones */
+    .svc2-lead{margin-top:1.5rem}   /* services headline to intro: 24px, same as the hero */
+    /* process on phones: no lead line under the statement; the heading sits closer to the statement, left-aligned with it;
+       the line starts just below the heading's second line (--lt is set by the script) */
+    .proc-lead{display:none}
+    .proc{margin-top:-26vh}
+    .proc-flow{padding-top:0}
+    .proc-head{padding:0 0 2rem 0}
+    .proc-flow::before,.proc-flow::after{top:var(--lt,0)}
+    .proc-flow::after{background:linear-gradient(to bottom,var(--line) 0,var(--line) calc(100% - 12vh),#fff 100%)}   /* the white tip matches the shorter end */
+    .svc2-list a{font-size:1.25rem;font-weight:700;letter-spacing:-0.01em}   /* services list: same size and weight as the process step titles (20/28, 700), in black */
+    .svc2-list .roll{line-height:1.75rem;height:1.75rem}
+    :root{--fade:26vh;--overlap:18vh}   /* shorter hero-to-services blend: still a soft fade, much less empty space */
+  }
 </style>
 </head>
 <body>
@@ -409,6 +534,12 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
   setTimeout(() => Object.keys(tasks).forEach(k => DQ_PRELOAD(k)), 8000);
 })();
 </script>
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+  <div class="mnav-top"><span class="mnav-logo"></span><button class="mnav-close" type="button" aria-label="Close menu"><span></span><span></span></button></div>
+  <nav class="mnav-links" aria-label="Main">
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#">About</a><a class="mnav-start" href="#">Start a project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+</div>
 <div class="top-stack"><!-- hero + services, held together while services rests in the middle -->
 <section class="hero" id="hero">
   <canvas id="orb" aria-hidden="true"></canvas>
@@ -430,14 +561,15 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
       <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#work"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#process"><span class="clip"><span data-text="Process">Process</span></span></a><a href="#"><span class="clip"><span data-text="About">About</span></span></a>
     </div>
     <a class="navcta" href="#"><span>Start a project</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <button class="navmenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </nav>
 
   <div class="content wrap">
     <div class="herorow">
       <div class="herotitle">
-        <h1 id="headline"><span class="hl">Your next website,</span><br class="hbr"> <span class="hl">app or brand starts here,</span><br class="hbr"> <span class="hl">and it starts properly</span></h1>
+        <h1 id="headline"><span class="hl">Websites, apps and brands</span><br class="hbr"> <span class="hl">designed to reshape</span><br class="hbr"> <span class="hl">the markets they enter.</span></h1>
       </div>
-      <p class="lede">Digi Quarters is a design and engineering studio in Colombo. AI speeds up the groundwork, and every pixel and line of code is checked by people with years of experience.</p>
+      <p class="lede">A design and engineering studio in Colombo for ambitious brands worldwide. One senior team, start to finish. An AI-accelerated process. Work that endures.</p>
     </div>
     <div class="bb-wrap">
     <div class="bottombar" id="bottombar">
@@ -469,16 +601,16 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     <div>
       <h2 class="svc2-statement" id="services-title"><span class="sl">Built to work.</span><br> <span class="sl">Designed to perform.</span><br> <span class="sl">Branded to be remembered.</span></h2>
       <div class="svc2-copy">
-      <p class="svc2-body svc2-lead">Digi Quarters designs and builds websites, e-commerce stores, web and mobile apps, and brand identities where careful design meets solid engineering. AI-assisted planning and production mean shorter timelines and smarter budgets for you. Then people with 20+ years in design and development check and refine everything, because speed should never cost quality.</p>
-      <p class="svc2-body svc2-close">We work with founders and teams who care about the details.</p>
+      <p class="svc2-body svc2-lead">Great digital work comes down to three things: knowing what to build, designing it well and engineering it to last. We take on all three, across websites, online stores, mobile apps and brand identities. AI compresses the timeline and the budget. Two decades of hands-on experience shape every decision.</p>
+      <p class="svc2-body svc2-close">Whether you're launching, growing or starting over, we're built for it.</p>
       </div>
     </div>
     <nav aria-label="Services">
       <ul class="svc2-list">
-          <li><a href="#"><span class="roll"><span data-text="Web Design &amp; Development">Web Design &amp; Development</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="E-commerce Stores">E-commerce Stores</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="Mobile Apps">Mobile Apps</span></span></a></li>
-          <li><a href="#"><span class="roll"><span data-text="Logo &amp; Brand Identity">Logo &amp; Brand Identity</span></span></a></li>
+          <li><a href="#"><span class="roll"><span data-text="Web Design &amp; Development">Web Design &amp; Development</span></span></a><p class="svc2-desc"><span>We plan, design and build fast, search-ready websites that turn visitors into clients.</span></p></li>
+          <li><a href="#"><span class="roll"><span data-text="E-commerce Stores">E-commerce Stores</span></span></a><p class="svc2-desc"><span>We create Shopify and WooCommerce stores that make browsing easy and buying easier.</span></p></li>
+          <li><a href="#"><span class="roll"><span data-text="Mobile Apps">Mobile Apps</span></span></a><p class="svc2-desc"><span>We design and develop iOS and Android apps people open, use and come back to.</span></p></li>
+          <li><a href="#"><span class="roll"><span data-text="Logo &amp; Brand Identity">Logo &amp; Brand Identity</span></span></a><p class="svc2-desc"><span>We shape logos and brand systems that make companies recognisable at a glance.</span></p></li>
       </ul>
       <a class="svc2-all" href="#"><span class="lbl">Explore services</span><span class="dot-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </nav>
@@ -488,11 +620,11 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
 </div>
 
 <!-- ===== Section 3 · Selected work ===== -->
-<div class="work-veil" aria-hidden="true"><div class="work-head"><p class="h2">Our Work</p><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
+<div class="work-veil" aria-hidden="true"><div class="work-head"><p class="h2">Selected Work</p><p>A selection of websites, stores and brands we've brought to life.</p></div></div>
 <section class="work" id="work" aria-labelledby="work-title">
   <div class="work-pin">
     <div class="work-track">
-      <div class="work-intro"><div class="work-head"><h2 id="work-title">Our Work</h2><p>A few of the websites, stores and brands we have designed and built.</p></div></div>
+      <div class="work-intro"><div class="work-head"><h2 id="work-title">Selected Work</h2><p>A selection of websites, stores and brands we've brought to life.</p></div></div>
       <figure class="work-card">
         <div class="work-shot"><picture>
           <source type="image/webp" srcset="img/sosl-website-960.webp 960w, img/sosl-website-1920.webp 1920w" sizes="(max-width:767px) 80vw, 36vw">
@@ -528,7 +660,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
         </picture><span class="work-dim" aria-hidden="true"></span></div>
         <figcaption><h3>Nova Corp</h3><p>Website design &amp; development</p></figcaption>
       </figure>
-      <div class="work-end"><p class="stmt" id="stmt">We build websites people remember.<br> We shape brands that stand apart.</p></div>
+      <div class="work-end"><p class="stmt" id="stmt">Every website, built to perform.<br> Every detail, checked by people.</p></div>
     </div>
   </div>
 </section>
@@ -538,15 +670,14 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
   <div class="proc-lead" aria-hidden="true"></div>
   <div class="proc-flow wrap">
     <header class="proc-head">
-      <h2 id="process-title">How We Work</h2>
-      <p>A clear process, faster delivery, and a team that checks everything.</p>
+      <h2 id="process-title">How It Comes Together</h2>
+      <p>How a brief becomes a finished product.</p>
     </header>
     <ol class="proc-steps">
-      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>1</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Discover &amp; Plan</h3><p>We start with your business, not the brief. Goals, audience, competitors, sitemaps and user flows, all agreed before any pixels.</p></div></li>
-      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>2</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Design</h3><p>Wireframes become polished, on-brand interfaces in Figma. You see real screens early, give feedback and approve before development starts.</p></div></li>
-      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>3</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Build</h3><p>Clean, fast, SEO-ready code, from custom sites to Shopify, WooCommerce and mobile apps. AI speeds up the work, and our team reviews every line.</p></div></li>
-      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>4</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Test</h3><p>We check every device, every browser, speed, accessibility and search readiness. Nothing goes live until it's right.</p></div></li>
-      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>5</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Launch &amp; Grow</h3><p>We go live with no surprises, then keep things updated, fix problems fast and improve based on real data.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>1</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Discover</h3><p>Uncovering what makes your business, your audience and your market tick.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>2</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Design</h3><p>Crafting interfaces and identities that people feel, not just see.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>3</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Build</h3><p>Engineering at the speed of AI, refined by experienced hands.</p></div></li>
+      <li class="proc-step"><span class="proc-n" aria-hidden="true"><b>4</b></span><span class="proc-dot" aria-hidden="true"><i></i></span><div class="proc-txt"><h3>Launch</h3><p>Testing every pixel and every line of code, then releasing with confidence.</p></div></li>
     </ol>
   </div>
 </section>
@@ -556,7 +687,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
   <div class="enq-stage">
     <div class="wrap enq-grid">
       <div class="enq-copy">
-        <h2 class="enq-title" id="contact-title">Let's build something <br>people remember.</h2>
+        <h2 class="enq-title" id="contact-title">Have a vision worth building?</h2>
         <p class="enq-sub">Tell us what you're planning. We'll get back to you within one working day.</p>
       </div>
       <ul class="enq-list">
@@ -645,7 +776,7 @@ function init(){
   mm.add('(prefers-reduced-motion: reduce)', () => {
     gsap.set('#qfill', { opacity: 1 });
     gsap.set('#bigmark', { autoAlpha: 0 });
-    gsap.set(['#orb', '#navmark', '#wordmark path', '.navbar', '.navcta', '#bottombar', window.__chars, window.__lede], { autoAlpha: 1, clearProps: 'transform' });
+    gsap.set(['#orb', '#navmark', '#wordmark path', '.navbar', '.navcta', '.navmenu', '#bottombar', window.__chars, window.__lede], { autoAlpha: 1, clearProps: 'transform' });
     gsap.set('#nwave', { y: 0 });
     gsap.set([window.__chars, window.__lede], { filter: 'none' });
   });
@@ -659,7 +790,7 @@ function playIntro(){
   const wave = document.getElementById('nwave');
   const letters = gsap.utils.toArray('#wordmark path');
   const chars = window.__chars, ledeWords = window.__lede;
-  const links = gsap.utils.toArray('.navbar, .navcta');
+  const links = gsap.utils.toArray('.navbar, nav .navcta, .navmenu');
 
   // reset
   gsap.set(big, { x: 0, y: 0, scale: 1, autoAlpha: 1 });
@@ -931,7 +1062,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const id = a.getAttribute('href'); e.preventDefault();
     if (id.length < 2) return;
     const el = document.querySelector(id); if (!el) return;
-    lenis ? lenis.scrollTo(el, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4) }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    lenis ? (window.DQ_NAV_SCROLL = true, lenis.scrollTo(el, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4), onComplete: () => { window.DQ_NAV_SCROLL = false; } })) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     history.replaceState(null, '', id);
   });
 }
@@ -947,12 +1078,14 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const chars = SplitText.create('#services-title', { type: 'words,chars' }).chars;
     const body = SplitText.create('.svc2-body', { type: 'lines' });
     const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
+    const phoneSvc = matchMedia('(max-width: 767px)').matches;
     gsap.timeline({ scrollTrigger: { trigger: sec.querySelector('.svc2-grid'), start: 'top 62%', once: true }, onComplete: () => body.revert() })
       .from(chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' }, 0)
       .addLabel('headline')
       .from(body.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out' }, 'headline-=.7')
-      .from('.svc2-list li', { ...blurIn, duration: .8, stagger: .3, ease: 'power2.out', clearProps: 'filter' }, 0)
-      .from('.svc2-all', { autoAlpha: 0, y: 6, duration: .8, ease: 'power2.out' }, .3 * 4 + .2);
+      // phones: the list waits until the headline and intro are in; larger screens: left and right start together
+      .from('.svc2-list li', { ...blurIn, duration: .8, stagger: phoneSvc ? .2 : .3, ease: 'power2.out', clearProps: 'filter' }, phoneSvc ? '>-.3' : 0)
+      .from('.svc2-all', { autoAlpha: 0, y: 6, duration: .8, ease: 'power2.out' }, phoneSvc ? '>-.4' : .3 * 4 + .2);
   });
 });
 </script>
@@ -1001,13 +1134,23 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
     //     then the dark slides in from the right, slowly, with the "Work" title already inside it
-    const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.6, total = ease + hold + open;
+    // phones and tablets (up to 1024px): services never holds or sticks; it scrolls straight on while the dark slides in over it
+    const small = matchMedia('(max-width: 1024px)').matches;
+    const ease = small ? 0 : innerHeight * .5, hold = small ? 0 : innerHeight * .05, open = innerHeight * 1.0, total = ease + hold + open;   // short pause, then the dark comes in promptly
     // the dark comes in from the right like a sheet sliding over the services, matching the way out at the end of Process:
     // its leading edge is softly bowed (furthest forward in the middle of the screen) while it travels, and straightens as it
     // reaches the left edge. Scrolling back up slides it away to the right.
     const c = { v: 1, h: 0 };
+    const phone = matchMedia('(max-width: 767px)').matches;
     const clip = () => {
       const W = innerWidth, H = innerHeight;
+      if (phone) {   // phones: the dark rises from the bottom with a straight top edge (no bow)
+        const top = H * (1 - c.h);
+        gsap.set('.work-veil', { clipPath: c.h > .9995 ? 'none' : `inset(${top.toFixed(1)}px 0 0 0)`,
+          visibility: c.h > 0.0005 ? 'visible' : 'hidden' });
+        gsap.set('.work-veil .work-head', { y: (1 - c.h) * H * .6 });   // the Selected Work title rises with the dark and settles in the middle
+        return;
+      }
       const apex = W * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(W * .08, 120), side = apex + bow;
       gsap.set('.work-veil', { clipPath: c.h > .9995 ? 'none'
           : `path("M${W} 0 L${side.toFixed(1)} 0 Q${(apex - bow).toFixed(1)} ${H / 2} ${side.toFixed(1)} ${H} L${W} ${H} Z")`,
@@ -1015,15 +1158,16 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     };
     const pushX = () => -Math.min(90, innerWidth * .07);
     const opening = window.DQ_OPEN = gsap.timeline({ paused: true, onUpdate: clip })
-      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'power2.inOut' })
-      // the services copy is pushed gently to the left as the dark arrives, blurring and fading: the right column first
-      // (the dark reaches it first), then the left
+      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'power2.inOut' });
+    // the services copy is pushed gently to the left as the dark arrives, blurring and fading: the right column first
+    // (the dark reaches it first), then the left. Phones: no fade, the copy stays solid and the dark simply covers it
+    if (!phone) opening
       .fromTo('.svc2-grid > :last-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: pushX, autoAlpha: 0, filter: 'blur(14px)', duration: .55, ease: 'sine.inOut', immediateRender: false }, .05)
       .fromTo('.svc2-grid > :first-child', { x: 0, autoAlpha: 1, filter: 'blur(0px)' }, { x: pushX, autoAlpha: 0, filter: 'blur(14px)', duration: .6, ease: 'sine.inOut', immediateRender: false }, .35);
     clip();
     ScrollTrigger.addEventListener('refresh', clip);
     let seek;
-    const stay = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: '.top-stack', anticipatePin: 1,
+    const stay = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.svc2-grid', start: window.DQ_SVC_HOLD(-.25), end: () => '+=' + total, scrub: true, pin: small ? false : '.top-stack', anticipatePin: 1,
       // the opening (and closing, on the way back up) trails the scroll a little, so it always moves softly
       onUpdate: self => {
         const p = gsap.utils.clamp(0, 1, (self.progress * total - ease - hold) / open);
@@ -1032,12 +1176,22 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     // hero and services keep moving at scroll speed, then slow to rest together; then everything holds
     stay.to(['.hero', '.svc2'], { y: -ease / 2, duration: ease, ease: 'power1.out' }, 0)
         .to({}, { duration: hold + open });
+    // where services has finished gliding in and comes to rest (read by the hero → services snap below)
+    window.DQ_SVC_REST = () => stay.scrollTrigger.start + ease;
+    // where the dark has fully slid in and Work is on screen
+    window.DQ_WORK_IN = () => stay.scrollTrigger.end;
 
     // the work section is lifted so it reaches the top of the screen exactly as the black finishes opening
     const workEl = document.querySelector('.work');
     const lift = () => {
       const svc = document.querySelector('.svc2'), g = document.querySelector('.svc2-grid');
       workEl.style.marginTop = '0px';
+      if (small) {   // nothing is pinned: Work simply reaches the top of the screen as the dark finishes sliding in
+        const g2 = document.querySelector('.svc2-grid'), r = g2.getBoundingClientRect(), top = r.top + scrollY;
+        const start = g2.offsetHeight > innerHeight * .8 ? top + r.height - innerHeight * 1.25 + 48 : top + r.height / 2 - innerHeight * .75;
+        workEl.style.marginTop = (start + total - (workEl.getBoundingClientRect().top + scrollY)) + 'px';
+        return;
+      }
       const sb = svc.offsetTop + svc.offsetHeight, gt = svc.offsetTop + g.offsetTop, gh = g.offsetHeight;
       const below = gh > innerHeight * .8 ? sb - (gt + gh) + innerHeight - 48 : sb - (gt + gh / 2) + innerHeight / 2;   // svc2 bottom, measured from the top of the screen, when services rests
       workEl.style.marginTop = -(below + ease / 2) + 'px';   // + the distance services eased up while coming to rest
@@ -1267,6 +1421,12 @@ if (veil) {
     sec.style.setProperty('--lead', Math.max(0, h) + 'px');
   };
   sizeLead(); ScrollTrigger.addEventListener('refreshInit', sizeLead);
+  // phones: the line starts just below the heading's second line
+  const phoneP = () => innerWidth < 768;
+  const head = sec.querySelector('.proc-head');
+  const lineTop = () => phoneP() ? head.offsetTop + head.offsetHeight : 0;
+  const setLt = () => flow.style.setProperty('--lt', lineTop() + 'px');
+  setLt(); ScrollTrigger.addEventListener('refreshInit', setLt);
 
   // while the section is on screen the wheel scrolls a little slower, so the whole section feels steady
   ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom bottom', onToggle: self => { window.DQ_IN_PROC = self.isActive; } });
@@ -1294,12 +1454,12 @@ if (veil) {
       .from(chars, { ...blurIn, duration: 1.6, stagger: .05, ease: 'power2.out' })
       .from(sub.lines, { ...blurIn, duration: 1.6, stagger: .15, ease: 'power2.out' }, .6);
     // the heading drifts slower than the page, so it feels further back
-    gsap.fromTo('.proc-head', { y: -70 * k }, { y: 90 * k, ease: 'none',
+    if (!small) gsap.fromTo('.proc-head', { y: -70 * k }, { y: 90 * k, ease: 'none',   // phones: no drift, so the line meets the heading exactly
       scrollTrigger: { trigger: '.proc-head', start: 'top bottom', end: 'bottom top', scrub: 2 } });
 
     // the line draws down as you scroll: its tip stays about three quarters of the way down the screen
     gsap.fromTo(flow, { '--draw': 0 }, { '--draw': 1, ease: 'none',
-      scrollTrigger: { trigger: flow, start: 'top 75%', end: 'bottom bottom', scrub: .6 } });
+      scrollTrigger: { trigger: flow, start: () => 'top+=' + lineTop() + ' 75%', end: 'bottom bottom', scrub: .6 } });
 
     steps.forEach(li => {
       const n = li.querySelector('.proc-n'), txt = li.querySelector('.proc-txt');
@@ -1322,7 +1482,8 @@ if (veil) {
     //       last step, and the white rises with that end: the line's tip touches the top of the white the whole way up,
     //       as if the line were pulling the white sheet up over the dark.
     enq.classList.add('is-live');
-    const fitEnd = () => { flow.style.paddingBottom = Math.max(innerHeight * .3, innerHeight * .62 - last.offsetHeight) + 'px'; };
+    const fitEnd = () => { flow.style.paddingBottom = (innerWidth < 768 ? innerHeight * .12   // phones: a short stretch of dark after the last step
+      : Math.max(innerHeight * .3, innerHeight * .62 - last.offsetHeight)) + 'px'; };
     fitEnd(); ScrollTrigger.addEventListener('refreshInit', fitEnd);
 
     // the white's top edge: its highest point sits exactly on the end of the line, with the sides a little lower
@@ -1331,7 +1492,7 @@ if (veil) {
     const lineX = W => innerWidth < 768 ? parseFloat(getComputedStyle(document.documentElement).fontSize) * 2 : W / 2;
     const clip = () => {
       const W = enq.clientWidth, H = enq.clientHeight;
-      const apex = H * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(H * .12, 120), side = apex + bow;
+      const apex = H * (1 - c.h), bow = innerWidth < 768 ? 0 : Math.sin(Math.PI * c.h) * Math.min(H * .12, 120), side = apex + bow;   // phones: straight edge, no bow
       enq.style.clipPath = c.h > .9995 ? 'none'
         : `path("M0 ${H} L0 ${side.toFixed(1)} Q${lineX(W).toFixed(1)} ${(apex - bow).toFixed(1)} ${W} ${side.toFixed(1)} L${W} ${H} Z")`;
       enq.style.visibility = c.h < .0005 ? 'hidden' : 'visible';
@@ -1363,6 +1524,66 @@ if (veil) {
 
   ScrollTrigger.refresh();
 });
+</script>
+<script>
+// ===== Hero → services → Work glides: a scroll in either stretch is taken over and carried, in one continuous eased
+// move, to the next resting point (services at rest, or Work fully on screen), or back to the previous one on the way up. No stop-and-go, and the
+// page never sits half-way through the fade.
+(window.DQ_READY || Promise.resolve()).then(() => {
+  const lenis = window.lenis;
+  if (!lenis || matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(max-width: 1024px)').matches) return;   // no glides on phones and tablets
+  let gliding = false, last = lenis.scroll;
+  const glide = (to, a, b) => {
+    gliding = true;
+    const dist = Math.abs(to - lenis.scroll), span = Math.max(1, b - a);
+    const dur = 0.9 + 0.9 * Math.min(1, dist / span);                    // a short hop is quick, the full way is unhurried
+    lenis.scrollTo(to, { duration: dur, easing: t => 1 - Math.pow(1 - t, 3), lock: true, force: true,
+      onComplete: () => { setTimeout(() => { gliding = false; last = lenis.scroll; }, 120); } });
+    setTimeout(() => { gliding = false; }, dur * 1000 + 400);           // safety: never stay locked
+  };
+  lenis.on('scroll', l => {
+    const y = l.scroll, d = y - last; last = y;
+    if (gliding || window.DQ_NAV_SCROLL || !window.DQ_SVC_REST || Math.abs(d) < .5) return;
+    const rest = window.DQ_SVC_REST(), work = window.DQ_WORK_IN ? window.DQ_WORK_IN() : 0;
+    if (!(rest > 0)) return;
+    if (y > 1 && y < rest - 1) return glide(d > 0 ? rest : 0, 0, rest);          // hero ↔ services
+    if (work > rest && y > rest + 1 && y < work - 1) return glide(d > 0 ? work : rest, rest, work);   // services ↔ Work
+  });
+});
+</script>
+<script>
+// ===== Phones and tablets: open / close the full-screen menu
+(() => {
+  const btn = document.querySelector('.navmenu'), menu = document.getElementById('mnav');
+  if (!btn || !menu) return;
+  const close = menu.querySelector('.mnav-close');
+  const logoSlot = menu.querySelector('.mnav-logo');
+  const place = () => {
+    const r = btn.getBoundingClientRect(); menu.style.setProperty('--mt', r.top + 'px');
+    // copy the nav logo exactly as it is right now; ids are dropped so the copy keeps using the original's masks and gradient
+    const copy = document.querySelector('nav.topbar .home').cloneNode(true);
+    const wm = copy.querySelector('#wordmark'); if (wm) wm.classList.add('wm');   // keeps the wordmark findable once the ids are gone
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    logoSlot.replaceChildren(copy); logoSlot.style.transform = '';
+    const o = document.querySelector('nav.topbar .navlogo').getBoundingClientRect(), c = copy.querySelector('.navlogo').getBoundingClientRect();
+    logoSlot.style.transform = `translate(${o.left - c.left}px, ${o.top - c.top}px)`;   // pixel-exact over the original
+  };
+  const set = on => {
+    if (on) place();
+    menu.classList.toggle('open', on); menu.inert = !on; menu.setAttribute('aria-hidden', String(!on));
+    btn.setAttribute('aria-expanded', String(on));
+    if (window.lenis) on ? lenis.stop() : lenis.start();
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    on ? close.focus() : btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', () => set(true));
+  close.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) set(false); });
+  // a link closes the menu first, then the page's own link handling glides to the section
+  menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); menu.inert = true; menu.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false'); if (window.lenis) lenis.start(); document.documentElement.style.overflow = ''; } });
+  matchMedia('(min-width: 981px)').addEventListener('change', m => { if (m.matches && menu.classList.contains('open')) set(false); });
+})();
 </script>
 </body>
 </html>
