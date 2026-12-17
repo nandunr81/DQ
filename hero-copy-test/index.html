@@ -342,6 +342,19 @@
   /* live: it lies over the last screen of the process (so it starts as the last step reaches the top), held while it opens */
   .enq.is-live{margin-top:-100vh;margin-top:-100svh;height:100vh;height:100svh;visibility:hidden}
   .enq.is-live .enq-stage{height:100%;min-height:0;padding-block:0}
+  /* ===== Type scale · laptop, desktop and large screens (1000px and up)
+     perfect fourth (×1.333) from the 18px lead; line heights on an 8px rhythm (4px for the small sizes).
+     Main headlines are not part of this block: they stay at clamp(2rem,3.75vw,3.375rem).
+     Large 2rem/2.5rem · Title 1.5rem/2rem · Lead 1.125rem/1.75rem · Body 1rem/1.5rem · Small 0.75rem/1rem */
+  @media (min-width:1000px){
+    .svc2-list a{font-size:min(2rem,2.67vw)}                 /* Large (the roll gives a 1.25 = 2.5rem line); eases down only on narrow laptops so the column never overflows */
+    .enq-list a{font-size:2rem}                                /* Large */
+    .proc-step{--tl:2rem}                                       /* keeps the numbers and dots centred on the step title line */
+    .proc-step h3,.work-card h3{font-size:1.5rem;line-height:2rem}                                         /* Title */
+    .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1.125rem;line-height:1.75rem}   /* Lead */
+    .svc2-desc span,.work-card p{font-size:1rem;line-height:1.5rem}                                         /* Body */
+    .bottombar,#preloader .pl-count,#preloader .pl-label{line-height:1rem}                                 /* Small */
+  }
 </style>
 </head>
 <body>
