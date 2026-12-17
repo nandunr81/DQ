@@ -102,6 +102,7 @@
   html.is-loading,html.is-loading body{overflow:hidden}
   @media (max-width:768px){.hbr{display:none}}
   @media (min-width:769px){#headline{max-width:none;white-space:nowrap}}
+  #headline .hl ~ .hl{color:var(--c-body)}   /* "websites, apps and brands" stays full white; the rest of the headline is softer */
   /* nav type: sentence case, Inter Tight 300 */
   .navbar a,.navcta{font-family:'Inter Tight',system-ui,sans-serif;font-size:1rem;font-weight:400;letter-spacing:0.026rem;text-transform:none}
 
@@ -484,7 +485,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
   <div class="content wrap">
     <div class="herorow">
       <div class="herotitle">
-        <h1 id="headline"><span class="hl">Websites, Apps and Brands</span><br class="hbr"> <span class="hl">designed to reshape</span><br class="hbr"> <span class="hl">the markets they enter</span></h1>
+        <h1 id="headline"><span class="hl">Websites, apps and brands</span><br class="hbr"> <span class="hl">designed to reshape</span><br class="hbr"> <span class="hl">the markets they enter</span></h1>
       </div>
       <p class="lede">A design and engineering studio in Colombo for ambitious brands worldwide. One senior team, start to finish. An AI-accelerated process. Work that endures.</p>
     </div>
