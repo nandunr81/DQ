@@ -436,6 +436,7 @@
     .proc-flow{padding-top:0}
     .proc-head{padding:0 0 2rem 0}
     .proc-flow::before,.proc-flow::after{top:var(--lt,0)}
+    .proc-flow::after{background:linear-gradient(to bottom,var(--line) 0,var(--line) calc(100% - 12vh),#fff 100%)}   /* the white tip matches the shorter end */
     .svc2-list a{font-size:1.25rem;font-weight:700;letter-spacing:-0.01em}   /* services list: same size and weight as the process step titles (20/28, 700), in black */
     .svc2-list .roll{line-height:1.75rem;height:1.75rem}
     :root{--fade:26vh;--overlap:18vh}   /* shorter hero-to-services blend: still a soft fade, much less empty space */
@@ -1481,7 +1482,8 @@ if (veil) {
     //       last step, and the white rises with that end: the line's tip touches the top of the white the whole way up,
     //       as if the line were pulling the white sheet up over the dark.
     enq.classList.add('is-live');
-    const fitEnd = () => { flow.style.paddingBottom = Math.max(innerHeight * .3, innerHeight * .62 - last.offsetHeight) + 'px'; };
+    const fitEnd = () => { flow.style.paddingBottom = (innerWidth < 768 ? innerHeight * .12   // phones: a short stretch of dark after the last step
+      : Math.max(innerHeight * .3, innerHeight * .62 - last.offsetHeight)) + 'px'; };
     fitEnd(); ScrollTrigger.addEventListener('refreshInit', fitEnd);
 
     // the white's top edge: its highest point sits exactly on the end of the line, with the sides a little lower
@@ -1490,7 +1492,7 @@ if (veil) {
     const lineX = W => innerWidth < 768 ? parseFloat(getComputedStyle(document.documentElement).fontSize) * 2 : W / 2;
     const clip = () => {
       const W = enq.clientWidth, H = enq.clientHeight;
-      const apex = H * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(H * .12, 120), side = apex + bow;
+      const apex = H * (1 - c.h), bow = innerWidth < 768 ? 0 : Math.sin(Math.PI * c.h) * Math.min(H * .12, 120), side = apex + bow;   // phones: straight edge, no bow
       enq.style.clipPath = c.h > .9995 ? 'none'
         : `path("M0 ${H} L0 ${side.toFixed(1)} Q${lineX(W).toFixed(1)} ${(apex - bow).toFixed(1)} ${W} ${side.toFixed(1)} L${W} ${H} Z")`;
       enq.style.visibility = c.h < .0005 ? 'hidden' : 'visible';
