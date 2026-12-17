@@ -414,6 +414,8 @@
   }
   @media (min-width:768px) and (max-width:980px){.mnav{padding:3rem 3.6rem 3rem}}
   @media (prefers-reduced-motion:reduce){.mnav,.mnav-links a,.mnav-foot{transition:none}}
+  /* tablets (768–1024px): the hero headline and intro stack here too, so the gap tightens to 32px */
+  @media (min-width:768px) and (max-width:1024px){.herorow{row-gap:2rem}}
   /* phones: tighter hero (headline to intro 24px) and 16px intro text in every section */
   @media (max-width:767px){
     .herorow{row-gap:1.5rem}
