@@ -1026,7 +1026,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
     //     then the dark slides in from the right, slowly, with the "Work" title already inside it
-    const ease = innerHeight * .5, hold = innerHeight * .3, open = innerHeight * 1.6, total = ease + hold + open;
+    const ease = innerHeight * .5, hold = innerHeight * .05, open = innerHeight * 1.0, total = ease + hold + open;   // short pause, then the dark comes in promptly
     // the dark comes in from the right like a sheet sliding over the services, matching the way out at the end of Process:
     // its leading edge is softly bowed (furthest forward in the middle of the screen) while it travels, and straightens as it
     // reaches the left edge. Scrolling back up slides it away to the right.
@@ -1059,6 +1059,8 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
         .to({}, { duration: hold + open });
     // where services has finished gliding in and comes to rest (read by the hero → services snap below)
     window.DQ_SVC_REST = () => stay.scrollTrigger.start + ease;
+    // where the dark has fully slid in and Work is on screen
+    window.DQ_WORK_IN = () => stay.scrollTrigger.end;
 
     // the work section is lifted so it reaches the top of the screen exactly as the black finishes opening
     const workEl = document.querySelector('.work');
@@ -1392,17 +1394,17 @@ if (veil) {
 });
 </script>
 <script>
-// ===== Hero → services glide: the first scroll between the hero and services is taken over and carried, in one
-// continuous eased move, to where services comes to rest (or back to the top on the way up). No stop-and-go, and the
+// ===== Hero → services → Work glides: a scroll in either stretch is taken over and carried, in one continuous eased
+// move, to the next resting point (services at rest, or Work fully on screen), or back to the previous one on the way up. No stop-and-go, and the
 // page never sits half-way through the fade.
 (window.DQ_READY || Promise.resolve()).then(() => {
   const lenis = window.lenis;
   if (!lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let gliding = false, last = lenis.scroll;
-  const glide = to => {
+  const glide = (to, a, b) => {
     gliding = true;
-    const dist = Math.abs(to - lenis.scroll), rest = window.DQ_SVC_REST();
-    const dur = 0.9 + 0.9 * Math.min(1, dist / rest);                    // a short hop is quick, the full way is unhurried
+    const dist = Math.abs(to - lenis.scroll), span = Math.max(1, b - a);
+    const dur = 0.9 + 0.9 * Math.min(1, dist / span);                    // a short hop is quick, the full way is unhurried
     lenis.scrollTo(to, { duration: dur, easing: t => 1 - Math.pow(1 - t, 3), lock: true, force: true,
       onComplete: () => { setTimeout(() => { gliding = false; last = lenis.scroll; }, 120); } });
     setTimeout(() => { gliding = false; }, dur * 1000 + 400);           // safety: never stay locked
@@ -1410,9 +1412,10 @@ if (veil) {
   lenis.on('scroll', l => {
     const y = l.scroll, d = y - last; last = y;
     if (gliding || window.DQ_NAV_SCROLL || !window.DQ_SVC_REST || Math.abs(d) < .5) return;
-    const rest = window.DQ_SVC_REST();
-    if (!(rest > 0) || y <= 1 || y >= rest - 1) return;                 // outside the hero → services stretch
-    glide(d > 0 ? rest : 0);
+    const rest = window.DQ_SVC_REST(), work = window.DQ_WORK_IN ? window.DQ_WORK_IN() : 0;
+    if (!(rest > 0)) return;
+    if (y > 1 && y < rest - 1) return glide(d > 0 ? rest : 0, 0, rest);          // hero ↔ services
+    if (work > rest && y > rest + 1 && y < work - 1) return glide(d > 0 ? work : rest, rest, work);   // services ↔ Work
   });
 });
 </script>
