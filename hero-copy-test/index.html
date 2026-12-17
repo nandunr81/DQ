@@ -1136,10 +1136,9 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const phone = matchMedia('(max-width: 767px)').matches;
     const clip = () => {
       const W = innerWidth, H = innerHeight;
-      if (phone) {   // phones: the dark rises from the bottom, its top edge softly bowed, and straightens as it reaches the top
-        const top = H * (1 - c.h), bowV = Math.sin(Math.PI * c.h) * Math.min(H * .06, 60), sideV = top + bowV;
-        gsap.set('.work-veil', { clipPath: c.h > .9995 ? 'none'
-            : `path("M0 ${H} L0 ${sideV.toFixed(1)} Q${W / 2} ${(top - bowV).toFixed(1)} ${W} ${sideV.toFixed(1)} L${W} ${H} Z")`,
+      if (phone) {   // phones: the dark rises from the bottom with a straight top edge (no bow)
+        const top = H * (1 - c.h);
+        gsap.set('.work-veil', { clipPath: c.h > .9995 ? 'none' : `inset(${top.toFixed(1)}px 0 0 0)`,
           visibility: c.h > 0.0005 ? 'visible' : 'hidden' });
         gsap.set('.work-veil .work-head', { y: (1 - c.h) * H * .6 });   // the Selected Work title rises with the dark and settles in the middle
         return;
