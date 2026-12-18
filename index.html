@@ -437,15 +437,14 @@
     .proc-lead{display:none}
     /* Work on phones: a vertical list on the dark, no pinning and no sideways scroll */
     .work-veil{display:none}
-    /* Work is a dark section straight after services, joined by a short soft gradient; Process continues on the same dark */
+    /* Work is a dark section straight after services (a flat cut, no gradient); Process continues on the same dark */
     .svc2{min-height:0;padding-bottom:3rem}   /* services ends soon after its last line */
-    .work{background:linear-gradient(to bottom,#fff 0,#0B0B0B 16vh,#0B0B0B 100%)}
+    .work{background:#0B0B0B}   /* flat cut from services' white to the dark */
     .proc{background:#0B0B0B}
-    .enq{background:linear-gradient(to bottom,#0B0B0B 0,#fff 16vh,#fff 100%)}   /* Process to contact: a short soft gradient, no transition */
-    .enq-stage{padding-top:calc(16vh + 4rem)}
+    .enq{background:#fff}   /* flat cut from the dark to the contact section's white */
     .work-pin{height:auto;overflow:visible}
     .work-track{flex-direction:column;align-items:stretch;width:auto;height:auto;gap:3.5rem;padding:0 1.25rem;transform:none!important}
-    .work-intro{width:auto;margin-right:0;padding-top:22vh;justify-content:flex-start}
+    .work-intro{width:auto;margin-right:0;padding-top:6rem;justify-content:flex-start}
     .work-intro .work-head{align-items:flex-start;text-align:left;padding-inline:0}
     .work-card{width:auto}
     .work-dim{display:none}
@@ -1513,8 +1512,8 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
     // ----- the way out. The enquiry screen lies over the process's last screen. The coral line ends a short way below the
     //       last step, and the white rises with that end: the line's tip touches the top of the white the whole way up,
     //       as if the line were pulling the white sheet up over the dark.
-    // phones: no pinned screen and no rising sheet. The contact section simply follows Process, joined by a short soft
-    // gradient (see the CSS), and its copy rises into place as it comes into view
+    // phones: no pinned screen and no rising sheet. The contact section simply follows Process with a flat cut,
+    // and its copy rises into place as it comes into view
     if (innerWidth < 768) {
       flow.style.paddingBottom = '4rem';
       gsap.fromTo(['.enq-title', '.enq-sub', '.enq-list'], { y: 40, autoAlpha: 0, filter: 'blur(14px)' },
