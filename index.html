@@ -267,7 +267,7 @@
   .proc{--line:#FC3224;--dot:1.5rem;--lead:40vh;position:relative;z-index:3;color:#F4F5F3;background:transparent}   /* the work particles stay behind it */
   /* the lead: the part of the line above the section, which grows up towards the work statement as the scroll begins */
   .proc-lead{position:absolute;left:50%;bottom:100%;width:2px;margin-left:-1px;height:var(--lead);background:var(--line);pointer-events:none;clip-path:inset(100% 0 0 0)}
-  .proc-flow{position:relative;padding-top:22vh;padding-bottom:clamp(10rem,40vh,22rem)}
+  .proc-flow{position:relative;padding-top:0;padding-bottom:clamp(10rem,40vh,22rem)}   /* the heading sits right under the end of the line from above (was 22vh lower) */
   /* the line: a dark grey track (::before) that fills with coral as you scroll (::after) */
   .proc-flow::before,.proc-flow::after{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}
   .proc-flow::before{background:#2A2E33}
