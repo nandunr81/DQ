@@ -434,6 +434,7 @@
     .proc-lead{display:none}
     /* Work on phones: a vertical list on the dark, no pinning and no sideways scroll */
     .work-veil > .work-head{display:none}
+    .work-veil{will-change:transform}
     .work{background:#fff}   /* white base under the fading dark, so the whole screen shifts evenly (it sits below the dark layer) */
     .work-pin{height:auto;overflow:visible}
     .work-track{flex-direction:column;align-items:stretch;width:auto;height:auto;gap:3.5rem;padding:0 1.25rem;transform:none!important}
@@ -1157,8 +1158,9 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const phone = matchMedia('(max-width: 767px)').matches;
     const clip = () => {
       const W = innerWidth, H = innerHeight;
-      if (phone) {   // phones: a colour shift, the whole screen fades from white to the dark (only opacity changes, so it stays smooth)
-        gsap.set('.work-veil', { clipPath: 'none', autoAlpha: c.h });
+      if (phone) {   // phones: the dark slides up as one solid panel (moved, not redrawn, so it stays smooth), its top edge
+        // travelling with the top of Work
+        gsap.set('.work-veil', { clipPath: 'none', autoAlpha: c.h > 0.0005 ? 1 : 0, yPercent: (1 - c.h) * 100, force3D: true });
         return;
       }
       const apex = W * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(W * .08, 120), side = apex + bow;
@@ -1168,7 +1170,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     };
     const pushX = () => -Math.min(90, innerWidth * .07);
     const opening = window.DQ_OPEN = gsap.timeline({ paused: true, onUpdate: clip })
-      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: 'power2.inOut' });
+      .fromTo(c, { h: 0 }, { h: 1, duration: 1, ease: phone ? 'none' : 'power2.inOut' });   // phones: in step with the scroll
     // the services copy is pushed gently to the left as the dark arrives, blurring and fading: the right column first
     // (the dark reaches it first), then the left. Phones: no fade, the copy stays solid and the dark simply covers it
     if (!phone) opening
