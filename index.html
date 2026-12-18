@@ -1230,6 +1230,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
       const chars = SplitText.create('#stmt', { type: 'words,chars' }).chars;
       gsap.set(chars, { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
       const stmtIn = gsap.to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out', paused: true });
+      window.DQ_STMT_IN = stmtIn;   // the process heading waits for this to finish (see Process)
       ScrollTrigger.create({ trigger: '.work-end', start: 'top 75%', onEnter: () => stmtIn.play(), onLeaveBack: () => stmtIn.reverse() });
       return;
     }
@@ -1486,9 +1487,15 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
     // heading: letters, then the subline by lines (lines are put back once shown, so resizing reflows normally)
     const chars = SplitText.create('#process-title', { type: 'words,chars' }).chars;
     const sub = SplitText.create('.proc-head p', { type: 'lines' });
-    gsap.timeline({ scrollTrigger: { trigger: '.proc-head', start: 'top 80%', once: true }, onComplete: () => sub.revert() })
+    const headIn = gsap.timeline({ paused: true, onComplete: () => sub.revert() })
       .from(chars, { ...blurIn, duration: 1.6, stagger: .05, ease: 'power2.out' })
       .from(sub.lines, { ...blurIn, duration: 1.6, stagger: .15, ease: 'power2.out' }, .6);
+    // phones: the statement above sits close by, so the heading waits until the statement's last line has appeared
+    ScrollTrigger.create({ trigger: '.proc-head', start: 'top 80%', once: true, onEnter: () => {
+      const st = window.DQ_STMT_IN;
+      if (st && st.progress() < 1) { st.eventCallback('onComplete', () => gsap.delayedCall(.15, () => headIn.play())); if (!st.isActive()) st.play(); }
+      else headIn.play();
+    } });
     // the heading drifts slower than the page, so it feels further back
     if (!small) gsap.fromTo('.proc-head', { y: -70 * k }, { y: 90 * k, ease: 'none',   // phones: no drift, so the line meets the heading exactly
       scrollTrigger: { trigger: '.proc-head', start: 'top bottom', end: 'bottom top', scrub: 2 } });
