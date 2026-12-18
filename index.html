@@ -432,7 +432,16 @@
     /* process on phones: no lead line under the statement; the heading sits closer to the statement, left-aligned with it;
        the line starts just below the heading's second line (--lt is set by the script) */
     .proc-lead{display:none}
-    .proc{margin-top:-26vh}
+    /* Work on phones: a vertical list on the dark, no pinning and no sideways scroll */
+    .work-veil > .work-head{display:none}
+    .work{background:#fff}   /* white base under the fading dark, so the whole screen shifts evenly (it sits below the dark layer) */
+    .work-pin{height:auto;overflow:visible}
+    .work-track{flex-direction:column;align-items:stretch;width:auto;height:auto;gap:3.5rem;padding:0 1.25rem;transform:none!important}
+    .work-intro{width:auto;margin-right:0;padding-top:25vh;justify-content:flex-start}
+    .work-intro .work-head{align-items:flex-start;text-align:left;padding-inline:0}
+    .work-card{width:auto}
+    .work-dim{display:none}
+    .work-end{width:auto;padding:4rem 0 8rem;justify-content:flex-start}
     .proc-flow{padding-top:0}
     .proc-head{padding:0 0 2rem 0}
     .proc-flow::before,.proc-flow::after{top:var(--lt,0)}
@@ -1148,11 +1157,8 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const phone = matchMedia('(max-width: 767px)').matches;
     const clip = () => {
       const W = innerWidth, H = innerHeight;
-      if (phone) {   // phones: the dark rises from the bottom with a straight top edge (no bow)
-        const top = H * (1 - c.h);
-        gsap.set('.work-veil', { clipPath: c.h > .9995 ? 'none' : `inset(${top.toFixed(1)}px 0 0 0)`,
-          visibility: c.h > 0.0005 ? 'visible' : 'hidden' });
-        gsap.set('.work-veil .work-head', { y: (1 - c.h) * H * .6 });   // the Selected Work title rises with the dark and settles in the middle
+      if (phone) {   // phones: a colour shift, the whole screen fades from white to the dark (only opacity changes, so it stays smooth)
+        gsap.set('.work-veil', { clipPath: 'none', autoAlpha: c.h });
         return;
       }
       const apex = W * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(W * .08, 120), side = apex + bow;
@@ -1201,6 +1207,19 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
       workEl.style.marginTop = -(below + ease / 2) + 'px';   // + the distance services eased up while coming to rest
     };
     lift(); ScrollTrigger.addEventListener('refreshInit', lift);
+
+    // phones: no sideways scrolling. The title, the projects and the statement follow one another down the page,
+    // each rising into place as it comes into view
+    if (phone) {
+      document.querySelector('.work-intro').classList.add('on');
+      gsap.utils.toArray('.work-intro .work-head, .work-card').forEach(el =>
+        gsap.from(el, { autoAlpha: 0, y: 40, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' } }));
+      const chars = SplitText.create('#stmt', { type: 'words,chars' }).chars;
+      gsap.set(chars, { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
+      const stmtIn = gsap.to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out', paused: true });
+      ScrollTrigger.create({ trigger: '.work-end', start: 'top 75%', onEnter: () => stmtIn.play(), onLeaveBack: () => stmtIn.reverse() });
+      return;
+    }
 
     // 2 · horizontal scroll: "Work", the projects, then the statement, in one line; a little faster than the scroll so the projects come in sooner
     const track = document.querySelector('.work-track');
