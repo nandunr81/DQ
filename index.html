@@ -266,7 +266,7 @@
      After the last step the dark space closes the way Work opened, back onto a white enquiry screen. */
   .proc{--line:#FC3224;--dot:1.5rem;--lead:40vh;position:relative;z-index:3;color:#F4F5F3;background:transparent}   /* the work particles stay behind it */
   /* the lead: the part of the line above the section, which grows up towards the work statement as the scroll begins */
-  .proc-lead{position:absolute;left:50%;bottom:100%;width:2px;margin-left:-1px;height:var(--lead);background:var(--line);pointer-events:none;clip-path:inset(100% 0 0 0)}
+  .proc-lead{position:absolute;left:50%;bottom:100%;width:2px;margin-left:-1px;height:var(--lead);background:var(--line);pointer-events:none;clip-path:inset(0 0 100% 0)}   /* hidden until it draws down from the top */
   .proc-flow{position:relative;padding-top:0;padding-bottom:clamp(10rem,40vh,22rem)}   /* the heading sits right under the end of the line from above (was 22vh lower) */
   /* the line: a dark grey track (::before) that fills with coral as you scroll (::after) */
   .proc-flow::before,.proc-flow::after{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}
@@ -1489,7 +1489,7 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
     sec.classList.add('is-live');
 
     // the line grows upwards from the bottom of the screen as the statement starts to leave
-    gsap.fromTo(lead, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', ease: 'sine.inOut',
+    gsap.fromTo(lead, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', ease: 'sine.inOut',   // draws from the top down
       scrollTrigger: { trigger: sec, start: 'top bottom', end: () => '+=' + innerHeight * .35, scrub: 2.5 } });
 
     // particles: the camera pulls back across the whole section
