@@ -427,7 +427,10 @@
     .herorow{row-gap:1.5rem}
     .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1rem;line-height:1.5rem}   /* every intro line and the process descriptions: 16px on phones */
     .bottombar{font-size:0.6rem}   /* bottom bar tags: 9.6px on phones */
-    .bottombar .scrollcue{display:none}   /* no scroll arrow on phones */
+    /* phones: the scroll arrow sits in the bottom-right corner of the hero, beside the service tags, at about 70% size */
+    .bottombar{grid-template-columns:1fr auto;align-items:end}
+    .bottombar .bb-right{justify-self:end;align-self:end}
+    .bottombar .cue{width:10px;height:24px}
     /* hero: sized to the visible screen (svh, which leaves out the browser's address bar and toolbar), so the headline, intro
        and bottom bar all sit at the bottom of the first screen, readable without scrolling */
     .hero{min-height:calc(100svh + var(--fade))}
