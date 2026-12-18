@@ -418,7 +418,7 @@
     .mnav.open .mnav-links a:nth-child(4){transition-delay:180ms}.mnav.open .mnav-links a:nth-child(5){transition-delay:240ms}
   }
   @media (min-width:768px){.mnav{padding:0 max(3.6rem,calc((100vw - 96.25rem) / 2 + 3.6rem)) 3rem}}   /* same edges as the page content */
-  @media (min-width:981px){.mnav-links a{font-size:3.5rem;line-height:4rem;padding-block:.375rem}.mnav-links a svg{width:2.75rem;height:2.75rem}}
+  @media (min-width:981px){.mnav-links a{font-size:2.5rem;line-height:3rem;padding-block:.375rem}.mnav-links a svg{width:2rem;height:2rem}}
   /* ===== Header: fixed, so the logo mark stays put while the page scrolls. Past the hero it goes compact: the wordmark fades,
      and on larger screens the links and Start a project fold away to the right while the two-line menu button draws in where
      the button was. Back at the hero, it all opens out again. */
@@ -431,7 +431,8 @@
     nav.topbar .navbar > a,nav.topbar .navcta > *{transition:opacity 400ms ease}
     nav.topbar.is-compact .navbar,nav.topbar.is-compact .navcta{clip-path:inset(-1rem -1rem -1rem 100%);pointer-events:none}
     nav.topbar.is-compact .navbar > a,nav.topbar.is-compact .navcta > *{opacity:0}
-    nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1;justify-self:end;pointer-events:none}
+    nav.topbar .navcta,nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1}   /* same cell: the button folds away, the menu icon draws in */
+    nav.topbar .navmenu{justify-self:end;pointer-events:none}
     nav.topbar .navmenu span{scale:0 1;transform-origin:right center}
     nav.topbar.is-compact .navmenu{pointer-events:auto}
     nav.topbar.is-compact .navmenu span{scale:1 1;transition-delay:250ms}
@@ -600,7 +601,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
   </nav>
 </div>
 <nav class="wrap topbar" aria-label="Main">
-    <a class="home" href="#" aria-label="Digi Quarters home">
+    <a class="home" href="#hero" aria-label="Digi Quarters home">
       <svg class="navlogo" id="navlogo" viewBox="0 0 1214.08 197.16" role="img" aria-label="Digi Quarters">
         <defs><mask id="npour" maskUnits="userSpaceOnUse" x="0" y="0" width="213.93" height="197.16"><path id="nwave" fill="#fff" d=""/></mask><clipPath id="navq"><path d="M212.72,173l1.06-.16-50.22-16.77.3-.39a81.08,81.08,0,0,0,4.64-7c.16-.28.33-.54.49-.82.3-.52.59-1,.88-1.58l.26-.46a87.66,87.66,0,0,0,6.81-16.4c.26-.84.5-1.69.73-2.55a105,105,0,0,0,3.42-31.81c-.07-1.55-.16-3.11-.28-4.69q-.33-4.15-.95-8.4c-.13-.84-.26-1.68-.4-2.51-.41-2.49-.9-5-1.45-7.35-.37-1.61-.77-3.2-1.2-4.76s-.89-3.11-1.37-4.63a102.21,102.21,0,0,0-11.76-25c-.82-1.24-1.66-2.46-2.52-3.64s-1.76-2.36-2.67-3.49a84.36,84.36,0,0,0-12.14-12.27c-1.1-.9-2.23-1.78-3.38-2.62-.58-.42-1.16-.84-1.74-1.24-17-11.79-38.58-17-63.19-13.39l-1.71.27v0L57.86,4.1,52,5,30.63,8.11,26,8.79A30.38,30.38,0,0,0,.33,43.27L1,47.94,19.3,172.24a29.16,29.16,0,0,0,33.09,24.61L75,193.52l8.63-1.27,130.28-19.16ZM98.53,148.13l-36.8,5.41L49,66.79A22.17,22.17,0,0,1,67.68,41.62l15.88-2.34c31.27-4.6,49.92,19.15,54.5,50.28S129.8,143.53,98.53,148.13Z"/></clipPath></defs>
         <g id="navmark"><g>
@@ -1132,8 +1133,20 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const id = a.getAttribute('href'); e.preventDefault();
     if (id.length < 2) return;
     const el = document.querySelector(id); if (!el) return;
-    lenis ? (window.DQ_NAV_SCROLL = true, lenis.scrollTo(el, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4), onComplete: () => { window.DQ_NAV_SCROLL = false; } })) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    history.replaceState(null, '', id);
+    const navH = (document.querySelector('nav.topbar') || {}).offsetHeight || 0;
+    const top = r => r.getBoundingClientRect().top + (lenis ? lenis.scroll : scrollY);
+    let to = el;   // by default the section's top
+    if (id === '#hero') to = 0;
+    else if (id === '#services') {   // services where it comes to rest (larger screens), or its copy just under the header (phones)
+      const g = document.querySelector('.svc2-grid');
+      to = innerWidth > 1024 && window.DQ_SVC_REST ? window.DQ_SVC_REST() : Math.max(0, top(g) - navH - 16);
+    } else if (id === '#work') {     // Work with its title fully in view
+      to = innerWidth > 1024 && window.DQ_WORK_IN ? window.DQ_WORK_IN() : Math.max(0, top(document.querySelector('.work-intro .work-head')) - navH - 16);
+    } else if (id === '#process') {
+      to = Math.max(0, top(document.querySelector('.proc-head')) - navH - 16);
+    }
+    lenis ? (window.DQ_NAV_SCROLL = true, lenis.scrollTo(to, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4), onComplete: () => { window.DQ_NAV_SCROLL = false; } })) : (typeof to === 'number' ? scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
+    history.replaceState(null, '', id === '#hero' ? location.pathname : id);
   });
 }
 
