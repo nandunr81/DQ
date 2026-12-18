@@ -433,12 +433,14 @@
        the line starts just below the heading's second line (--lt is set by the script) */
     .proc-lead{display:none}
     /* Work on phones: a vertical list on the dark, no pinning and no sideways scroll */
-    .work-veil > .work-head{display:none}
-    .work-veil{will-change:transform}
-    .work{background:#fff}   /* white base under the fading dark, so the whole screen shifts evenly (it sits below the dark layer) */
+    .work-veil{display:none}
+    /* Work is a dark section straight after services, joined by a short soft gradient; Process continues on the same dark */
+    .svc2{min-height:0;padding-bottom:3rem}   /* services ends soon after its last line */
+    .work{background:linear-gradient(to bottom,#fff 0,#0B0B0B 16vh,#0B0B0B 100%)}
+    .proc{background:#0B0B0B}
     .work-pin{height:auto;overflow:visible}
     .work-track{flex-direction:column;align-items:stretch;width:auto;height:auto;gap:3.5rem;padding:0 1.25rem;transform:none!important}
-    .work-intro{width:auto;margin-right:0;padding-top:25vh;justify-content:flex-start}
+    .work-intro{width:auto;margin-right:0;padding-top:22vh;justify-content:flex-start}
     .work-intro .work-head{align-items:flex-start;text-align:left;padding-inline:0}
     .work-card{width:auto}
     .work-dim{display:none}
@@ -1158,9 +1160,8 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     const phone = matchMedia('(max-width: 767px)').matches;
     const clip = () => {
       const W = innerWidth, H = innerHeight;
-      if (phone) {   // phones: the dark slides up as one solid panel (moved, not redrawn, so it stays smooth), its top edge
-        // travelling with the top of Work
-        gsap.set('.work-veil', { clipPath: 'none', autoAlpha: c.h > 0.0005 ? 1 : 0, yPercent: (1 - c.h) * 100, force3D: true });
+      if (phone) {   // phones: no transition layer at all; Work is simply a dark section below services (see the CSS)
+        gsap.set('.work-veil', { autoAlpha: 0 });
         return;
       }
       const apex = W * (1 - c.h), bow = Math.sin(Math.PI * c.h) * Math.min(W * .08, 120), side = apex + bow;
@@ -1196,6 +1197,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     // the work section is lifted so it reaches the top of the screen exactly as the black finishes opening
     const workEl = document.querySelector('.work');
     const lift = () => {
+      if (innerWidth < 768) { workEl.style.marginTop = '0px'; return; }   // phones: Work just follows services in the page
       const svc = document.querySelector('.svc2'), g = document.querySelector('.svc2-grid');
       workEl.style.marginTop = '0px';
       if (small) {   // nothing is pinned: Work simply reaches the top of the screen as the dark finishes sliding in
@@ -1262,7 +1264,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
 <script type="module">
 import * as THREE from 'three';
 const veil = document.querySelector('.work-veil');
-if (veil) {
+if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Process have a plain dark background there)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = innerWidth < 768;
   const canvas = document.createElement('canvas');
