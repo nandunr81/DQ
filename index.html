@@ -243,7 +243,7 @@
   .work-dim{position:absolute;inset:0;background:#0B0B0B;opacity:.6;pointer-events:none}
   .work-card{will-change:transform}.work-card figcaption{will-change:transform}
   .work-card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.25rem}
-  .work-card h3{margin:0;font-weight:500;font-size:clamp(1.25rem,1.7vw,1.75rem);line-height:1.1;letter-spacing:-0.01em}
+  .work-card h3{margin:0;font-weight:600;font-size:clamp(1.25rem,1.7vw,1.75rem);line-height:1.1;letter-spacing:-0.01em}
   .work-card p{margin:0;font-size:1rem;line-height:1.4;color:#A9AEB3;text-align:right}
   @media (max-width:767px){
     .work-card{width:80vw}
@@ -305,7 +305,7 @@
   .proc.is-live .proc-step:not(.lit) .proc-txt p{color:#6E757B}
   .proc.is-live .proc-step.lit .proc-txt{opacity:1;filter:none}
   @media (prefers-reduced-motion:reduce){.proc.is-live .proc-txt,.proc.is-live .proc-txt h3,.proc.is-live .proc-txt p{transition:none}}
-  .proc-step h3{margin:0;font-weight:700;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-0.01em}
+  .proc-step h3{margin:0;font-weight:600;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-0.01em}
   .proc-step p{margin:1.125rem 0 0;font-size:1.24rem;line-height:1.5;color:var(--c-body);text-wrap:pretty}
 
   /* phones: the line moves to the left edge; number above the title */
@@ -457,7 +457,7 @@
     .proc-head{padding:0 0 2rem 0}
     .proc-flow::before,.proc-flow::after{top:var(--lt,0)}
     .proc-flow::after{background:linear-gradient(to bottom,var(--line) 0,var(--line) calc(100% - 12vh),#fff 100%)}   /* the white tip matches the shorter end */
-    .svc2-list a{font-size:1.25rem;font-weight:700;letter-spacing:-0.01em}   /* services list: same size and weight as the process step titles (20/28, 700), in black */
+    .svc2-list a{font-size:1.25rem;font-weight:600;letter-spacing:-0.01em}   /* services list: same size and weight as the process step titles (20/28, 700), in black */
     .svc2-list .roll{line-height:1.75rem;height:1.75rem}
     :root{--fade:26vh;--overlap:18vh}   /* shorter hero-to-services blend: still a soft fade, much less empty space */
   }
@@ -469,6 +469,11 @@
   h1,h2,h3,.h2,.svc2-statement,.stmt,.svc2-list a,.enq-list a,.enq-title,.work-card h3,.proc-step h3,.proc-n,.mnav-links a{font-family:'Inter Tight',system-ui,sans-serif}
   .navbar a,.navcta,.navcta *{font-family:'Inter',system-ui,sans-serif;letter-spacing:0}
   .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.svc2-desc span,.work-card p,.proc-step p{letter-spacing:0}
+  /* ===== Footer: one quiet line at the foot of the contact screen, in the same small mono caps as the hero's bottom bar */
+  .site-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:1rem;padding-block:1.5rem;
+    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;line-height:1rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#6E757B}
+  @media (max-width:767px){.site-foot{padding-block:1.25rem}}
+  .enq-sub,.proc-head p{text-wrap:balance}   /* centred intro lines break evenly (no single word left on the last line) */
 </style>
 </head>
 <body>
@@ -730,7 +735,12 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
       </ul>
     </div>
   </div>
+  <footer class="wrap site-foot">
+    <span>&copy; <span id="foot-year">2026</span> Digi Quarters</span>
+    <span>Colombo, Sri Lanka</span>
+  </footer>
 </section>
+<script>document.getElementById('foot-year').textContent = new Date().getFullYear();</script>
 
 
 
