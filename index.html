@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@100..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js">
@@ -463,6 +463,12 @@
   }
   /* very small phones (narrower than 375px): intro text steps down to 17px so the hero headline keeps room under the nav */
   @media (max-width:374px){.lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1.0625rem;line-height:1.5rem}}
+  /* ===== Type families: Inter Tight for headlines and large display text; Inter for all body text (paragraphs, intros,
+     descriptions, captions, nav, buttons, menu); JetBrains Mono for the small tags. Inter needs no extra tracking. */
+  html,body{font-family:'Inter',system-ui,sans-serif}
+  h1,h2,h3,.h2,.svc2-statement,.stmt,.svc2-list a,.enq-list a,.enq-title,.work-card h3,.proc-step h3,.proc-n,.mnav-links a{font-family:'Inter Tight',system-ui,sans-serif}
+  .navbar a,.navcta,.navcta *{font-family:'Inter',system-ui,sans-serif;letter-spacing:0}
+  .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.svc2-desc span,.work-card p,.proc-step p{letter-spacing:0}
 </style>
 </head>
 <body>
