@@ -1529,12 +1529,9 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
     //       last step, and the white rises with that end: the line's tip touches the top of the white the whole way up,
     //       as if the line were pulling the white sheet up over the dark.
     // phones: no pinned screen and no rising sheet. The contact section simply follows Process with a flat cut,
-    // and its copy rises into place as it comes into view
+    // and its copy is simply there (no fade-in)
     if (innerWidth < 768) {
       flow.style.paddingBottom = '4rem';
-      gsap.fromTo(['.enq-title', '.enq-sub', '.enq-list'], { y: 40, autoAlpha: 0, filter: 'blur(14px)' },
-        { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .9 / TEXT_SPEED, stagger: .12 / TEXT_SPEED, ease: 'power3.out',
-          scrollTrigger: { trigger: enq, start: 'top 70%', toggleActions: 'play none none reverse' } });
       return () => { sec.classList.remove('is-live'); steps.forEach(li => li.classList.remove('lit')); flow.style.paddingBottom = ''; };
     }
     enq.classList.add('is-live');
@@ -1554,11 +1551,8 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
       enq.style.visibility = c.h < .0005 ? 'hidden' : 'visible';
       window.DQ_PZ.q = c.h;
     };
-    // the enquiry copy rises into place on the white, blurred to sharp, one piece after another
-    const copy = gsap.timeline({ paused: true })
-      .fromTo(['.enq-title', '.enq-sub', '.enq-list'], { y: 70, autoAlpha: 0, filter: 'blur(14px)' },
-        { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .45, stagger: .12, ease: 'power3.out' }, .45)
-      .to({}, { duration: .01 }, 1);
+    // the enquiry copy is always visible: it arrives with the white sheet, with no fade-in of its own
+    const copy = gsap.timeline({ paused: true }).to({}, { duration: 1 });
     clip();
     ScrollTrigger.addEventListener('refresh', clip);
     // the white travels one screen (in step with the line's end, so 1:1 with the scroll), then a short rest once it's white
