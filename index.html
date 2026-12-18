@@ -1475,7 +1475,8 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
   sizeLead(); ScrollTrigger.addEventListener('refreshInit', sizeLead);
   // the line starts just below the heading (on every screen; the heading has no backdrop, so the line must not run behind it)
   const head = sec.querySelector('.proc-head');
-  const lineTop = () => head.offsetTop + head.offsetHeight;
+  // larger screens add room for the heading's slow drift, so the line always keeps clear space below the subline
+  const lineTop = () => head.offsetTop + head.offsetHeight + (innerWidth < 768 ? 0 : 96);
   const setLt = () => flow.style.setProperty('--lt', lineTop() + 'px');
   setLt(); ScrollTrigger.addEventListener('refreshInit', setLt);
 
