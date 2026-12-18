@@ -391,15 +391,13 @@
     .proc-step h3,.work-card h3{font-size:1.25rem;line-height:1.75rem}             /* Title */
   }
   /* ===== Phones and tablets: menu button and full-screen menu (the nav links and "Start a project" move into it) */
-  .navmenu,.mnav{display:none}
-  @media (max-width:980px){
-    nav.topbar{grid-template-columns:1fr auto}
-    nav.topbar .navcta{display:none}
+  @media (max-width:980px){nav.topbar{grid-template-columns:1fr auto}nav.topbar .navcta{display:none}}
+  @media all{
     /* menu icon: two lines; pressing it turns the two lines into a × (the menu's own close button starts as the same two lines,
        in the same spot, and turns as the menu opens) */
     .navmenu,.mnav-close{position:relative;display:block;justify-self:end;width:3rem;height:3rem;margin-right:-.25rem;padding:0;border:0;background:transparent;cursor:pointer}
     .navmenu span,.mnav-close span{position:absolute;right:.25rem;top:50%;width:1.5rem;height:2px;margin-top:-1px;background:#F4F5F3;border-radius:1px;
-      transition:transform 450ms cubic-bezier(.65,0,.35,1)}
+      transition:transform 450ms cubic-bezier(.65,0,.35,1),scale 450ms cubic-bezier(.65,0,.35,1),background-color 300ms ease}
     .navmenu span:first-child,.mnav-close span:first-child{transform:translateY(-.25rem)}
     .navmenu span:last-child,.mnav-close span:last-child{transform:translateY(.25rem)}
     .mnav.open .mnav-close span:first-child{transform:translateY(0) rotate(45deg)}
@@ -419,7 +417,29 @@
     .mnav.open .mnav-links a:nth-child(2){transition-delay:60ms}.mnav.open .mnav-links a:nth-child(3){transition-delay:120ms}
     .mnav.open .mnav-links a:nth-child(4){transition-delay:180ms}.mnav.open .mnav-links a:nth-child(5){transition-delay:240ms}
   }
-  @media (min-width:768px) and (max-width:980px){.mnav{padding:0 3.6rem 3rem}}
+  @media (min-width:768px){.mnav{padding:0 max(3.6rem,calc((100vw - 96.25rem) / 2 + 3.6rem)) 3rem}}   /* same edges as the page content */
+  @media (min-width:981px){.mnav-links a{font-size:3.5rem;line-height:4rem;padding-block:.375rem}.mnav-links a svg{width:2.75rem;height:2.75rem}}
+  /* ===== Header: fixed, so the logo mark stays put while the page scrolls. Past the hero it goes compact: the wordmark fades,
+     and on larger screens the links and Start a project fold away to the right while the two-line menu button draws in where
+     the button was. Back at the hero, it all opens out again. */
+  nav.topbar{position:fixed;top:0;left:0;right:0;z-index:60}
+  .nav-space{flex:none}
+  nav.topbar #wordmark{transition:opacity 450ms ease}
+  nav.topbar.is-compact #wordmark{opacity:0}
+  @media (min-width:981px){
+    nav.topbar .navbar,nav.topbar .navcta{clip-path:inset(-1rem -1rem -1rem -1rem);transition:clip-path 600ms var(--ease-in-out)}
+    nav.topbar .navbar > a,nav.topbar .navcta > *{transition:opacity 400ms ease}
+    nav.topbar.is-compact .navbar,nav.topbar.is-compact .navcta{clip-path:inset(-1rem -1rem -1rem 100%);pointer-events:none}
+    nav.topbar.is-compact .navbar > a,nav.topbar.is-compact .navcta > *{opacity:0}
+    nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1;justify-self:end;pointer-events:none}
+    nav.topbar .navmenu span{scale:0 1;transform-origin:right center}
+    nav.topbar.is-compact .navmenu{pointer-events:auto}
+    nav.topbar.is-compact .navmenu span{scale:1 1;transition-delay:250ms}
+    nav.topbar.is-compact .navmenu span:last-child{transition-delay:320ms}
+  }
+  /* over the white sections the menu lines turn dark so they stay visible */
+  nav.topbar.on-light .navmenu span{background:#16181B}
+  nav.topbar.on-light .navmenu:focus-visible{outline-color:#16181B}
   @media (prefers-reduced-motion:reduce){.mnav,.mnav-links a,.navmenu span,.mnav-close span{transition:none}}
   /* tablets (768–1024px): the hero headline and intro stack here too, so the gap tightens to 32px */
   @media (min-width:768px) and (max-width:1024px){.herorow{row-gap:2rem}}
@@ -579,11 +599,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#">About</a><a class="mnav-start" href="#">Start a project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </nav>
 </div>
-<div class="top-stack"><!-- hero + services, held together while services rests in the middle -->
-<section class="hero" id="hero">
-  <canvas id="orb" aria-hidden="true"></canvas>
-
-  <nav class="wrap topbar" aria-label="Main">
+<nav class="wrap topbar" aria-label="Main">
     <a class="home" href="#" aria-label="Digi Quarters home">
       <svg class="navlogo" id="navlogo" viewBox="0 0 1214.08 197.16" role="img" aria-label="Digi Quarters">
         <defs><mask id="npour" maskUnits="userSpaceOnUse" x="0" y="0" width="213.93" height="197.16"><path id="nwave" fill="#fff" d=""/></mask><clipPath id="navq"><path d="M212.72,173l1.06-.16-50.22-16.77.3-.39a81.08,81.08,0,0,0,4.64-7c.16-.28.33-.54.49-.82.3-.52.59-1,.88-1.58l.26-.46a87.66,87.66,0,0,0,6.81-16.4c.26-.84.5-1.69.73-2.55a105,105,0,0,0,3.42-31.81c-.07-1.55-.16-3.11-.28-4.69q-.33-4.15-.95-8.4c-.13-.84-.26-1.68-.4-2.51-.41-2.49-.9-5-1.45-7.35-.37-1.61-.77-3.2-1.2-4.76s-.89-3.11-1.37-4.63a102.21,102.21,0,0,0-11.76-25c-.82-1.24-1.66-2.46-2.52-3.64s-1.76-2.36-2.67-3.49a84.36,84.36,0,0,0-12.14-12.27c-1.1-.9-2.23-1.78-3.38-2.62-.58-.42-1.16-.84-1.74-1.24-17-11.79-38.58-17-63.19-13.39l-1.71.27v0L57.86,4.1,52,5,30.63,8.11,26,8.79A30.38,30.38,0,0,0,.33,43.27L1,47.94,19.3,172.24a29.16,29.16,0,0,0,33.09,24.61L75,193.52l8.63-1.27,130.28-19.16ZM98.53,148.13l-36.8,5.41L49,66.79A22.17,22.17,0,0,1,67.68,41.62l15.88-2.34c31.27-4.6,49.92,19.15,54.5,50.28S129.8,143.53,98.53,148.13Z"/></clipPath></defs>
@@ -602,6 +618,11 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     <a class="navcta" href="#"><span>Start a project</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <button class="navmenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </nav>
+<div class="top-stack"><!-- hero + services, held together while services rests in the middle -->
+<section class="hero" id="hero">
+  <canvas id="orb" aria-hidden="true"></canvas>
+
+  <div class="nav-space" aria-hidden="true"></div>
 
   <div class="content wrap">
     <div class="herorow">
@@ -1569,7 +1590,7 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
       enq.style.clipPath = c.h > .9995 ? 'none'
         : `path("M0 ${H} L0 ${side.toFixed(1)} Q${lineX(W).toFixed(1)} ${(apex - bow).toFixed(1)} ${W} ${side.toFixed(1)} L${W} ${H} Z")`;
       enq.style.visibility = c.h < .0005 ? 'hidden' : 'visible';
-      window.DQ_PZ.q = c.h;
+      window.DQ_PZ.q = c.h; window.DQ_ENQ_H = c.h;
     };
     // the enquiry copy is always visible: it arrives with the white sheet, with no fade-in of its own
     const copy = gsap.timeline({ paused: true }).to({}, { duration: 1 });
@@ -1652,7 +1673,35 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
   // a link closes the menu first, then the page's own link handling glides to the section
   menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); menu.inert = true; menu.setAttribute('aria-hidden', 'true');
     btn.setAttribute('aria-expanded', 'false'); if (window.lenis) lenis.start(); document.documentElement.style.overflow = ''; } });
-  matchMedia('(min-width: 981px)').addEventListener('change', m => { if (m.matches && menu.classList.contains('open')) set(false); });
+})();
+</script>
+<script>
+// ===== Header: keep the spacer the same height as the fixed header; compact past the hero; dark menu lines over white sections
+(() => {
+  const nav = document.querySelector('nav.topbar'), space = document.querySelector('.nav-space');
+  if (!nav) return;
+  const size = () => { space.style.height = nav.offsetHeight + 'px'; };
+  size(); new ResizeObserver(size).observe(nav);
+  const ready = () => {
+    // tone: is the area under the menu button white?
+    const svc = document.querySelector('.svc2'), enq = document.getElementById('contact');
+    const under = (el, y) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
+    let raf = 0;
+    const tone = () => { raf = 0;
+      // compact once the hero has mostly scrolled away (the hero is always the top of the page)
+      const sy = window.lenis ? lenis.scroll : scrollY;
+      nav.classList.toggle('is-compact', sy > innerHeight * .45);
+      const y = nav.getBoundingClientRect().height / 2, live = enq && enq.classList.contains('is-live');
+      const openP = window.DQ_OPEN ? window.DQ_OPEN.progress() : 0;
+      const light = live ? (under(svc, y) && openP <= .12) || (window.DQ_ENQ_H || 0) > .97   // larger screens: the dark and the white sheet are layers
+                         : under(svc, y) || under(enq, y);                                  // phones: plain sections
+      nav.classList.toggle('on-light', light);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tone); };
+    // checked every frame (cheap: a few measurements), so it also follows the scroll-linked animations as they settle
+    if (window.gsap) gsap.ticker.add(tone); else { addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); } tone();
+  };
+  (window.DQ_READY || Promise.resolve()).then(() => setTimeout(ready, 0));
 })();
 </script>
 </body>
