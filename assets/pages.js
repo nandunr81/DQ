@@ -1,0 +1,206 @@
+/* Digi Quarters · inner pages (About, Services)
+   Same motion language as the home page: Lenis smooth scroll, letters and lines that resolve from blur,
+   a dark panel that opens from a centre line, and a white sheet that rises over the dark with a bowed edge. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TEXT_SPEED = 1.3;
+  const hasGsap = !!(window.gsap && window.ScrollTrigger && window.SplitText);
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger, SplitText);
+  const ready = (document.fonts ? document.fonts.ready : Promise.resolve());
+
+  // ===== Smooth scroll (Lenis): the same heavy, cinematic feel as the home page
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.9, touchMultiplier: 1.3, smoothWheel: true });
+    window.lenis = lenis;
+    if (hasGsap) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+    else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  }
+  // in-page links glide to their section, just under the header
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href'); e.preventDefault();
+    if (id.length < 2) return;
+    const el = document.querySelector(id); if (!el) return;
+    const navH = (document.querySelector('nav.topbar') || {}).offsetHeight || 0;
+    const to = id === '#hero' ? 0 : id === '#contact' ? el : Math.max(0, el.getBoundingClientRect().top + (lenis ? lenis.scroll : scrollY) - navH - 16);
+    if (lenis) lenis.scrollTo(to, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4) });
+    else if (typeof to === 'number') scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' }); else el.scrollIntoView();
+    history.replaceState(null, '', id === '#hero' ? location.pathname : id);
+  });
+  // arriving with a #section in the address (e.g. from a home page service link): glide there once the page has settled
+  if (location.hash.length > 1) addEventListener('load', () => setTimeout(() => {
+    const a = document.createElement('a'); a.href = location.hash; a.style.display = 'none'; document.body.append(a); a.click(); a.remove();
+  }, 350));
+
+  // ===== Logo: the gradient flows through the mark; on hover the mark turns plain white
+  const qfill = document.getElementById('qfill');
+  if (qfill) qfill.setAttribute('opacity', '1');
+  if (window.gsap && !reduce) {
+    const drift = [
+      gsap.fromTo('.qgrad', { attr: { x: -39 } }, { attr: { x: -4 }, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 }).progress(.5),
+      gsap.fromTo('.qgrad', { attr: { y: -51 } }, { attr: { y: -7 }, duration: 4.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }).progress(.99)
+    ];
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const home = document.querySelector('nav.topbar .home');
+      const on = () => { gsap.to('#qfill', { opacity: 0, duration: .45, ease: 'power2.out', overwrite: 'auto' }); };
+      const off = () => { gsap.to('#qfill', { opacity: 1, duration: .7, ease: 'power2.inOut', overwrite: 'auto' }); };
+      home.addEventListener('mouseenter', on); home.addEventListener('focus', on);
+      home.addEventListener('mouseleave', off); home.addEventListener('blur', off);
+    }
+    // the scroll cue: the arrow bobs and its line draws on and off
+    if (window.DrawSVGPlugin) {
+      gsap.registerPlugin(DrawSVGPlugin);
+      gsap.to('.cue', { y: 5, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.timeline({ repeat: -1, repeatDelay: .3 })
+        .fromTo('.cue-line', { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', duration: 1.2, ease: 'power2.inOut' })
+        .to('.cue-line', { drawSVG: '100% 100%', duration: 1.0, ease: 'power2.inOut' }, '+=.5');
+    }
+  }
+
+  const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
+  const show = els => els.forEach(el => el && (el.style.visibility = 'visible'));
+
+  ready.then(() => {
+    // ===== Hero intro: the nav drops in, the headline resolves letter by letter, then the intro line word by word
+    const h1 = document.querySelector('.hero h1'), lede = document.querySelector('.hero .lede'), bar = document.querySelector('.hero .bottombar');
+    show([h1, lede, bar]);
+    if (hasGsap && !reduce) {
+      const chars = SplitText.create(h1, { type: 'words,chars' }).chars;
+      const words = lede ? SplitText.create(lede, { type: 'words' }).words : [];
+      gsap.timeline({ defaults: { ease: 'power2.out' } }).timeScale(TEXT_SPEED)
+        .from('.navbar, nav .navcta, .navmenu', { autoAlpha: 0, y: -14, duration: .7, stagger: .07, ease: 'power3.out' }, 0)
+        .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0)
+        .from('#orb', { autoAlpha: 0, duration: 2.4 }, 0)
+        .from(chars, { ...blurIn, duration: 1.1, stagger: .03 }, .3)
+        .from(words, { ...blurIn, duration: 1, stagger: .05 }, '-=.7')
+        .from(bar, { autoAlpha: 0, y: 16, duration: .8 }, '-=.6');
+    }
+
+    if (!hasGsap || reduce) return;
+    // ===== Scroll reveals: headlines letter by letter, paragraphs line by line, lists item by item
+    gsap.utils.toArray('[data-reveal]').forEach(el => {
+      const kind = el.dataset.reveal;
+      // inside a dark panel, wait until the panel has opened behind the text
+      const dark = el.closest('.dark'), early = dark && el.closest('.dark-head');
+      const st = early ? { trigger: dark, start: 'top 45%', once: true } : { trigger: el, start: 'top 85%', once: true };
+      if (kind === 'chars') {
+        const s = SplitText.create(el, { type: 'words,chars' });
+        gsap.from(s.chars, { ...blurIn, duration: 1.1, stagger: .03, ease: 'power2.out', scrollTrigger: st }).timeScale(TEXT_SPEED);
+      } else if (kind === 'lines') {
+        const s = SplitText.create(el, { type: 'lines' });
+        gsap.from(s.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out', scrollTrigger: st, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
+      } else if (kind === 'items') {
+        gsap.from(el.children, { ...blurIn, duration: .8, stagger: .12, ease: 'power2.out', clearProps: 'filter', scrollTrigger: st }).timeScale(TEXT_SPEED);
+      } else {
+        gsap.from(el, { ...blurIn, duration: .9, ease: 'power2.out', clearProps: 'filter', scrollTrigger: st });
+      }
+    });
+
+    // ===== Numbers count up as they come into view
+    gsap.utils.toArray('[data-count]').forEach(el => {
+      const end = parseFloat(el.dataset.count), suffix = el.dataset.suffix || '', o = { v: 0 };
+      el.textContent = '0' + suffix;
+      gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        onUpdate: () => { el.textContent = Math.round(o.v) + suffix; } });
+    });
+
+    // ===== Dark panel: opens from a vertical line in the centre as it scrolls in; hairlines draw in row by row
+    gsap.utils.toArray('.dark').forEach(sec => {
+      const bg = sec.querySelector('.dark-bg');
+      sec._open = 0;
+      gsap.fromTo(bg, { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut',
+        scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top 40%', scrub: 1, onUpdate: s => { sec._open = s.progress; } } });
+      sec.querySelectorAll('.row').forEach(r => gsap.fromTo(r, { '--line': 0 }, { '--line': 1, duration: 1.4, ease: 'power3.inOut',
+        scrollTrigger: { trigger: r, start: 'top 88%', once: true } }));
+    });
+
+    // ===== White sheet rising over the dark: its top edge bows while it travels and flattens as it reaches the top
+    const sheets = gsap.utils.toArray('.rise');
+    const bowSheets = () => sheets.forEach(el => {
+      if (innerWidth < 768) { el.style.clipPath = ''; return; }   // phones: a straight edge, as on the home page
+      const r = el.getBoundingClientRect(), H = innerHeight;
+      const h = Math.min(Math.max(1 - r.top / H, 0), 1);
+      const bow = Math.sin(Math.PI * h) * Math.min(H * .12, 120);
+      if (bow < .5 || r.top > H || r.bottom < 0) { el.style.clipPath = ''; return; }
+      const W = el.clientWidth, Ht = el.clientHeight;
+      el.style.clipPath = `path('M0 ${bow.toFixed(1)} Q ${W / 2} ${(-bow).toFixed(1)} ${W} ${bow.toFixed(1)} L ${W} ${Ht} L 0 ${Ht} Z')`;
+    });
+    gsap.ticker.add(bowSheets);
+  });
+
+  // ===== Header: compact past the hero (wordmark fades, links fold into the menu button); dark menu lines over white
+  (() => {
+    const nav = document.querySelector('nav.topbar'), space = document.querySelector('.nav-space');
+    if (!nav) return;
+    const size = () => { if (space) space.style.height = nav.offsetHeight + 'px'; };
+    size(); new ResizeObserver(size).observe(nav);
+    const lights = [...document.querySelectorAll('.light, .rise, .enq')], darks = [...document.querySelectorAll('.dark')];
+    const under = (el, y) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
+    const tone = () => {
+      const sy = lenis ? lenis.scroll : scrollY;
+      nav.classList.toggle('is-compact', sy > innerHeight * .45);
+      const y = nav.getBoundingClientRect().height / 2;
+      const d = darks.find(el => under(el, y));
+      const light = d ? (d._open ?? 1) < .5 : lights.some(el => under(el, y));
+      nav.classList.toggle('on-light', light);
+    };
+    if (window.gsap) gsap.ticker.add(tone); else { addEventListener('scroll', tone, { passive: true }); }
+    tone();
+  })();
+
+  // ===== Phones and tablets (and the compact header): the full-screen menu
+  (() => {
+    const btn = document.querySelector('.navmenu'), menu = document.getElementById('mnav');
+    if (!btn || !menu) return;
+    const close = menu.querySelector('.mnav-close'), logoSlot = menu.querySelector('.mnav-logo');
+    const place = () => {
+      const r = btn.getBoundingClientRect(); menu.style.setProperty('--mt', r.top + 'px');
+      const copy = document.querySelector('nav.topbar .home').cloneNode(true);
+      const wm = copy.querySelector('#wordmark'); if (wm) wm.classList.add('wm');
+      copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      logoSlot.replaceChildren(copy); logoSlot.style.transform = '';
+      const o = document.querySelector('nav.topbar .navlogo').getBoundingClientRect(), c = copy.querySelector('.navlogo').getBoundingClientRect();
+      logoSlot.style.transform = `translate(${o.left - c.left}px, ${o.top - c.top}px)`;
+    };
+    const set = on => {
+      if (on) place();
+      menu.classList.toggle('open', on); menu.inert = !on; menu.setAttribute('aria-hidden', String(!on));
+      btn.setAttribute('aria-expanded', String(on));
+      if (lenis) on ? lenis.stop() : lenis.start();
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+      on ? close.focus() : btn.focus({ preventScroll: true });
+    };
+    btn.addEventListener('click', () => set(true));
+    close.addEventListener('click', () => set(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) set(false); });
+    menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); menu.inert = true; menu.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false'); if (lenis) lenis.start(); document.documentElement.style.overflow = ''; } });
+  })();
+
+  // ===== Questions: one opens at a time; the answers stay in the page for search engines and screen readers
+  document.querySelectorAll('.faq').forEach(list => {
+    list.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const li = b.closest('li'), open = !li.classList.contains('open');
+      list.querySelectorAll('li.open').forEach(o => { if (o !== li) { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); } });
+      li.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
+      setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 520);
+    });
+  });
+
+  // ===== Local times for each place (About)
+  const clocks = [...document.querySelectorAll('[data-tz]')];
+  if (clocks.length) {
+    const fmt = {};
+    const tick = () => clocks.forEach(el => {
+      const tz = el.dataset.tz;
+      fmt[tz] = fmt[tz] || new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false });
+      el.textContent = fmt[tz].format(new Date());
+      el.setAttribute('datetime', new Date().toISOString());
+    });
+    tick(); setInterval(tick, 15000);
+  }
+
+  const y = document.getElementById('foot-year'); if (y) y.textContent = new Date().getFullYear();
+})();
