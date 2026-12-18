@@ -432,16 +432,16 @@
   nav.topbar #wordmark{transition:opacity 450ms ease}
   nav.topbar.is-compact #wordmark{opacity:0}
   @media (min-width:981px){
-    nav.topbar .navbar,nav.topbar .navcta{clip-path:inset(-1rem -1rem -1rem -1rem);transition:clip-path 600ms var(--ease-in-out)}
+    /* a plain fade: the links and Start a project fade out, the menu icon fades in (and the reverse back at the hero) */
     nav.topbar .navbar > a,nav.topbar .navcta > *{transition:opacity 400ms ease}
-    nav.topbar.is-compact .navbar,nav.topbar.is-compact .navcta{clip-path:inset(-1rem -1rem -1rem 100%);pointer-events:none}
-    nav.topbar.is-compact .navbar > a,nav.topbar.is-compact .navcta > *{opacity:0}
+    nav.topbar .navcta::before{transition:clip-path 320ms var(--ease-in-out),opacity 400ms ease}   /* keeps its hover fill */
+    nav.topbar.is-compact .navbar,nav.topbar.is-compact .navcta{pointer-events:none}
+    nav.topbar.is-compact .navbar > a,nav.topbar.is-compact .navcta > *,nav.topbar.is-compact .navcta::before{opacity:0}
     nav.topbar .navcta,nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1}   /* same cell: the button folds away, the menu icon draws in */
     nav.topbar .navmenu{justify-self:end;pointer-events:none}
-    nav.topbar .navmenu span{scale:0 1;transform-origin:right center}
+    nav.topbar .navmenu span{opacity:0;transition:opacity 400ms ease,background-color 300ms ease}
     nav.topbar.is-compact .navmenu{pointer-events:auto}
-    nav.topbar.is-compact .navmenu span{scale:1 1;transition-delay:250ms}
-    nav.topbar.is-compact .navmenu span:last-child{transition-delay:320ms}
+    nav.topbar.is-compact .navmenu span{opacity:1}
   }
   /* over the white sections the menu lines turn dark so they stay visible */
   nav.topbar.on-light .navmenu span{background:#16181B}
