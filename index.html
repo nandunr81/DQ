@@ -271,7 +271,9 @@
   /* the line: a dark grey track (::before) that fills with coral as you scroll (::after) */
   .proc-flow::before,.proc-flow::after{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}
   .proc-flow::before{background:#2A2E33}
-  .proc-flow::before,.proc-flow::after{bottom:0}
+  .proc-flow::before,.proc-flow::after{bottom:0;top:var(--lt,0);   /* the line starts below the heading (--lt is set by the script) */
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4rem);mask-image:linear-gradient(to bottom,transparent 0,#000 4rem)}   /* and fades in */
+  .proc-lead{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 4rem),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 4rem),transparent 100%)}   /* the line from above fades out before the heading */
   /* the coral fill is revealed by clipping (so the colour stays fixed to the line), and its last stretch turns from coral to white,
      so the end of the line is white where it meets the white enquiry screen */
   .proc-flow::after{clip-path:inset(0 0 calc((1 - var(--draw,1)) * 100%) 0);
@@ -281,8 +283,7 @@
 
   /* heading: the line fades out behind it */
   .proc-head{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding:4rem 1.25rem}
-  .proc-head::before{content:"";position:absolute;inset:-4rem -2rem;z-index:-1;pointer-events:none;
-    background:radial-gradient(closest-side,#0B0B0B 62%,rgba(11,11,11,0))}
+  .proc-head::before{display:none}   /* no dark backdrop behind the heading (it blanked out the particles); the line breaks around the heading instead */
   .proc-head h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;text-transform:none}
   .proc-head p{margin:0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;color:var(--c-lede);max-width:34em}
 
@@ -1462,10 +1463,9 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
     sec.style.setProperty('--lead', Math.max(0, h) + 'px');
   };
   sizeLead(); ScrollTrigger.addEventListener('refreshInit', sizeLead);
-  // phones: the line starts just below the heading's second line
-  const phoneP = () => innerWidth < 768;
+  // the line starts just below the heading (on every screen; the heading has no backdrop, so the line must not run behind it)
   const head = sec.querySelector('.proc-head');
-  const lineTop = () => phoneP() ? head.offsetTop + head.offsetHeight : 0;
+  const lineTop = () => head.offsetTop + head.offsetHeight;
   const setLt = () => flow.style.setProperty('--lt', lineTop() + 'px');
   setLt(); ScrollTrigger.addEventListener('refreshInit', setLt);
 
