@@ -425,7 +425,7 @@
   /* phones: tighter hero (headline to intro 24px) and 16px intro text in every section */
   @media (max-width:767px){
     .herorow{row-gap:1.5rem}
-    .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1.0625rem;line-height:1.5rem}   /* every intro line and the process descriptions: 17px on a 24px line on phones */
+    .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1.125rem;line-height:1.75rem}   /* every intro line and the process descriptions: 18/28 on phones, the same as desktop */
     .bottombar{font-size:0.6rem}   /* bottom bar tags: 9.6px on phones */
     /* phones: the scroll arrow sits in the bottom-right corner of the hero, beside the service tags, at about 70% size */
     .bottombar{grid-template-columns:1fr auto;align-items:end}
@@ -460,6 +460,8 @@
     .svc2-list .roll{line-height:1.75rem;height:1.75rem}
     :root{--fade:26vh;--overlap:18vh}   /* shorter hero-to-services blend: still a soft fade, much less empty space */
   }
+  /* very small phones (narrower than 375px): intro text steps down to 17px so the hero headline keeps room under the nav */
+  @media (max-width:374px){.lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1.0625rem;line-height:1.5rem}}
 </style>
 </head>
 <body>
