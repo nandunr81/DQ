@@ -464,9 +464,16 @@
   /* very small phones (narrower than 375px): intro text steps down to 17px so the hero headline keeps room under the nav */
   @media (max-width:374px){.lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1.0625rem;line-height:1.5rem}}
   /* ===== Footer: one quiet line at the foot of the contact screen, in the same small mono caps as the hero's bottom bar */
-  .site-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:1rem;padding-block:1.5rem;
+  .site-foot{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding-block:1.5rem;
     font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;line-height:1rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#6E757B}
-  @media (max-width:767px){.site-foot{padding-block:1.25rem}}
+  .foot-place{justify-self:end}
+  .foot-links{display:flex;gap:2rem}   /* the page links, centred (no Start a project here) */
+  .foot-links a{color:inherit;text-decoration:none;transition:color 200ms ease;display:inline-flex;align-items:center;min-height:2.75rem}
+  @media (hover:hover) and (pointer:fine){.foot-links a:hover{color:#16181B}}
+  .foot-links a:focus-visible{outline:2px solid #16181B;outline-offset:4px}
+  /* phones: links on their own centred row, copyright and place below */
+  @media (max-width:767px){.site-foot{padding-block:1rem 1.25rem;grid-template-columns:1fr 1fr;row-gap:.25rem}
+    .foot-links{grid-column:1 / -1;grid-row:1;justify-self:center;gap:1.5rem}}
   .enq-sub,.proc-head p{text-wrap:balance}   /* centred intro lines break evenly (no single word left on the last line) */
   @media (min-width:1000px){.proc-txt{max-width:24rem}}   /* desktop and larger: process step text about 30% narrower (was 34rem) */
 </style>
@@ -731,8 +738,9 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     </div>
   </div>
   <footer class="wrap site-foot">
-    <span>&copy; <span id="foot-year">2026</span> Digi Quarters</span>
-    <span>Colombo, Sri Lanka</span>
+    <span class="foot-copy">&copy; <span id="foot-year">2026</span> Digi Quarters</span>
+    <nav class="foot-links" aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#">About</a></nav>
+    <span class="foot-place">Colombo, Sri Lanka</span>
   </footer>
 </section>
 <script>document.getElementById('foot-year').textContent = new Date().getFullYear();</script>
