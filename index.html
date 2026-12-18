@@ -428,6 +428,9 @@
     .lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1rem;line-height:1.5rem}   /* every intro line and the process descriptions: 16px on phones */
     .bottombar{font-size:0.6rem}   /* bottom bar tags: 9.6px on phones */
     .bottombar .scrollcue{display:none}   /* no scroll arrow on phones */
+    /* hero: sized to the visible screen (svh, which leaves out the browser's address bar and toolbar), so the headline, intro
+       and bottom bar all sit at the bottom of the first screen, readable without scrolling */
+    .hero{min-height:calc(100svh + var(--fade))}
     .svc2-lead{margin-top:1.5rem}   /* services headline to intro: 24px, same as the hero */
     /* process on phones: no lead line under the statement; the heading sits closer to the statement, left-aligned with it;
        the line starts just below the heading's second line (--lt is set by the script) */
