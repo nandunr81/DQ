@@ -350,3 +350,7 @@
   @media (max-width:767px){h1{font-size:2.25rem;line-height:2.5rem}}
   @media (min-width:768px) and (max-width:999px){h1{font-size:2.25rem;line-height:2.5rem}}
   @media (max-width:374px){.lede,.lead{font-size:1.0625rem;line-height:1.5rem}}
+  /* ways to work with us: what each model means in practice */
+  .cols .attrs{list-style:none;margin:.5rem 0 0;padding:0;display:grid;row-gap:.5rem}
+  .cols .attrs li{position:relative;padding:0 0 0 1.25rem;border:0;font-size:1rem;line-height:1.5rem;color:var(--c-lede)}
+  .cols .attrs li::before{content:"";position:absolute;left:0;top:.6875rem;width:.5rem;height:1px;background:var(--coral)}
