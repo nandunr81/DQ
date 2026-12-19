@@ -109,10 +109,24 @@
     gsap.utils.toArray('.dark').forEach(sec => {
       const bg = sec.querySelector('.dark-bg');
       sec._open = 0;
-      gsap.fromTo(bg, { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut',
+      gsap.fromTo([bg, sec.querySelector('.dark-in')].filter(Boolean), { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut',
         scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top 40%', scrub: 1, onUpdate: s => { sec._open = s.progress; } } });
       sec.querySelectorAll('.row').forEach(r => gsap.fromTo(r, { '--line': 0 }, { '--line': 1, duration: 1.4, ease: 'power3.inOut',
         scrollTrigger: { trigger: r, start: 'top 88%', once: true } }));
+    });
+
+    // ===== Services: the gradient image drifts inside its frame as you scroll
+    gsap.utils.toArray('.idx-img span').forEach(img => gsap.fromTo(img, { yPercent: -6, scale: 1.08 }, { yPercent: 6, scale: 1, ease: 'none',
+      scrollTrigger: { trigger: img.closest('.dark'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    // cards travel at slightly different speeds, so the staggered row settles as it passes
+    if (innerWidth >= 1000) gsap.utils.toArray('.card[data-speed]').forEach(c => gsap.fromTo(c, { y: 0 }, { y: () => parseFloat(c.dataset.speed) * 10, ease: 'none',
+      scrollTrigger: { trigger: c.parentElement, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }));
+    // circles float gently and drift apart at different rates
+    if (innerWidth >= 1000) gsap.utils.toArray('.bubble').forEach(b => {
+      const d = parseFloat(b.dataset.drift) || 1;
+      gsap.fromTo(b, { y: d * 18 }, { y: -d * 18, ease: 'none', scrollTrigger: { trigger: b.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.to(b, { x: (d % 2 ? 1 : -1) * 6, duration: 3 + d, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.from(b, { scale: .6, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.6)', delay: d * .08, scrollTrigger: { trigger: b.parentElement, start: 'top 80%', once: true } });
     });
 
     // ===== White sheet rising over the dark: its top edge bows while it travels and flattens as it reaches the top

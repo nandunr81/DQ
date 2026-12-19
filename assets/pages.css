@@ -354,3 +354,75 @@
   .cols .attrs{list-style:none;margin:.5rem 0 0;padding:0;display:grid;row-gap:.5rem}
   .cols .attrs li{position:relative;padding:0 0 0 1.25rem;border:0;font-size:1rem;line-height:1.5rem;color:var(--c-lede)}
   .cols .attrs li::before{content:"";position:absolute;left:0;top:.6875rem;width:.5rem;height:1px;background:var(--coral)}
+
+  /* =====================================================================================
+     Services · editorial layout (after makemepulse "What we do")
+     ===================================================================================== */
+  /* --- Index: a brand-gradient image bleeds off the left edge, the headline crosses its edge,
+         and the services sit on the right as label + plain list --- */
+  .idx-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(3rem,7vw,8rem);align-items:start}
+  .idx-side{position:sticky;top:8rem;display:grid;row-gap:clamp(2.5rem,6vh,4rem)}
+  .idx-media{position:relative;margin-left:calc(-3.6rem - max(0px, (100vw - 96.25rem) / 2));aspect-ratio:5/4;overflow:visible}
+  .idx-img{position:absolute;inset:0;overflow:hidden;background:#1a1a1a}
+  .idx-img span{position:absolute;inset:-12%;background:url(../img/silk-gradient.jpg) 50% 50%/cover no-repeat;will-change:transform}
+  .idx-media h2{position:absolute;left:58%;top:50%;transform:translateY(-50%);margin:0;white-space:nowrap;color:#fff;z-index:1}
+  .bigline{display:inline-flex;align-items:center;gap:1rem;color:#F4F5F3;text-decoration:none;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;width:max-content}
+  .bigline .roll{height:1.08em;line-height:1.08}
+  .bigline svg{width:.6em;height:.6em;transition:transform 480ms var(--ease-in-out)}
+  @media (hover:hover) and (pointer:fine){.bigline:hover svg{transform:translateX(.25em)}}
+  .idx-list{list-style:none;margin:0;padding:0;display:grid;row-gap:clamp(4rem,9vh,6rem)}
+  .idx-item{display:grid;grid-template-columns:minmax(9rem,13rem) minmax(0,1fr);column-gap:2rem;row-gap:1rem;scroll-margin-top:8rem}
+  .idx-item h3{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.75rem;line-height:1.5rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+  .idx-item .lead{color:var(--c-lede);max-width:34rem}
+  .idx-item ul{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;row-gap:.25rem}
+  .idx-item li{font-size:1rem;line-height:1.5rem;color:#F4F5F3}
+  @media (max-height:760px){.idx-side{position:static}}
+  @media (max-width:999px){
+    .idx-grid{grid-template-columns:1fr;row-gap:4rem}
+    .idx-side{position:static}
+    .idx-media{margin-right:calc(-3.6rem);aspect-ratio:4/3}
+    .idx-media h2{left:3.6rem;top:auto;bottom:2rem;transform:none;white-space:normal}
+  }
+  @media (max-width:767px){
+    .idx-media{margin-left:-1.25rem;margin-right:-1.25rem}
+    .idx-media h2{left:1.25rem;bottom:1.5rem}
+    .idx-item{grid-template-columns:1fr;row-gap:.75rem}
+  }
+
+  /* --- Ways to work with us: a pale sheet; headline set right with a short underlined line beside it; tall cards --- */
+  .ways{background:#F2F2F0}
+  .ways-head{display:flex;justify-content:flex-end;align-items:baseline;gap:clamp(1.5rem,3vw,2.5rem);flex-wrap:wrap}
+  .ways-head p{margin:0;font-size:.875rem;line-height:1.25rem;color:#16181B;padding-bottom:.25rem;border-bottom:1px solid #16181B}
+  .cards{list-style:none;margin:clamp(4rem,10vh,6rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1.5rem,4vw,4.5rem);align-items:start}
+  .card{position:relative;background:#fff;min-height:28rem;padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:3rem;will-change:transform;
+    transition:box-shadow 480ms var(--ease-in-out)}
+  .card:nth-child(2){margin-top:5rem}.card:nth-child(3){margin-top:10rem}
+  .card h3{margin:0;font-weight:400;font-size:2rem;line-height:2.5rem;letter-spacing:-0.015em;color:#16181B}
+  .card-n{display:block;margin-bottom:1rem;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.75rem;line-height:1rem;font-weight:500;letter-spacing:.04em;color:#7D858C}
+  .card p{margin:0 0 1.25rem;font-size:1rem;line-height:1.5rem;color:#4A5056;max-width:20rem}
+  .card .attrs{list-style:none;margin:0;padding:0;display:grid;row-gap:.375rem}
+  .card .attrs li{position:relative;padding-left:1.25rem;font-size:.875rem;line-height:1.25rem;color:#16181B}
+  .card .attrs li::before{content:"";position:absolute;left:0;top:.625rem;width:.5rem;height:1px;background:var(--coral)}
+  .card-go{position:absolute;right:2.5rem;bottom:2.5rem;width:1.5rem;height:1.5rem;color:#16181B;transition:transform 480ms var(--ease-in-out)}
+  .card a.cover{position:absolute;inset:0;z-index:1}
+  .card a.cover:focus-visible{outline:2px solid #16181B;outline-offset:4px}
+  @media (hover:hover) and (pointer:fine){.card:hover{box-shadow:0 2rem 4rem -2rem rgba(22,24,27,.18)}.card:hover .card-go{transform:translateX(.375rem)}}
+  @media (max-width:999px){.cards{grid-template-columns:1fr;row-gap:1.5rem}.card:nth-child(n){margin-top:0}.card{min-height:20rem}.ways-head{justify-content:flex-start}}
+
+  /* --- Every project includes: soft circles that drift at different speeds --- */
+  .incl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(2rem,5vw,6rem);align-items:center}
+  .incl-copy{display:grid;row-gap:1.5rem;max-width:30rem}
+  .bubbles{list-style:none;margin:0;padding:0;position:relative;aspect-ratio:1/0.92}
+  .bubble{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;border-radius:50%;background:#F2F2F0;display:grid;place-items:center;text-align:center;padding:1rem;
+    font-size:.9375rem;line-height:1.25rem;color:#16181B;will-change:transform}
+  .bubble.sm{font-size:.8125rem;line-height:1.125rem}
+  .bubble.dot{background:#F2F2F0;font-size:0}
+  .bubble b{position:absolute;top:8%;right:8%;min-width:1.75rem;height:1.75rem;padding:0 .4rem;border-radius:999px;background:#16181B;color:#fff;font-weight:500;font-size:.6875rem;line-height:1.75rem;
+    font-family:'JetBrains Mono',ui-monospace,monospace}
+  @media (max-width:999px){
+    .incl-grid{grid-template-columns:1fr;row-gap:3rem}
+    .bubbles{aspect-ratio:auto;display:flex;flex-wrap:wrap;gap:.5rem}
+    .bubble{position:static;width:auto;aspect-ratio:auto;border-radius:999px;padding:.75rem 1.125rem;font-size:.9375rem}
+    .bubble.dot{display:none}.bubble b{display:none}
+  }
+  .js .dark-in{clip-path:inset(0% 50% 0% 50%)}   /* content that bleeds past the page margin opens with the panel */
