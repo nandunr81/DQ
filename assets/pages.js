@@ -249,37 +249,53 @@
     set(); setInterval(set, 1000);
   }
 
-  // ===== About panel: the logomark as a fine halftone; dots swell softly near the pointer and settle back
+  // ===== About panel: the logomark as a fine halftone with real depth. The dots sit on a gently domed surface
+  // (each with a little depth of its own); the mark tilts towards the cursor in perspective, so near and far dots
+  // shift by different amounts (parallax), grow or shrink with distance, and swell softly right under the pointer.
   const htPanel = document.querySelector('.ahero-panel'), ht = htPanel && htPanel.querySelector('canvas.halftone');
   if (ht) {
     const MW = 213.93, MH = 197.16, MARK = new Path2D(ht.dataset.mark), GAP = 6, R = 1.15, dpr = Math.min(devicePixelRatio || 1, 2);
     const ctx = ht.getContext('2d');
-    let W = 0, H = 0, dots = [], px = 0, py = 0, tx = 0, ty = 0, push = 0, pushT = 0, visible = true, still = 0;
+    let W = 0, H = 0, cx = 0, cy = 0, F = 900, dots = new Float32Array(0), visible = true;
+    let ax = 0, ay = 0, ux = 0, uy = 0, push = 0, pushT = 0, mx = -1e4, my = -1e4; const t0 = performance.now();
     const size = () => {
-      W = htPanel.clientWidth; H = htPanel.clientHeight; ht.width = W * dpr; ht.height = H * dpr;
-      const k = Math.min(W, H) * .5 / MW, ox = (W - MW * k) / 2, oy = (H - MH * k) / 2;
+      W = htPanel.clientWidth; H = htPanel.clientHeight; ht.width = W * dpr; ht.height = H * dpr; cx = W / 2; cy = H / 2;
+      const k = Math.min(W, H) * .5 / MW, ox = (W - MW * k) / 2, oy = (H - MH * k) / 2, rad = MW * k * .62;
+      F = Math.max(W, H) * 1.1;
       const m = document.createElement('canvas'); m.width = Math.ceil(W); m.height = Math.ceil(H);
       const g = m.getContext('2d'), p = new Path2D(); p.addPath(MARK, new DOMMatrix([k, 0, 0, k, ox, oy])); g.fillStyle = '#fff'; g.fill(p);
-      const a = g.getImageData(0, 0, m.width, m.height).data; dots = [];
-      for (let y = GAP / 2; y < H; y += GAP) for (let x = GAP / 2; x < W; x += GAP) if (a[((y | 0) * m.width + (x | 0)) * 4 + 3] > 127) dots.push(x, y);
-      tx = px = W / 2; ty = py = H / 2; still = 0;
+      const a = g.getImageData(0, 0, m.width, m.height).data, out = [];
+      for (let y = GAP / 2; y < H; y += GAP) for (let x = GAP / 2; x < W; x += GAP) if (a[((y | 0) * m.width + (x | 0)) * 4 + 3] > 127) {
+        const lx = x - cx, ly = y - cy, d2 = (lx * lx + ly * ly) / (rad * rad);
+        out.push(lx, ly, 110 * Math.max(0, 1 - d2) - 30);   // a smooth dome: the grid stays orderly, depth comes from the curve
+      }
+      dots = new Float32Array(out);
     };
     size(); new ResizeObserver(size).observe(htPanel);
-    htPanel.addEventListener('pointermove', e => { const r = htPanel.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; pushT = 1; });
-    htPanel.addEventListener('pointerleave', () => { pushT = 0; });
+    htPanel.addEventListener('pointermove', e => { const r = htPanel.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top; ax = (mx / W) * 2 - 1; ay = (my / H) * 2 - 1; pushT = 1; });
+    htPanel.addEventListener('pointerleave', () => { ax = 0; ay = 0; pushT = 0; });
     new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(htPanel);
     const draw = () => {
       if (!visible) return;
-      if (!reduce) { px += (tx - px) * .12; py += (ty - py) * .12; push += (pushT - push) * .08; }
-      if (push < .002 && pushT === 0 && still++ > 2) return;   // nothing moving: skip redraws
-      if (push >= .002 || pushT) still = 0;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath();
-      for (let i = 0; i < dots.length; i += 2) {
-        const x = dots[i], y = dots[i + 1], dx = x - px, dy = y - py;
-        const r = R * (1 + 1.2 * Math.exp(-(dx * dx + dy * dy) / 5600) * push);
-        ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
+      const t = (performance.now() - t0) / 1000;
+      if (!reduce) { ux += (ax - ux) * .06; uy += (ay - uy) * .06; push += (pushT - push) * .08; }
+      const ry = ux * .45 + (reduce ? 0 : Math.sin(t * .4) * .05), rx = -uy * .36 + (reduce ? 0 : Math.cos(t * .33) * .04);
+      const sy = Math.sin(ry), cyR = Math.cos(ry), sx = Math.sin(rx), cxR = Math.cos(rx);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      // draw far dots first, in a few alpha bands, so nearer dots read brighter
+      const bands = [[], [], []];
+      for (let i = 0; i < dots.length; i += 3) {
+        const x0 = dots[i], y0 = dots[i + 1], z0 = dots[i + 2];
+        const x1 = x0 * cyR + z0 * sy, z1 = -x0 * sy + z0 * cyR;
+        const y2 = y0 * cxR - z1 * sx, z2 = y0 * sx + z1 * cxR;
+        const s = F / (F - z2), X = cx + x1 * s, Y = cy + y2 * s;
+        const dx = X - mx, dy = Y - my;
+        const r = R * s * (1 + 1.1 * Math.exp(-(dx * dx + dy * dy) / 5600) * push);
+        bands[z2 > 45 ? 2 : z2 > 0 ? 1 : 0].push(X, Y, r);
       }
-      ctx.fill();
+      [.55, .78, .96].forEach((al, b) => { const L = bands[b]; ctx.fillStyle = `rgba(255,255,255,${al})`; ctx.beginPath();
+        for (let i = 0; i < L.length; i += 3) { ctx.moveTo(L[i] + L[i + 2], L[i + 1]); ctx.arc(L[i], L[i + 1], L[i + 2], 0, 6.2832); } ctx.fill(); });
     };
     if (window.gsap) gsap.ticker.add(draw); else { const loop = () => { draw(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   }
