@@ -116,6 +116,23 @@
         scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 45%', scrub: true } });
     });
 
+    // ===== About v2: depth while scrolling. Layers move at different speeds: the headline drifts up and fades,
+    // the gradient lags behind the page and slowly zooms, the halftone mark sinks back (smaller, lower, softer),
+    // and the principles grid moves in two columns at different rates.
+    const band = document.querySelector('.vband');
+    if (band) {
+      gsap.to('.vhero h1', { yPercent: -60, autoAlpha: .15, ease: 'none', scrollTrigger: { trigger: '.vhero', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.fromTo(band, { '--py': '-12vh', '--ps': 1.18 }, { '--py': '14vh', '--ps': 1.02, ease: 'none',
+        scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
+      const mk = band.querySelector('canvas.halftone');
+      if (mk) gsap.fromTo(mk, { yPercent: -10, scale: 1.08 }, { yPercent: 18, scale: .82, autoAlpha: .55, ease: 'none',
+        scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
+      if (innerWidth >= 1000) gsap.utils.toArray('.vgrid li').forEach((li, i) => gsap.fromTo(li, { y: i % 2 ? 90 : 30 }, { y: i % 2 ? -50 : -10, ease: 'none',
+        scrollTrigger: { trigger: li.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+      gsap.utils.toArray('.vnums .stat-n').forEach((n, i) => gsap.fromTo(n, { y: 40 + i * 18 }, { y: -20 - i * 10, ease: 'none',
+        scrollTrigger: { trigger: n.closest('.vnums'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    }
+
     // ===== Numbers count up as they come into view
     gsap.utils.toArray('[data-count]').forEach(el => {
       const end = parseFloat(el.dataset.count), suffix = el.dataset.suffix || '', o = { v: 0 };

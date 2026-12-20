@@ -625,3 +625,7 @@
   .vband{height:100svh}
   .vband::after{height:46svh;background:linear-gradient(#EDEDED 0%,rgba(237,237,237,.9) 14%,rgba(237,237,237,.66) 34%,rgba(237,237,237,.36) 58%,rgba(237,237,237,.12) 82%,rgba(237,237,237,0) 100%)}
   @media (max-width:767px){.vband{height:80svh}}
+  /* v2 scroll depth: the gradient moves slower than the page (parallax); the mark recedes */
+  .vband{--py:0px;--ps:1}
+  .vband::before{transform:translate3d(0,var(--py),0) scale(var(--ps)) scaleY(-1);will-change:transform}
+  .vband canvas.halftone{will-change:transform}
