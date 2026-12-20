@@ -505,3 +505,6 @@
   .hero-light .herotitle{flex:none}
   nav.topbar.on-light:not(.is-compact) .navcta>span:first-child{color:#16181B;mix-blend-mode:normal;transition:color 300ms ease}
   @media (hover:hover) and (pointer:fine){nav.topbar.on-light:not(.is-compact) .navcta:hover>span:first-child{color:#fff}}
+  .hero-light .lede{flex:none}
+  .hero-light .herorow{margin-block:auto}
+  .hero-light .bottombar{margin-top:0}
