@@ -73,7 +73,9 @@
         .from('.navbar, nav .navcta, .navmenu', { autoAlpha: 0, y: -14, duration: .7, stagger: .07, ease: 'power3.out' }, 0)
         .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0);
       if (document.getElementById('orb')) tl.from('#orb', { autoAlpha: 0, duration: 2.4 }, 0);
-      tl.from(chars, { ...blurIn, duration: 1.1, stagger: .035 }, .3);
+      // About: the headline resolves word by word too, so the whole hero reads in one rhythm
+      if (heroPs.length) tl.from(h1Split.words, { ...blurIn, duration: 1.1, stagger: .08 }, .3);
+      else tl.from(chars, { ...blurIn, duration: 1.1, stagger: .035 }, .3);
       // hero paragraphs (About): word by word, like the home page intro line, flowing top to bottom
       heroPs.forEach((p, i) => tl.from(SplitText.create(p, { type: 'words' }).words, { ...blurIn, duration: 1, stagger: .03 }, i ? '-=.75' : '-=.7'));
       if (words.length) tl.from(words, { ...blurIn, duration: 1, stagger: .05 }, '-=.7');
