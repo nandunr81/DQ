@@ -74,7 +74,7 @@
         .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0);
       if (document.getElementById('orb')) tl.from('#orb', { autoAlpha: 0, duration: 2.4 }, 0);
       // About: the headline resolves word by word too, so the whole hero reads in one rhythm
-      if (heroPs.length) tl.from(h1Split.words, { ...blurIn, duration: 1.1, stagger: .08 }, .3);
+      if (heroPs.length || document.body.classList.contains('v2')) tl.from(h1Split.words, { ...blurIn, duration: 1.1, stagger: .08 }, .3);
       else tl.from(chars, { ...blurIn, duration: 1.1, stagger: .035 }, .3);
       // hero paragraphs (About): word by word, like the home page intro line, flowing top to bottom
       // the intro paragraphs then resolve sentence by sentence, top to bottom
@@ -107,6 +107,13 @@
       } else {
         gsap.from(el, { ...blurIn, duration: .9, ease: 'power2.out', clearProps: 'filter', scrollTrigger: st });
       }
+    });
+
+    // ===== Large statements brighten word by word as they scroll through the view (About v2)
+    gsap.utils.toArray('[data-fill]').forEach(el => {
+      const words = SplitText.create(el, { type: 'words', wordsClass: 'word' }).words;
+      gsap.to(words, { color: '#F4F5F3', stagger: .1, ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 45%', scrub: true } });
     });
 
     // ===== Numbers count up as they come into view
@@ -250,7 +257,7 @@
   }
 
   // ===== About panel: the logomark as a fine halftone; dots swell softly near the pointer and settle back
-  const htPanel = document.querySelector('.ahero-panel'), ht = htPanel && htPanel.querySelector('canvas.halftone');
+  const htPanel = document.querySelector('.ahero-panel, .vband'), ht = htPanel && htPanel.querySelector('canvas.halftone');
   if (ht) {
     const MW = 213.93, MH = 197.16, MARK = new Path2D(ht.dataset.mark), GAP = 6, R = 1.15, dpr = Math.min(devicePixelRatio || 1, 2);
     const ctx = ht.getContext('2d');

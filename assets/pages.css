@@ -564,3 +564,59 @@
 
   /* About panel: the logomark as a fine halftone of white dots */
   canvas.halftone{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+  /* =====================================================================================
+     About v2 (after Basili): quiet light hero, full-bleed band with the halftone mark, black body where the
+     story brightens as you scroll, offset principles grid, statement + clocks, big scrolling links
+     ===================================================================================== */
+  body.v2{background:#000}
+  .hero.vhero{background:#EDEDED;color:#16181B;min-height:72svh;padding-bottom:0;display:flex;flex-direction:column}
+  .hero.vhero::after{display:none}
+  .vhero .content{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:7rem 0 4rem}
+  .vhero h1{margin:0 auto;max-width:15em;color:#16181B;font-weight:500;letter-spacing:-0.02em;text-wrap:balance}
+  .vband{position:relative;height:88svh;min-height:32rem;overflow:hidden;background:#C8102E}
+  .vband::before{content:"";position:absolute;inset:-8%;background:url(../img/silk-gradient.jpg) 30% 60%/cover no-repeat;transform:scaleY(-1)}
+  .vband::after{content:"";position:absolute;left:0;right:0;top:0;height:16vh;background:linear-gradient(#EDEDED,rgba(237,237,237,0));pointer-events:none}   /* the hero fades into the band */
+  .vband canvas.halftone{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .vblack{background:#000;color:#F4F5F3;position:relative;z-index:1}
+  .vstory{padding-block:clamp(8rem,18vh,12rem) clamp(6rem,14vh,9rem)}
+  .vbig{margin:0;max-width:52rem;font-weight:400;font-size:2rem;line-height:1.3;letter-spacing:-0.012em;color:#F4F5F3;text-wrap:pretty}
+  .js .vbig[data-fill] .word{color:#3A3D40}
+  .vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2rem,4vw,4rem);padding-bottom:clamp(7rem,16vh,11rem)}
+  .vgrid h2{grid-column:1;margin:0;font-size:1.5rem;line-height:2rem;font-weight:600;color:#F4F5F3;position:sticky;top:8rem;align-self:start}
+  .vgrid ul{grid-column:2 / span 2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,4vw,4rem);row-gap:clamp(3.5rem,8vh,5rem)}
+  .vgrid li h3{margin:0 0 1rem;font-size:1.5rem;line-height:2rem;font-weight:600;color:#F4F5F3}
+  .vgrid li p{margin:0;font-size:1.125rem;line-height:1.75rem;color:#8A9096;max-width:28rem}
+  .vnums{border-top:1px solid #222;padding-block:clamp(5rem,12vh,8rem)}
+  .vnums .stat-n{color:#F4F5F3}
+  .vnums .stat-l{color:#8A9096}
+  .vwhere{border-top:1px solid #222;padding-block:clamp(7rem,16vh,11rem)}
+  .vwhere .vbig{margin-top:1.5rem}
+  .vwhere h2{margin:0;font-size:1.5rem;line-height:2rem;font-weight:600;color:#F4F5F3}
+  .vwhere .clocks{margin-top:clamp(4rem,10vh,6rem)}
+  .vwhere .clock .face{fill:#151515}
+  .vwhere .clock .tick{stroke:#3A3D40}.vwhere .clock .tick.q{stroke:#F4F5F3}
+  .vwhere .clock .hh,.vwhere .clock .mh{stroke:#F4F5F3}
+  .vwhere .clock-item.base .face{fill:#F4F5F3}
+  .vwhere .clock-item.base .tick{stroke:#B9BEC3}.vwhere .clock-item.base .tick.q{stroke:#16181B}
+  .vwhere .clock-item.base .hh,.vwhere .clock-item.base .mh{stroke:#16181B}
+  .vwhere .clock-city{color:#F4F5F3}
+  .vwhere .clock-meta .time{color:#8A9096}
+  .vwhere .tag{border-color:#3A3D40;color:#B9BEC3}
+  .vwhere .tag.studio{background:#F4F5F3;border-color:#F4F5F3;color:#16181B}
+  .vwhere .clocks-note{color:#6B7177}
+  /* big scrolling links */
+  .vmarq{border-top:1px solid #222;padding-block:clamp(4rem,10vh,6rem) 2rem;overflow:hidden}
+  .vmarq a{display:block;overflow:hidden;text-decoration:none;color:#F4F5F3;transition:color 420ms ease}
+  .vmarq a + a{color:#2A2D30}
+  @media (hover:hover) and (pointer:fine){.vmarq:hover a{color:#2A2D30}.vmarq a:hover{color:#F4F5F3}}
+  .vmarq a:focus-visible{outline:2px solid #F4F5F3;outline-offset:-2px}
+  .vtrack{display:flex;width:max-content;animation:vmarq 38s linear infinite}
+  .vmarq a + a .vtrack{animation-direction:reverse;animation-duration:44s}
+  .vtrack span{flex:none;padding-right:3.5rem;font-weight:500;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.25;letter-spacing:-0.02em;white-space:nowrap}
+  @keyframes vmarq{to{transform:translateX(-50%)}}
+  .vfoot{color:#8A9096;padding-block:2.5rem 3rem}
+  .vfoot .site-foot{position:static;color:#8A9096}
+  .vfoot .site-foot a{color:#B9BEC3}
+  @media (max-width:999px){.vgrid{grid-template-columns:1fr;row-gap:3rem}.vgrid h2{position:static}.vgrid ul{grid-column:1;grid-template-columns:1fr 1fr}.vbig{font-size:1.75rem}}
+  @media (max-width:767px){.vgrid ul{grid-template-columns:1fr}.vbig{font-size:1.5rem;line-height:1.35}.vband{height:70svh}}
