@@ -620,3 +620,8 @@
   .vfoot .site-foot a{color:#B9BEC3}
   @media (max-width:999px){.vgrid{grid-template-columns:1fr;row-gap:3rem}.vgrid h2{position:static}.vgrid ul{grid-column:1;grid-template-columns:1fr 1fr}.vbig{font-size:1.75rem}}
   @media (max-width:767px){.vgrid ul{grid-template-columns:1fr}.vbig{font-size:1.5rem;line-height:1.35}.vband{height:70svh}}
+  /* v2: the gradient fills more of the screen and blends into the hero over a longer, softer fade */
+  .hero.vhero{min-height:58svh}
+  .vband{height:100svh}
+  .vband::after{height:46svh;background:linear-gradient(#EDEDED 0%,rgba(237,237,237,.9) 14%,rgba(237,237,237,.66) 34%,rgba(237,237,237,.36) 58%,rgba(237,237,237,.12) 82%,rgba(237,237,237,0) 100%)}
+  @media (max-width:767px){.vband{height:80svh}}
