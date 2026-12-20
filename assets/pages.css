@@ -550,3 +550,12 @@
   .stats-row .stat-n{font-size:clamp(5rem,9vw,8.5rem)}
   @media (max-width:999px){.stats-row{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:3rem}}
   @media (max-width:479px){.stats-row .stat-n{font-size:3.75rem}}
+
+  /* logo hover over white: the mark turns black (it turns white over dark, as on the home page) */
+  nav.topbar.on-light #navmark > g > path{transition:fill 300ms ease}
+  nav.topbar.on-light .home:hover #navmark > g > path,nav.topbar.on-light .home:focus-visible #navmark > g > path{fill:#16181B}
+  /* About: "Start a project" hover over the panel — the pill fills white, the arrow circle turns black */
+  @media (hover:hover) and (pointer:fine){
+    body.about nav.topbar.on-light:not(.is-compact) .navcta:hover .cta-ic{background:#16181B;color:#fff}
+  }
+  body.about nav.topbar.on-light:not(.is-compact) .cta-ic{transition:background-color 300ms ease,color 300ms ease}
