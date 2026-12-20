@@ -129,7 +129,7 @@
       // no pinning: the band's contents lag behind the page, so the black section overtakes them
       gsap.fromTo(band, { '--py': '-10vh', '--ps': 1.16 }, { '--py': '42vh', '--ps': 1.02, ease: 'none',
         scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
-      const mk = band.querySelector('canvas.halftone');
+      const mk = band.querySelector('canvas.halftone, canvas.paperfold');
       if (mk) gsap.fromTo(mk, { yPercent: -8 }, { yPercent: 38, ease: 'none',
         scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
       if (innerWidth >= 1000) gsap.utils.toArray('.vgrid li').forEach((li, i) => gsap.fromTo(li, { y: i % 2 ? 90 : 30 }, { y: i % 2 ? -50 : -10, ease: 'none',
@@ -309,6 +309,69 @@
         ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
       }
       ctx.fill();
+    };
+    if (window.gsap) gsap.ticker.add(draw); else { const loop = () => { draw(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  }
+
+  // ===== About v3: the logomark as folded red paper. Three creases split the mark into facets; each facet takes
+  // a lighter or darker tone from the angle of the light, which follows the pointer. A soft shadow lifts the
+  // paper off the red surface, and a faint grain gives both a paper feel.
+  const pf = document.querySelector('canvas.paperfold');
+  if (pf) {
+    const panel = pf.parentElement, MW = 213.93, MH = 197.16, MARK = new Path2D(pf.dataset.mark), dpr = Math.min(devicePixelRatio || 1, 2);
+    const ctx = pf.getContext('2d');
+    // creases in the mark's own coordinates (each: a point and a direction)
+    const CREASES = [[[92, 0], [0.55, 1]], [[0, 118], [1, -0.32]], [[150, 0], [-0.42, 1]]];
+    let W = 0, H = 0, k = 1, ox = 0, oy = 0, grain = null, visible = true;
+    let lx = -.55, ly = -.75, tx = lx, ty = ly;
+    const size = () => {
+      W = panel.clientWidth; H = panel.clientHeight; pf.width = W * dpr; pf.height = H * dpr;
+      k = Math.min(W, H) * (parseFloat(pf.dataset.scale) || .62) / MW; ox = (W - MW * k) / 2; oy = (H - MH * k) / 2;
+      // paper grain, made once
+      const g = document.createElement('canvas'); g.width = g.height = 160; const gc = g.getContext('2d'), im = gc.createImageData(160, 160);
+      for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (Math.random() - .5) * 60; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 14; }
+      gc.putImageData(im, 0, 0); grain = ctx.createPattern(g, 'repeat');
+    };
+    size(); new ResizeObserver(size).observe(panel);
+    panel.addEventListener('pointermove', e => { const r = panel.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5, l = Math.hypot(dx, dy) || 1;
+      tx = dx / l; ty = dy / l; });
+    panel.addEventListener('pointerleave', () => { tx = -.55; ty = -.75; });
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(panel);
+    const half = (p, d, side) => {   // a big polygon covering one side of a crease (mark coordinates)
+      const nx = -d[1] * side, ny = d[0] * side, L = 2000, ex = d[0] * L, ey = d[1] * L;
+      const q = new Path2D(); q.moveTo(p[0] - ex, p[1] - ey); q.lineTo(p[0] + ex, p[1] + ey);
+      q.lineTo(p[0] + ex + nx * L, p[1] + ey + ny * L); q.lineTo(p[0] - ex + nx * L, p[1] - ey + ny * L); q.closePath(); return q;
+    };
+    const draw = () => {
+      if (!visible) return;
+      if (!reduce) { lx += (tx - lx) * .06; ly += (ty - ly) * .06; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      // grain on the surface
+      ctx.fillStyle = grain; ctx.fillRect(0, 0, W, H);
+      ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
+      // the paper's shadow on the surface, cast away from the light
+      ctx.save(); ctx.shadowColor = 'rgba(70,0,10,.42)'; ctx.shadowBlur = 38 * dpr; ctx.shadowOffsetX = -lx * 16 * dpr; ctx.shadowOffsetY = -ly * 16 * dpr + 8 * dpr;
+      ctx.fillStyle = '#D7262F'; ctx.fill(MARK); ctx.restore();
+      // the paper itself, then each crease's light and dark sides
+      ctx.save(); ctx.clip(MARK);
+      ctx.fillStyle = '#DA2A33'; ctx.fillRect(-50, -50, MW + 100, MH + 100);
+      CREASES.forEach(([p, d], i) => {
+        const l = Math.hypot(d[0], d[1]), dn = [d[0] / l, d[1] / l], nx = -dn[1], ny = dn[0];
+        const facing = nx * -lx + ny * -ly;          // how much this side faces the light
+        const a = Math.min(.42, Math.abs(facing) * (.2 + i * .05));
+        ctx.fillStyle = facing > 0 ? `rgba(255,120,108,${a})` : `rgba(70,0,10,${a * 1.15})`;
+        ctx.fill(half(p, dn, 1));
+        ctx.fillStyle = facing > 0 ? `rgba(70,0,10,${a * .7})` : `rgba(255,120,108,${a * .6})`;
+        ctx.fill(half(p, dn, -1));
+        // the crease itself: a fine highlight line
+        ctx.strokeStyle = 'rgba(255,240,236,.28)'; ctx.lineWidth = .6;
+        ctx.beginPath(); ctx.moveTo(p[0] - dn[0] * 400, p[1] - dn[1] * 400); ctx.lineTo(p[0] + dn[0] * 400, p[1] + dn[1] * 400); ctx.stroke();
+      });
+      ctx.fillStyle = grain; ctx.fillRect(-50, -50, MW + 100, MH + 100);
+      ctx.restore();
+      // a soft lit edge around the paper
+      ctx.strokeStyle = 'rgba(255,170,160,.35)'; ctx.lineWidth = 1.2 / k; ctx.stroke(MARK);
     };
     if (window.gsap) gsap.ticker.add(draw); else { const loop = () => { draw(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   }

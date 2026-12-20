@@ -632,3 +632,8 @@
   /* v2: the band stays pinned while the black section slides up over it */
   .vband{position:relative;z-index:0}
   .vblack{position:relative;z-index:2}
+
+  /* About v3: folded-paper logomark on a red paper surface */
+  .vband.paper::before{background:radial-gradient(120% 90% at 42% 38%,#E5323A 0%,#D2232D 45%,#B4171F 100%);transform:translate3d(0,var(--py),0) scale(var(--ps))}
+  .vband.paper::after{background:linear-gradient(#EDEDED 0%,rgba(237,237,237,.9) 14%,rgba(237,237,237,.6) 34%,rgba(237,237,237,.28) 58%,rgba(237,237,237,.08) 82%,rgba(237,237,237,0) 100%)}
+  .vband canvas.paperfold{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
