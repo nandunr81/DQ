@@ -99,6 +99,9 @@
       if (kind === 'chars') {
         const s = SplitText.create(el, { type: 'words,chars' });
         gsap.from(s.chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out', scrollTrigger: st }).timeScale(TEXT_SPEED);
+      } else if (kind === 'words') {
+        const s = SplitText.create(el, { type: 'words' });
+        gsap.from(s.words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', scrollTrigger: st }).timeScale(TEXT_SPEED);
       } else if (kind === 'lines') {
         const s = SplitText.create(el, { type: 'lines' });
         gsap.from(s.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out', scrollTrigger: st, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
@@ -112,6 +115,7 @@
     // ===== Large statements brighten word by word as they scroll through the view (About v2)
     gsap.utils.toArray('[data-fill]').forEach(el => {
       const words = SplitText.create(el, { type: 'words', wordsClass: 'word' }).words;
+      gsap.from(words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }).timeScale(TEXT_SPEED);
       gsap.to(words, { color: '#F4F5F3', stagger: .1, ease: 'none',
         scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 45%', scrub: true } });
     });
@@ -125,7 +129,7 @@
       gsap.fromTo(band, { '--py': '-12vh', '--ps': 1.18 }, { '--py': '14vh', '--ps': 1.02, ease: 'none',
         scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
       const mk = band.querySelector('canvas.halftone');
-      if (mk) gsap.fromTo(mk, { yPercent: -6 }, { yPercent: 16, autoAlpha: .45, ease: 'none',
+      if (mk) gsap.fromTo(mk, { yPercent: 0 }, { yPercent: -28, ease: 'none',
         scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
       if (innerWidth >= 1000) gsap.utils.toArray('.vgrid li').forEach((li, i) => gsap.fromTo(li, { y: i % 2 ? 90 : 30 }, { y: i % 2 ? -50 : -10, ease: 'none',
         scrollTrigger: { trigger: li.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
