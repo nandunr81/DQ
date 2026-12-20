@@ -49,7 +49,7 @@
       home.addEventListener('mouseleave', off); home.addEventListener('blur', off);
     }
     // the scroll cue: the arrow bobs and its line draws on and off
-    if (window.DrawSVGPlugin) {
+    if (window.DrawSVGPlugin && document.querySelector('.cue')) {
       gsap.registerPlugin(DrawSVGPlugin);
       gsap.to('.cue', { y: 5, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       gsap.timeline({ repeat: -1, repeatDelay: .3 })
@@ -68,14 +68,14 @@
     if (hasGsap && !reduce) {
       const h1Split = SplitText.create(h1, { type: 'words,chars' }), chars = h1Split.chars;
       const words = lede ? SplitText.create(lede, { type: 'words' }).words : [];
-      gsap.timeline({ defaults: { ease: 'power2.out' } }).timeScale(TEXT_SPEED)
+      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } }).timeScale(TEXT_SPEED)
         .from('.navbar, nav .navcta, .navmenu', { autoAlpha: 0, y: -14, duration: .7, stagger: .07, ease: 'power3.out' }, 0)
-        .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0)
-        .from(document.getElementById('orb') ? '#orb' : [], { autoAlpha: 0, duration: 2.4 }, 0)
-        .from(chars, { ...blurIn, duration: 1.1, stagger: .03 }, .3)
-        .from(words, { ...blurIn, duration: 1, stagger: .05 }, '-=.7')
-        .from(bar || [], { autoAlpha: 0, y: 16, duration: .8 }, '-=.6')
-        .add(() => { if (h1.querySelector('.gword')) { h1Split.revert(); requestAnimationFrame(() => requestAnimationFrame(() => h1.querySelector('.gword').classList.add('lit'))); } });
+        .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0);
+      if (document.getElementById('orb')) tl.from('#orb', { autoAlpha: 0, duration: 2.4 }, 0);
+      tl.from(chars, { ...blurIn, duration: 1.1, stagger: .03 }, .3);
+      if (words.length) tl.from(words, { ...blurIn, duration: 1, stagger: .05 }, '-=.7');
+      if (bar) tl.from(bar, { autoAlpha: 0, y: 16, duration: .8 }, '-=.6');
+      tl.add(() => { if (h1.querySelector('.gword')) { h1Split.revert(); requestAnimationFrame(() => requestAnimationFrame(() => h1.querySelector('.gword').classList.add('lit'))); } });
     }
 
     if (!hasGsap || reduce) { document.querySelectorAll('.gword').forEach(w => w.classList.add('lit')); return; }
