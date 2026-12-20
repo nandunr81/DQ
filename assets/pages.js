@@ -126,10 +126,11 @@
     const band = document.querySelector('.vband');
     if (band) {
       gsap.to('.vhero h1', { yPercent: -60, autoAlpha: .15, ease: 'none', scrollTrigger: { trigger: '.vhero', start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.fromTo(band, { '--py': '-12vh', '--ps': 1.18 }, { '--py': '14vh', '--ps': 1.02, ease: 'none',
+      // no pinning: the band's contents lag behind the page, so the black section overtakes them
+      gsap.fromTo(band, { '--py': '-10vh', '--ps': 1.16 }, { '--py': '42vh', '--ps': 1.02, ease: 'none',
         scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
       const mk = band.querySelector('canvas.halftone');
-      if (mk) gsap.fromTo(mk, { yPercent: 0 }, { yPercent: -28, ease: 'none',
+      if (mk) gsap.fromTo(mk, { yPercent: -8 }, { yPercent: 38, ease: 'none',
         scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
       if (innerWidth >= 1000) gsap.utils.toArray('.vgrid li').forEach((li, i) => gsap.fromTo(li, { y: i % 2 ? 90 : 30 }, { y: i % 2 ? -50 : -10, ease: 'none',
         scrollTrigger: { trigger: li.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
