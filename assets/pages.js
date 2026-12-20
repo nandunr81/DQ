@@ -125,7 +125,7 @@
       gsap.fromTo(band, { '--py': '-12vh', '--ps': 1.18 }, { '--py': '14vh', '--ps': 1.02, ease: 'none',
         scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
       const mk = band.querySelector('canvas.halftone');
-      if (mk) gsap.fromTo(mk, { yPercent: -10, scale: 1.08 }, { yPercent: 18, scale: .82, autoAlpha: .55, ease: 'none',
+      if (mk) gsap.fromTo(mk, { yPercent: -6 }, { yPercent: 16, autoAlpha: .45, ease: 'none',
         scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
       if (innerWidth >= 1000) gsap.utils.toArray('.vgrid li').forEach((li, i) => gsap.fromTo(li, { y: i % 2 ? 90 : 30 }, { y: i % 2 ? -50 : -10, ease: 'none',
         scrollTrigger: { trigger: li.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
@@ -281,7 +281,7 @@
     let W = 0, H = 0, dots = [], px = 0, py = 0, tx = 0, ty = 0, push = 0, pushT = 0, visible = true, still = 0;
     const size = () => {
       W = htPanel.clientWidth; H = htPanel.clientHeight; ht.width = W * dpr; ht.height = H * dpr;
-      const k = Math.min(W, H) * .5 / MW, ox = (W - MW * k) / 2, oy = (H - MH * k) / 2;
+      const k = Math.min(W, H) * (parseFloat(ht.dataset.scale) || .5) / MW, ox = (W - MW * k) / 2, oy = (H - MH * k) / 2;
       const m = document.createElement('canvas'); m.width = Math.ceil(W); m.height = Math.ceil(H);
       const g = m.getContext('2d'), p = new Path2D(); p.addPath(MARK, new DOMMatrix([k, 0, 0, k, ox, oy])); g.fillStyle = '#fff'; g.fill(p);
       const a = g.getImageData(0, 0, m.width, m.height).data; dots = [];
