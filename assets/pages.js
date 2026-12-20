@@ -249,5 +249,28 @@
     set(); setInterval(set, 1000);
   }
 
+  // ===== About panel: oversized logomark, cropped by the panel; drifts slowly, follows the pointer a little, and moves with scroll
+  const bigPanel = document.querySelector('.ahero-panel'), big = bigPanel && bigPanel.querySelector('.bigmark');
+  if (big) {
+    const MW = 213.93, MH = 197.16;
+    let W = 0, H = 0, k = 1, ax = 0, ay = 0, cx = 0, cy = 0, t0 = performance.now(), visible = true;
+    const size = () => { W = bigPanel.clientWidth; H = bigPanel.clientHeight; k = Math.min(W, H) * .46 / MW * 3.4;
+      big.setAttribute('width', MW * k); big.setAttribute('height', MH * k); };
+    size(); new ResizeObserver(size).observe(bigPanel);
+    bigPanel.addEventListener('pointermove', e => { const r = bigPanel.getBoundingClientRect(); ax = e.clientX - r.left - W / 2; ay = e.clientY - r.top - H / 2; });
+    bigPanel.addEventListener('pointerleave', () => { ax = 0; ay = 0; });
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(bigPanel);
+    const place = () => {
+      if (!visible) return;
+      const t = (performance.now() - t0) / 1000, r = bigPanel.getBoundingClientRect();
+      if (!reduce) { cx += (ax * .03 - cx) * .05; cy += (ay * .03 - cy) * .05; }
+      const drift = reduce ? 0 : 1, scrollY = -r.top * .12;
+      const x = W * .62 - MW * k * .55 + cx + Math.sin(t * .3) * 8 * drift;
+      const y = H * .66 - MH * k * .5 + cy + Math.cos(t * .25) * 6 * drift + scrollY;
+      big.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    };
+    if (window.gsap) gsap.ticker.add(place); else { const loop = () => { place(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  }
+
   const y = document.getElementById('foot-year'); if (y) y.textContent = new Date().getFullYear();
 })();

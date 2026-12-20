@@ -561,3 +561,6 @@
   body.about nav.topbar.on-light:not(.is-compact) .cta-ic{transition:background-color 300ms ease,color 300ms ease}
   #markfx{opacity:0;transition:opacity 1.2s ease}#markfx.ready{opacity:1}   /* fades in over the CSS gradient once the scene is ready */
   .js .hero .hero-p{visibility:hidden}
+
+  /* About panel: the logomark, oversized and cropped by the panel edges, faint white, drifting slowly */
+  .bigmark{position:absolute;left:0;top:0;fill:#fff;opacity:.13;will-change:transform;overflow:visible}
