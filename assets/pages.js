@@ -66,18 +66,19 @@
     const h1 = document.querySelector('.hero h1'), lede = document.querySelector('.hero .lede'), bar = document.querySelector('.hero .bottombar');
     show([h1, lede, bar]);
     if (hasGsap && !reduce) {
-      const chars = SplitText.create(h1, { type: 'words,chars' }).chars;
+      const h1Split = SplitText.create(h1, { type: 'words,chars' }), chars = h1Split.chars;
       const words = lede ? SplitText.create(lede, { type: 'words' }).words : [];
       gsap.timeline({ defaults: { ease: 'power2.out' } }).timeScale(TEXT_SPEED)
         .from('.navbar, nav .navcta, .navmenu', { autoAlpha: 0, y: -14, duration: .7, stagger: .07, ease: 'power3.out' }, 0)
         .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0)
-        .from('#orb', { autoAlpha: 0, duration: 2.4 }, 0)
+        .from(document.getElementById('orb') ? '#orb' : [], { autoAlpha: 0, duration: 2.4 }, 0)
         .from(chars, { ...blurIn, duration: 1.1, stagger: .03 }, .3)
         .from(words, { ...blurIn, duration: 1, stagger: .05 }, '-=.7')
-        .from(bar, { autoAlpha: 0, y: 16, duration: .8 }, '-=.6');
+        .from(bar, { autoAlpha: 0, y: 16, duration: .8 }, '-=.6')
+        .add(() => { if (h1.querySelector('.gword')) { h1Split.revert(); requestAnimationFrame(() => requestAnimationFrame(() => h1.querySelector('.gword').classList.add('lit'))); } });
     }
 
-    if (!hasGsap || reduce) return;
+    if (!hasGsap || reduce) { document.querySelectorAll('.gword').forEach(w => w.classList.add('lit')); return; }
     // ===== Scroll reveals: headlines letter by letter, paragraphs line by line, lists item by item
     gsap.utils.toArray('[data-reveal]').forEach(el => {
       const kind = el.dataset.reveal;
@@ -115,6 +116,8 @@
         scrollTrigger: { trigger: r, start: 'top 88%', once: true } }));
     });
 
+    gsap.utils.toArray('.story-img span').forEach(img => gsap.fromTo(img, { yPercent: -7, scaleX: -1.08, scaleY: 1.08 }, { yPercent: 7, scaleX: -1, scaleY: 1, ease: 'none',
+      scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
     // ===== Services: the gradient image drifts inside its frame as you scroll
     gsap.utils.toArray('.idx-img span').forEach(img => gsap.fromTo(img, { yPercent: -6, scale: 1.08 }, { yPercent: 6, scale: 1, ease: 'none',
       scrollTrigger: { trigger: img.closest('.dark'), start: 'top bottom', end: 'bottom top', scrub: true } }));
@@ -214,6 +217,22 @@
       el.setAttribute('datetime', new Date().toISOString());
     });
     tick(); setInterval(tick, 15000);
+  }
+
+  // ===== Analog clocks (About): hands set to each city's local time
+  const faces = [...document.querySelectorAll('[data-clock]')];
+  if (faces.length) {
+    const parts = {};
+    const set = () => faces.forEach(f => {
+      const tz = f.dataset.clock;
+      parts[tz] = parts[tz] || new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false });
+      const p = Object.fromEntries(parts[tz].formatToParts(new Date()).map(x => [x.type, +x.value]));
+      const h = (p.hour % 12) + p.minute / 60, m = p.minute + p.second / 60;
+      f.querySelector('.hand.h').style.transform = `rotate(${h * 30}deg)`;
+      f.querySelector('.hand.m').style.transform = `rotate(${m * 6}deg)`;
+      f.querySelector('.hand.s').style.transform = `rotate(${p.second * 6}deg)`;
+    });
+    set(); setInterval(set, 1000);
   }
 
   const y = document.getElementById('foot-year'); if (y) y.textContent = new Date().getFullYear();
