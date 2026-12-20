@@ -249,27 +249,39 @@
     set(); setInterval(set, 1000);
   }
 
-  // ===== About panel: oversized logomark, cropped by the panel; drifts slowly, follows the pointer a little, and moves with scroll
-  const bigPanel = document.querySelector('.ahero-panel'), big = bigPanel && bigPanel.querySelector('.bigmark');
-  if (big) {
-    const MW = 213.93, MH = 197.16;
-    let W = 0, H = 0, k = 1, ax = 0, ay = 0, cx = 0, cy = 0, t0 = performance.now(), visible = true;
-    const size = () => { W = bigPanel.clientWidth; H = bigPanel.clientHeight; k = Math.min(W, H) * .46 / MW * 3.4;
-      big.setAttribute('width', MW * k); big.setAttribute('height', MH * k); };
-    size(); new ResizeObserver(size).observe(bigPanel);
-    bigPanel.addEventListener('pointermove', e => { const r = bigPanel.getBoundingClientRect(); ax = e.clientX - r.left - W / 2; ay = e.clientY - r.top - H / 2; });
-    bigPanel.addEventListener('pointerleave', () => { ax = 0; ay = 0; });
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(bigPanel);
-    const place = () => {
-      if (!visible) return;
-      const t = (performance.now() - t0) / 1000, r = bigPanel.getBoundingClientRect();
-      if (!reduce) { cx += (ax * .03 - cx) * .05; cy += (ay * .03 - cy) * .05; }
-      const drift = reduce ? 0 : 1, scrollY = -r.top * .12;
-      const x = W * .62 - MW * k * .55 + cx + Math.sin(t * .3) * 8 * drift;
-      const y = H * .66 - MH * k * .5 + cy + Math.cos(t * .25) * 6 * drift + scrollY;
-      big.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+  // ===== About panel: the logomark as a fine halftone; dots swell softly near the pointer and settle back
+  const htPanel = document.querySelector('.ahero-panel'), ht = htPanel && htPanel.querySelector('canvas.halftone');
+  if (ht) {
+    const MW = 213.93, MH = 197.16, MARK = new Path2D(ht.dataset.mark), GAP = 6, R = 1.15, dpr = Math.min(devicePixelRatio || 1, 2);
+    const ctx = ht.getContext('2d');
+    let W = 0, H = 0, dots = [], px = 0, py = 0, tx = 0, ty = 0, push = 0, pushT = 0, visible = true, still = 0;
+    const size = () => {
+      W = htPanel.clientWidth; H = htPanel.clientHeight; ht.width = W * dpr; ht.height = H * dpr;
+      const k = Math.min(W, H) * .5 / MW, ox = (W - MW * k) / 2, oy = (H - MH * k) / 2;
+      const m = document.createElement('canvas'); m.width = Math.ceil(W); m.height = Math.ceil(H);
+      const g = m.getContext('2d'), p = new Path2D(); p.addPath(MARK, new DOMMatrix([k, 0, 0, k, ox, oy])); g.fillStyle = '#fff'; g.fill(p);
+      const a = g.getImageData(0, 0, m.width, m.height).data; dots = [];
+      for (let y = GAP / 2; y < H; y += GAP) for (let x = GAP / 2; x < W; x += GAP) if (a[((y | 0) * m.width + (x | 0)) * 4 + 3] > 127) dots.push(x, y);
+      tx = px = W / 2; ty = py = H / 2; still = 0;
     };
-    if (window.gsap) gsap.ticker.add(place); else { const loop = () => { place(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+    size(); new ResizeObserver(size).observe(htPanel);
+    htPanel.addEventListener('pointermove', e => { const r = htPanel.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; pushT = 1; });
+    htPanel.addEventListener('pointerleave', () => { pushT = 0; });
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(htPanel);
+    const draw = () => {
+      if (!visible) return;
+      if (!reduce) { px += (tx - px) * .12; py += (ty - py) * .12; push += (pushT - push) * .08; }
+      if (push < .002 && pushT === 0 && still++ > 2) return;   // nothing moving: skip redraws
+      if (push >= .002 || pushT) still = 0;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath();
+      for (let i = 0; i < dots.length; i += 2) {
+        const x = dots[i], y = dots[i + 1], dx = x - px, dy = y - py;
+        const r = R * (1 + 1.2 * Math.exp(-(dx * dx + dy * dy) / 5600) * push);
+        ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
+      }
+      ctx.fill();
+    };
+    if (window.gsap) gsap.ticker.add(draw); else { const loop = () => { draw(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   }
 
   const y = document.getElementById('foot-year'); if (y) y.textContent = new Date().getFullYear();
