@@ -77,7 +77,13 @@
       if (heroPs.length) tl.from(h1Split.words, { ...blurIn, duration: 1.1, stagger: .08 }, .3);
       else tl.from(chars, { ...blurIn, duration: 1.1, stagger: .035 }, .3);
       // hero paragraphs (About): word by word, like the home page intro line, flowing top to bottom
-      heroPs.forEach((p, i) => tl.from(SplitText.create(p, { type: 'words' }).words, { ...blurIn, duration: 1, stagger: .03 }, i ? '-=.75' : '-=.7'));
+      // the intro paragraphs then resolve sentence by sentence, top to bottom
+      const sents = heroPs.flatMap(p => {
+        const parts = p.textContent.trim().match(/[^.!?]+[.!?]+["')\]]*\s*/g) || [p.textContent];
+        p.textContent = '';
+        return parts.map(t => { const sp = document.createElement('span'); sp.className = 'sent'; sp.textContent = t; p.append(sp); return sp; });
+      });
+      tl.from(sents, { autoAlpha: 0, filter: 'blur(12px)', duration: 1.1, stagger: .32, ease: 'power2.out', clearProps: 'filter' }, '-=.6');
       if (words.length) tl.from(words, { ...blurIn, duration: 1, stagger: .05 }, '-=.7');
       if (bar) tl.from(bar, { autoAlpha: 0, y: 16, duration: .8 }, '-=.6');
       tl.add(() => { if (h1.querySelector('.gword')) { h1Split.revert(); requestAnimationFrame(() => requestAnimationFrame(() => h1.querySelector('.gword').classList.add('lit'))); } });
