@@ -64,7 +64,8 @@
   ready.then(() => {
     // ===== Hero intro: the nav drops in, the headline resolves letter by letter, then the intro line word by word
     const h1 = document.querySelector('.hero h1'), lede = document.querySelector('.hero .lede'), bar = document.querySelector('.hero .bottombar');
-    show([h1, lede, bar]);
+    const heroPs = [...document.querySelectorAll('.hero .hero-p')];
+    show([h1, lede, bar, ...heroPs]);
     if (hasGsap && !reduce) {
       const h1Split = SplitText.create(h1, { type: 'words,chars' }), chars = h1Split.chars;
       const words = lede ? SplitText.create(lede, { type: 'words' }).words : [];
@@ -72,7 +73,9 @@
         .from('.navbar, nav .navcta, .navmenu', { autoAlpha: 0, y: -14, duration: .7, stagger: .07, ease: 'power3.out' }, 0)
         .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0);
       if (document.getElementById('orb')) tl.from('#orb', { autoAlpha: 0, duration: 2.4 }, 0);
-      tl.from(chars, { ...blurIn, duration: 1.1, stagger: .03 }, .3);
+      tl.from(chars, { ...blurIn, duration: 1.1, stagger: .035 }, .3);
+      // hero paragraphs (About): word by word, like the home page intro line, flowing top to bottom
+      heroPs.forEach((p, i) => tl.from(SplitText.create(p, { type: 'words' }).words, { ...blurIn, duration: 1, stagger: .03 }, i ? '-=.75' : '-=.7'));
       if (words.length) tl.from(words, { ...blurIn, duration: 1, stagger: .05 }, '-=.7');
       if (bar) tl.from(bar, { autoAlpha: 0, y: 16, duration: .8 }, '-=.6');
       tl.add(() => { if (h1.querySelector('.gword')) { h1Split.revert(); requestAnimationFrame(() => requestAnimationFrame(() => h1.querySelector('.gword').classList.add('lit'))); } });
@@ -87,7 +90,7 @@
       const st = early ? { trigger: dark, start: 'top 45%', once: true } : { trigger: el, start: 'top 85%', once: true };
       if (kind === 'chars') {
         const s = SplitText.create(el, { type: 'words,chars' });
-        gsap.from(s.chars, { ...blurIn, duration: 1.1, stagger: .03, ease: 'power2.out', scrollTrigger: st }).timeScale(TEXT_SPEED);
+        gsap.from(s.chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out', scrollTrigger: st }).timeScale(TEXT_SPEED);
       } else if (kind === 'lines') {
         const s = SplitText.create(el, { type: 'lines' });
         gsap.from(s.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out', scrollTrigger: st, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
