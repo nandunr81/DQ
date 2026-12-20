@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
-
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <link rel="stylesheet" href="../assets/pages.css">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -99,7 +99,7 @@
 }
 </script>
 </head>
-<body>
+<body class="about">
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
   <div class="mnav-top"><span class="mnav-logo"></span><button class="mnav-close" type="button" aria-label="Close menu"><span></span><span></span></button></div>
   <nav class="mnav-links" aria-label="Main">
@@ -127,42 +127,14 @@
   </nav>
 
 <main>
-<section class="hero hero-light light" id="hero">
-  <div class="nav-space" aria-hidden="true"></div>
-  <div class="content wrap">
-    <div class="herorow">
-      <div class="herotitle"><h1>A young studio with a long <span class="gword">memory</span> of the web.</h1></div>
-      <p class="lede">Digi Quarters is a design and engineering studio in Colombo. We've been building for the web since it was built by hand, and we still care about the same details today. We just get there a lot faster.</p>
-    </div>
-    <div class="bottombar">
-      <div class="bb-group" aria-label="What we do"><span>Design</span><span>Engineering</span><span>Brand</span><span>Colombo, Sri Lanka</span></div>
-      <a class="scrollcue bb-right" href="#story" aria-label="Scroll down to our story">
-        <svg class="cue" width="14" height="34" viewBox="0 0 14 34" fill="none" aria-hidden="true">
-          <path class="cue-line" d="M7 1V32" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-          <path class="cue-head" d="M1.5 26.5L7 32l5.5-5.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
+<section class="hero ahero light" id="hero" aria-labelledby="story-title">
+  <div class="ahero-copy">
+    <h1 id="story-title">We started when the web was built by hand.</h1>
+    <p class="lead" data-reveal="lines">Our team has been designing and building websites for more than twenty years. We learned the craft in the days of table layouts and FrontPage, and we've rebuilt our toolkit with every shift since: CSS, responsive design, online stores, mobile apps and now AI.</p>
+    <p class="lead" data-reveal="lines">Digi Quarters is where that experience lives. Quarters, as in a base: one place where strategy, design, development and brand sit under the same roof, with no handoffs to people you've never met.</p>
+    <p class="lead" data-reveal="lines">We use AI to move faster and cost less. We never use it to decide what's good. That's still done by people who have seen what lasts and what doesn't.</p>
   </div>
-</section>
-
-<!-- ===== Story: copy on the left, the gradient image running off the right edge ===== -->
-<section class="light pad" id="story" aria-labelledby="story-title">
-  <div class="wrap">
-    <div class="story">
-      <div class="copy">
-        <h2 class="hl2" id="story-title" data-reveal="chars">We started when the web was built by hand.</h2>
-        <p class="lead" data-reveal="lines">Our team has been designing and building websites for more than twenty years. We learned the craft in the days of table layouts and FrontPage, and we've rebuilt our toolkit with every shift since: CSS, responsive design, online stores, mobile apps and now AI.</p>
-        <p class="lead" data-reveal="lines">Digi Quarters is where that experience lives. Quarters, as in a base: one place where strategy, design, development and brand sit under the same roof, with no handoffs to people you've never met.</p>
-        <p class="lead" data-reveal="lines">We use AI to move faster and cost less. We never use it to decide what's good. That's still done by people who have seen what lasts and what doesn't.</p>
-      </div>
-      <figure class="story-media">
-        <div class="story-img" aria-hidden="true"><span></span></div>
-        <figcaption>Our base, Colombo.</figcaption>
-      </figure>
-    </div>
-    <ul class="stats2" aria-label="Digi Quarters in numbers" data-reveal="items"><li><span class="stat-n" data-count="20" data-suffix="+">20+</span><p class="stat-l">years of hands-on web experience</p></li><li><span class="stat-n" data-count="4" data-suffix="">4</span><p class="stat-l">disciplines under one roof</p></li><li><span class="stat-n" data-count="1" data-suffix="">1</span><p class="stat-l">working day to reply to every enquiry</p></li><li><span class="stat-n" data-count="100" data-suffix="%">100%</span><p class="stat-l">of our work reviewed by people before it ships</p></li></ul>
-  </div>
+  <div class="ahero-panel" aria-hidden="true"><canvas id="markfx"></canvas></div>
 </section>
 
 <!-- ===== Principles (dark) ===== -->
@@ -177,8 +149,15 @@
   </div>
 </section>
 
+<!-- ===== Numbers ===== -->
+<section class="light rise pad" id="numbers" aria-label="Digi Quarters in numbers">
+  <div class="wrap">
+    <ul class="stats-row" data-reveal="items"><li><span class="stat-n" data-count="20" data-suffix="+">20+</span><p class="stat-l">years of hands-on web experience</p></li><li><span class="stat-n" data-count="4" data-suffix="">4</span><p class="stat-l">disciplines under one roof</p></li><li><span class="stat-n" data-count="1" data-suffix="">1</span><p class="stat-l">working day to reply to every enquiry</p></li><li><span class="stat-n" data-count="100" data-suffix="%">100%</span><p class="stat-l">of our work reviewed by people before it ships</p></li></ul>
+  </div>
+</section>
+
 <!-- ===== Where we work: one studio, four clocks ===== -->
-<section class="light rise pad" id="where" aria-labelledby="where-title">
+<section class="light pad" id="where" aria-labelledby="where-title" style="padding-top:0">
   <div class="wrap">
     <div class="where-head">
       <h2 class="hl2" id="where-title" data-reveal="chars">One studio. Every time zone.</h2>
@@ -234,6 +213,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
 <script src="../assets/pages.js"></script>
-
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module" src="../assets/mark.js"></script>
 </body>
 </html>

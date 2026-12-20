@@ -508,3 +508,45 @@
   .hero-light .lede{flex:none}
   .hero-light .herorow{margin-block:auto}
   .hero-light .bottombar{margin-top:0}
+
+  /* =====================================================================================
+     About v3 · split hero: story on white, full-height gradient panel with the particle logomark
+     ===================================================================================== */
+  .hero.ahero{position:relative;background:#fff;color:#16181B;min-height:100svh;padding-bottom:0;display:block;overflow:hidden}
+  .ahero::after{display:none}
+  .ahero-copy{position:relative;z-index:1;width:50%;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
+    padding:9rem clamp(2.5rem,5vw,6rem) 5rem max(3.6rem, calc((100vw - 96.25rem) / 2 + 3.6rem))}
+  .ahero-copy h1{margin:0 0 2.5rem;color:#16181B;max-width:11em}
+  .ahero-copy .lead{max-width:36rem;color:#4A5056}
+  .ahero-copy .lead + .lead{margin-top:1.5rem}
+  .ahero-panel{position:absolute;top:0;right:0;bottom:0;width:50%;overflow:hidden;background:#C8102E}
+  .ahero-panel::before{content:"";position:absolute;inset:-8%;background:url(../img/silk-gradient.jpg) 30% 60%/cover no-repeat;transform:scaleY(-1);animation:pdrift 22s ease-in-out infinite alternate}
+  @keyframes pdrift{0%{transform:scaleY(-1) scale(1.02) translate(0,0)}100%{transform:scaleY(-1) scale(1.12) translate(2%,-3%)}}
+  #markfx{position:absolute;inset:0;width:100%;height:100%;display:block}
+  @media (prefers-reduced-motion:reduce){.ahero-panel::before{animation:none}}
+  .js .ahero h1{visibility:hidden}
+  @media (max-width:999px){
+    .ahero-copy{width:100%;min-height:0;padding:9rem 3.6rem 4rem}
+    .ahero-panel{position:relative;width:100%;height:auto;aspect-ratio:4/5;max-height:80svh}
+  }
+  @media (max-width:767px){.ahero-copy{padding:8rem 1.25rem 3rem}}
+
+  /* header on the About page: full logo dark on the white half, links and CTA white over the panel */
+  body.about nav.topbar.on-light:not(.is-compact) .navbar a{color:rgba(255,255,255,.82)}
+  body.about nav.topbar.on-light:not(.is-compact) .navbar a[aria-current="page"],
+  body.about nav.topbar.on-light:not(.is-compact) .navbar a:hover{color:#fff}
+  body.about nav.topbar.on-light:not(.is-compact) .navbar a[aria-current="page"]::after{background:#fff}
+  body.about nav.topbar.on-light:not(.is-compact) .navcta>span:first-child{color:#fff}
+  body.about nav.topbar.on-light:not(.is-compact) .cta-ic{background:#fff;color:#16181B}
+  body.about nav.topbar.on-light:not(.is-compact) .navcta::before{background:#fff}
+  @media (hover:hover) and (pointer:fine){body.about nav.topbar.on-light:not(.is-compact) .navcta:hover>span:first-child{color:#16181B}}
+  body.about nav.topbar.on-light:not(.is-compact) .navcta:focus-visible,body.about nav.topbar.on-light:not(.is-compact) .navbar a:focus-visible{outline-color:#fff}
+  body.about nav.topbar.over-panel .navmenu span{background:#fff}
+  @media (max-width:999px){body.about nav.topbar.on-light:not(.is-compact) .navbar a{color:#4A5056}}
+
+  /* numbers in one straight row */
+  .stats-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,3rem);align-items:start}
+  .stats-row li{display:grid;row-gap:1rem}
+  .stats-row .stat-n{font-size:clamp(5rem,9vw,8.5rem)}
+  @media (max-width:999px){.stats-row{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:3rem}}
+  @media (max-width:479px){.stats-row .stat-n{font-size:3.75rem}}

@@ -74,7 +74,7 @@
         .from(document.getElementById('orb') ? '#orb' : [], { autoAlpha: 0, duration: 2.4 }, 0)
         .from(chars, { ...blurIn, duration: 1.1, stagger: .03 }, .3)
         .from(words, { ...blurIn, duration: 1, stagger: .05 }, '-=.7')
-        .from(bar, { autoAlpha: 0, y: 16, duration: .8 }, '-=.6')
+        .from(bar || [], { autoAlpha: 0, y: 16, duration: .8 }, '-=.6')
         .add(() => { if (h1.querySelector('.gword')) { h1Split.revert(); requestAnimationFrame(() => requestAnimationFrame(() => h1.querySelector('.gword').classList.add('lit'))); } });
     }
 
@@ -152,6 +152,7 @@
     if (!nav) return;
     const size = () => { if (space) space.style.height = nav.offsetHeight + 'px'; };
     size(); new ResizeObserver(size).observe(nav);
+    const panel = document.querySelector('.ahero-panel'), menuBtn = nav.querySelector('.navmenu');
     const lights = [...document.querySelectorAll('.light, .rise, .enq')], darks = [...document.querySelectorAll('.dark')];
     const under = (el, y) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
     const tone = () => {
@@ -161,6 +162,8 @@
       const d = darks.find(el => under(el, y));
       const light = d ? (d._open ?? 1) < .5 : lights.some(el => under(el, y));
       nav.classList.toggle('on-light', light);
+      if (panel) { const r = panel.getBoundingClientRect(), b = menuBtn.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+        nav.classList.toggle('over-panel', cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom); }
     };
     if (window.gsap) gsap.ticker.add(tone); else { addEventListener('scroll', tone, { passive: true }); }
     tone();
