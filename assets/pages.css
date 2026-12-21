@@ -647,7 +647,7 @@
   /* About: "What we hold to" as numbered rows (number, title, copy) with hairlines, on black */
   .vprin{padding-bottom:clamp(7rem,16vh,11rem)}
   .vprin h2{margin:0;font-size:1.5rem;line-height:2rem;font-weight:600;color:#F4F5F3}
-  .vprin .rows{margin-top:clamp(2.5rem,6vh,4rem)}
+
   .vprin .row h3{color:#F4F5F3}
   .vprin .row p{color:#8A9096}
   /* About (v2 design): white header about half the screen; type on the site scale */
@@ -658,3 +658,14 @@
   body.v2-cover .vprin h2{font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em}
   @media (max-width:999px){body.v2-cover .vhero h1,body.v2-cover .vprin h2{font-size:2.25rem;line-height:2.5rem}body.v2-cover .vhero .vsub{font-size:1.25rem;line-height:1.75rem}}
   @media (max-width:767px){body.v2-cover .hero.vhero{min-height:44svh}body.v2-cover .vhero .content{padding:7rem 0 2.5rem}}
+  /* About: "What we hold to" — heading on the left (stays in view), principles stacked on the right with hairlines, no numbers */
+  .vprin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2.5rem,6vw,7rem);align-items:start}
+  .vprin h2{position:sticky;top:8rem}
+  .plist{list-style:none;margin:0;padding:0}
+  .plist li{padding:0 0 clamp(2.5rem,5vh,3.5rem);margin-bottom:clamp(2.5rem,5vh,3.5rem);border-bottom:1px solid rgba(244,245,243,.16)}
+  .plist li:last-child{margin-bottom:0}
+  .plist h3{margin:0 0 1.25rem;font-weight:400;font-size:2rem;line-height:2.5rem;letter-spacing:-0.015em;color:#F4F5F3}
+  .plist p{margin:0;font-size:1.125rem;line-height:1.75rem;color:#B9BEC3;max-width:36rem}
+  @media (min-width:1441px){.plist h3{font-size:2.25rem;line-height:3rem}}
+  @media (max-width:999px){.vprin{grid-template-columns:1fr;row-gap:2.5rem}.vprin h2{position:static}.plist h3{font-size:1.75rem;line-height:2.25rem}}
+  @media (max-width:767px){.plist h3{font-size:1.5rem;line-height:2rem}}
