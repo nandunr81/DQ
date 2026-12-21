@@ -68,7 +68,7 @@
     const h1 = document.querySelector('.hero h1'), lede = document.querySelector('.hero .lede'), bar = document.querySelector('.hero .bottombar');
     const heroPs = [...document.querySelectorAll('.hero .hero-p')];
     show([h1, lede, bar, ...heroPs]);
-    if (hasGsap && !reduce) {
+    if (hasGsap && !reduce && !document.body.classList.contains('v2-silk')) {   // About: the hero text simply sits there, no reveal
       const h1Split = split(h1, { type: 'words,chars' }), chars = h1Split.chars;
       const words = lede ? split(lede, { type: 'words' }).words : [];
       const tl = gsap.timeline({ defaults: { ease: 'power2.out' } }).timeScale(TEXT_SPEED)
@@ -126,6 +126,12 @@
     // the gradient lags behind the page and slowly zooms, the halftone mark sinks back (smaller, lower, softer),
     // and the principles grid moves in two columns at different rates.
     const band = document.querySelector('.vband');
+    if (document.body.classList.contains('v2-silk')) {
+      // About: the hero (silk and text) lags behind the page, so the white section slides up over it with a sharp edge
+      const hero = document.querySelector('.hero');
+      gsap.to(hero.querySelectorAll('#orb, .content'), { y: () => hero.offsetHeight * .4, ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+    }
     if (document.body.classList.contains('v2-cover')) {
       // About: the header's text lags behind the page and softens, so the black section slides up and covers it
       gsap.to('.vhero .content', { y: () => innerHeight * .45, autoAlpha: .2, scale: .96, ease: 'none',

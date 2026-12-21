@@ -715,3 +715,17 @@
   @media (min-width:1100px){body.v2-silk .hero h1{white-space:nowrap}}
   body.v2-silk .hero .herorow{margin-block:auto}
   body.v2-silk .hero .content{padding-bottom:0}
+
+  /* About (latest): shorter silk hero with a sharp edge; the white story slides over it; principles on black */
+  body.v2-silk .hero{min-height:74svh;padding-bottom:0;position:relative;z-index:0}
+  body.v2-silk .hero::after{display:none}
+  body.v2-silk .vwhite{position:relative;z-index:2}
+  body.v2-silk .vstory{background:#fff;padding-top:clamp(6rem,14vh,9rem)}
+  body.v2-silk .js .hero h1,.js body.v2-silk .hero h1,.js body.v2-silk .hero .lede{visibility:visible}
+  .vprin-black{background:#0B0B0B;color:#F4F5F3;padding-block:clamp(7rem,16vh,11rem)}
+  .vprin-black .vprin{padding-bottom:0}
+  body.v2-silk .vprin-black .vprin h2{position:static;color:#F4F5F3}
+  .vprin-black .plist li{border-bottom-color:rgba(244,245,243,.16)}
+  .vprin-black .plist h3{color:#F4F5F3}
+  .vprin-black .plist p{color:#B9BEC3}
+  body.v2-silk .vnums{padding-top:clamp(6rem,14vh,9rem)}
