@@ -126,6 +126,14 @@
     // the gradient lags behind the page and slowly zooms, the halftone mark sinks back (smaller, lower, softer),
     // and the principles grid moves in two columns at different rates.
     const band = document.querySelector('.vband');
+    if (document.body.classList.contains('v2-cover')) {
+      // About: the header's text lags behind the page and softens, so the black section slides up and covers it
+      gsap.to('.vhero .content', { y: () => innerHeight * .45, autoAlpha: .2, scale: .96, ease: 'none',
+        scrollTrigger: { trigger: '.vhero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+      // inside the black section, the large story statement drifts at its own pace
+      gsap.utils.toArray('.vstory .vbig').forEach(el => gsap.fromTo(el, { y: 90 }, { y: -40, ease: 'none',
+        scrollTrigger: { trigger: el.closest('.vstory'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    }
     if (band) {
       gsap.to('.vhero h1', { yPercent: -60, autoAlpha: .15, ease: 'none', scrollTrigger: { trigger: '.vhero', start: 'top top', end: 'bottom top', scrub: true } });
       // no pinning: the band's contents lag behind the page, so the black section overtakes them
@@ -136,9 +144,9 @@
         scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
       if (innerWidth >= 1000) gsap.utils.toArray('.vgrid li').forEach((li, i) => gsap.fromTo(li, { y: i % 2 ? 90 : 30 }, { y: i % 2 ? -50 : -10, ease: 'none',
         scrollTrigger: { trigger: li.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
-      gsap.utils.toArray('.vnums .stat-n').forEach((n, i) => gsap.fromTo(n, { y: 40 + i * 18 }, { y: -20 - i * 10, ease: 'none',
-        scrollTrigger: { trigger: n.closest('.vnums'), start: 'top bottom', end: 'bottom top', scrub: true } }));
     }
+    if (document.body.classList.contains('v2')) gsap.utils.toArray('.vnums .stat-n').forEach((n, i) => gsap.fromTo(n, { y: 40 + i * 18 }, { y: -20 - i * 10, ease: 'none',
+      scrollTrigger: { trigger: n.closest('.vnums'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 
     // ===== Numbers count up as they come into view
     gsap.utils.toArray('[data-count]').forEach(el => {
