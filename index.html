@@ -1308,11 +1308,18 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     lift(); ScrollTrigger.addEventListener('refreshInit', lift);
 
     // phones: no sideways scrolling. The title, the projects and the statement follow one another down the page,
-    // each rising into place as it comes into view
+    // each fading in as it comes into view
     if (phone) {
       document.querySelector('.work-intro').classList.add('on');
-      gsap.utils.toArray('.work-intro .work-head, .work-card').forEach(el =>
-        gsap.from(el, { autoAlpha: 0, y: 40, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' } }).timeScale(TEXT_SPEED));
+      // the same blur reveal as the other sections: heading letter by letter, then its line by lines; each project as one piece
+      const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
+      const wChars = SplitText.create('#work-title', { type: 'words,chars' }).chars;
+      const wSub = SplitText.create('.work-intro .work-head p', { type: 'lines' });
+      gsap.timeline({ scrollTrigger: { trigger: '.work-intro .work-head', start: 'top 85%', once: true }, onComplete: () => wSub.revert() }).timeScale(TEXT_SPEED)
+        .from(wChars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' })
+        .from(wSub.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out' }, '-=.7');
+      gsap.utils.toArray('.work-card').forEach(el =>
+        gsap.from(el, { ...blurIn, duration: .9, ease: 'power2.out', clearProps: 'filter', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }).timeScale(TEXT_SPEED));
       const chars = SplitText.create('#stmt', { type: 'words,chars' }).chars;
       gsap.set(chars, { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
       const stmtIn = gsap.to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out', paused: true }).timeScale(TEXT_SPEED);
