@@ -669,3 +669,39 @@
   @media (min-width:1441px){.plist h3{font-size:2.25rem;line-height:3rem}}
   @media (max-width:999px){.vprin{grid-template-columns:1fr;row-gap:2.5rem}.vprin h2{position:static}.plist h3{font-size:1.75rem;line-height:2.25rem}}
   @media (max-width:767px){.plist h3{font-size:1.5rem;line-height:2rem}}
+
+  /* =====================================================================================
+     About (current): the home page's silk hero at about two-thirds height, then a white body
+     ===================================================================================== */
+  body.v2-silk{background:#fff}
+  body.v2-silk .hero{min-height:calc(68svh + var(--fade))}
+  body.v2-silk .hero h1{max-width:15em}
+  .vwhite{background:#fff;color:#16181B;position:relative;z-index:1}
+  .vwhite .vbig{color:#16181B;--fill-to:#16181B}
+  .js .vwhite .vbig[data-fill] .word{color:#C9CDD1}
+  .vwhite .vstory{padding-bottom:clamp(6rem,14vh,9rem)}
+  .vwhite .vprin h2,.vwhite .vwhere h2{color:#16181B}
+  .vwhite .plist li{border-bottom-color:#E3E5E7}
+  .vwhite .plist h3{color:#16181B}
+  .vwhite .plist p{color:#4A5056}
+  .vwhite .vnums,.vwhite .vwhere,.vwhite .vmarq{border-top-color:#E3E5E7}
+  .vwhite .vnums{border-top:0;padding-block:0 clamp(6rem,14vh,9rem)}
+  .vwhite .vmarq a{color:#16181B}
+  @media (hover:hover) and (pointer:fine){.vwhite .vmarq:hover a{color:#C9CDD1}.vwhite .vmarq a:hover{color:#16181B}}
+  .vwhite .vmarq a:focus-visible{outline-color:#16181B}
+  .vwhite .vfoot,.vwhite .vfoot .site-foot{color:#7D858C}
+  .vwhite .vfoot .site-foot a{color:#4A5056}
+  /* numbers: one bordered box, four columns split by thin rules */
+  .nbox{list-style:none;margin:0;padding:clamp(2rem,3vw,2.5rem) 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #E3E5E7}
+  .nbox li{padding:0 clamp(1.5rem,2.5vw,2.5rem);display:grid;row-gap:1rem;align-content:start}
+  .nbox li + li{border-left:1px solid #E3E5E7}
+  .nbox h3{margin:0;font-weight:400;font-size:2rem;line-height:2.5rem;letter-spacing:-0.015em;color:#16181B}
+  .nbox h3 span{font-variant-numeric:tabular-nums}
+  .nbox p{margin:0;font-size:1rem;line-height:1.5rem;color:#4A5056}
+  @media (min-width:1441px){.nbox h3{font-size:2.25rem;line-height:3rem}}
+  @media (max-width:999px){.nbox{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.5rem}.nbox li:nth-child(3){border-left:0}}
+  @media (max-width:599px){.nbox{grid-template-columns:1fr;padding:0}.nbox li{padding:1.75rem 1.5rem}.nbox li + li{border-left:0;border-top:1px solid #E3E5E7}.nbox h3{font-size:1.75rem;line-height:2.25rem}}
+  body.v2-silk .hero{background:#000}   /* the silk draws on black, as on the home page */
+  body.v2-silk .vprin h2,body.v2-silk .vwhere h2{font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em}
+  @media (max-width:999px){body.v2-silk .vprin h2,body.v2-silk .vwhere h2{font-size:2.25rem;line-height:2.5rem}}
+  body.v2-silk .vwhite{background:transparent}   /* let the story's fade (as on the home page) show over the hero */

@@ -76,7 +76,7 @@
         .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0);
       if (document.getElementById('orb')) tl.from('#orb', { autoAlpha: 0, duration: 2.4 }, 0);
       // About: the headline resolves word by word too, so the whole hero reads in one rhythm
-      if (heroPs.length || (document.body.classList.contains('v2') && !document.body.classList.contains('v2-cover'))) tl.from(h1Split.words, { ...blurIn, duration: 1.1, stagger: .08 }, .3);
+      if (heroPs.length || (document.body.classList.contains('v2') && !document.body.classList.contains('v2-cover') && !document.body.classList.contains('v2-silk'))) tl.from(h1Split.words, { ...blurIn, duration: 1.1, stagger: .08 }, .3);
       else tl.from(chars, { ...blurIn, duration: 1.1, stagger: .035 }, .3);
       // hero paragraphs (About): word by word, like the home page intro line, flowing top to bottom
       // the intro paragraphs then resolve sentence by sentence, top to bottom
@@ -118,7 +118,7 @@
     gsap.utils.toArray('[data-fill]').forEach(el => {
       const words = split(el, { type: 'words', wordsClass: 'word' }).words;
       gsap.from(words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }).timeScale(TEXT_SPEED);
-      gsap.to(words, { color: '#F4F5F3', stagger: .1, ease: 'none',
+      gsap.to(words, { color: getComputedStyle(el).getPropertyValue('--fill-to').trim() || '#F4F5F3', stagger: .1, ease: 'none',
         scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 45%', scrub: true } });
     });
 
