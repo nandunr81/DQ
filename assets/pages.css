@@ -637,3 +637,5 @@
   .vband.paper::before{background:radial-gradient(120% 90% at 42% 38%,#E5323A 0%,#D2232D 45%,#B4171F 100%);transform:translate3d(0,var(--py),0) scale(var(--ps))}
   .vband.paper::after{background:linear-gradient(#EDEDED 0%,rgba(237,237,237,.9) 14%,rgba(237,237,237,.6) 34%,rgba(237,237,237,.28) 58%,rgba(237,237,237,.08) 82%,rgba(237,237,237,0) 100%)}
   .vband canvas.paperfold{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
+  .vhero .vsub{margin:1.75rem auto 0;max-width:36rem;color:#4A5056;font-size:1.125rem;line-height:1.75rem;text-wrap:balance}
+  .js .vhero .vsub{visibility:hidden}
