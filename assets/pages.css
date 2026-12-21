@@ -644,3 +644,9 @@
   /* About (v2 design, no band): full-height header that the black section slides up over */
   body.v2-cover .hero.vhero{min-height:100svh;position:relative;z-index:0}
   body.v2-cover .vblack{z-index:2}
+  /* About: "What we hold to" as numbered rows (number, title, copy) with hairlines, on black */
+  .vprin{padding-bottom:clamp(7rem,16vh,11rem)}
+  .vprin h2{margin:0;font-size:1.5rem;line-height:2rem;font-weight:600;color:#F4F5F3}
+  .vprin .rows{margin-top:clamp(2.5rem,6vh,4rem)}
+  .vprin .row h3{color:#F4F5F3}
+  .vprin .row p{color:#8A9096}

@@ -156,14 +156,17 @@
         onUpdate: () => { el.textContent = Math.round(o.v) + suffix; } });
     });
 
+    // ===== Row hairlines draw in from the left, row by row (principles, on any background)
+    gsap.utils.toArray('.row').forEach(r => gsap.fromTo(r, { '--line': 0 }, { '--line': 1, duration: 1.4, ease: 'power3.inOut',
+      scrollTrigger: { trigger: r, start: 'top 88%', once: true } }));
+
     // ===== Dark panel: opens from a vertical line in the centre as it scrolls in; hairlines draw in row by row
     gsap.utils.toArray('.dark').forEach(sec => {
       const bg = sec.querySelector('.dark-bg');
       sec._open = 0;
       gsap.fromTo([bg, sec.querySelector('.dark-in')].filter(Boolean), { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut',
         scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top 40%', scrub: 1, onUpdate: s => { sec._open = s.progress; } } });
-      sec.querySelectorAll('.row').forEach(r => gsap.fromTo(r, { '--line': 0 }, { '--line': 1, duration: 1.4, ease: 'power3.inOut',
-        scrollTrigger: { trigger: r, start: 'top 88%', once: true } }));
+
     });
 
     gsap.utils.toArray('.story-img span').forEach(img => gsap.fromTo(img, { yPercent: -7, scaleX: -1.08, scaleY: 1.08 }, { yPercent: 7, scaleX: -1, scaleY: 1, ease: 'none',
