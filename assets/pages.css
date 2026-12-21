@@ -650,3 +650,11 @@
   .vprin .rows{margin-top:clamp(2.5rem,6vh,4rem)}
   .vprin .row h3{color:#F4F5F3}
   .vprin .row p{color:#8A9096}
+  /* About (v2 design): white header about half the screen; type on the site scale */
+  body.v2-cover .hero.vhero{min-height:52svh;background:#fff}
+  body.v2-cover .vhero .content{padding:8rem 0 3.5rem}
+  body.v2-cover .vhero h1{font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em}
+  body.v2-cover .vhero .vsub{margin-top:1.5rem;max-width:44rem;font-size:1.5rem;line-height:2rem;color:#4A5056}
+  body.v2-cover .vprin h2{font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em}
+  @media (max-width:999px){body.v2-cover .vhero h1,body.v2-cover .vprin h2{font-size:2.25rem;line-height:2.5rem}body.v2-cover .vhero .vsub{font-size:1.25rem;line-height:1.75rem}}
+  @media (max-width:767px){body.v2-cover .hero.vhero{min-height:44svh}body.v2-cover .vhero .content{padding:7rem 0 2.5rem}}
