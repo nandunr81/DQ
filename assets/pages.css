@@ -705,3 +705,13 @@
   body.v2-silk .vprin h2,body.v2-silk .vwhere h2{font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em}
   @media (max-width:999px){body.v2-silk .vprin h2,body.v2-silk .vwhere h2{font-size:2.25rem;line-height:2.5rem}}
   body.v2-silk .vwhite{background:transparent}   /* let the story's fade (as on the home page) show over the hero */
+  /* About hero: the home page's silk only, with the headline and subline centred; no bar, line or arrow */
+  body.v2-silk .hero .bottombar{display:none}
+  body.v2-silk .hero .content{justify-content:center}
+  body.v2-silk .hero .herorow{flex-direction:column;align-items:center;text-align:center;gap:1.5rem}
+  body.v2-silk .hero .herotitle{flex:none}
+  body.v2-silk .hero h1{max-width:none;margin-inline:auto}
+  body.v2-silk .hero .lede{flex:none;max-width:40rem;margin-inline:auto;text-wrap:balance}
+  @media (min-width:1100px){body.v2-silk .hero h1{white-space:nowrap}}
+  body.v2-silk .hero .herorow{margin-block:auto}
+  body.v2-silk .hero .content{padding-bottom:0}
