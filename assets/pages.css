@@ -739,3 +739,7 @@
   @media (max-width:999px){body.v2-silk .hero .herorow{flex-direction:column;align-items:flex-start}body.v2-silk .hero .lede{flex:none}}
   /* About: the story statement centred in its white section */
   body.v2-silk .vstory .vbig{margin-inline:auto;text-align:center;text-wrap:balance}
+  /* About hero: "The web, by people who" on the first line; the intro a little wider */
+  body.v2-silk .hero h1{max-width:none}
+  body.v2-silk .hero .lede{flex-basis:36rem;max-width:36rem}
+  @media (max-width:767px){.abr{display:none}}
