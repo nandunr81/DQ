@@ -7,6 +7,8 @@
   const hasGsap = !!(window.gsap && window.ScrollTrigger && window.SplitText);
   if (hasGsap) gsap.registerPlugin(ScrollTrigger, SplitText);
   const ready = (document.fonts ? document.fonts.ready : Promise.resolve());
+  // split text into inline <span>s (not <div>s), so selecting, copying or reading the page still gives normal sentences
+  const split = (el, o) => SplitText.create(el, { tag: 'span', ...o });
 
   // ===== Smooth scroll (Lenis): the same heavy, cinematic feel as the home page
   let lenis = null;
@@ -67,8 +69,8 @@
     const heroPs = [...document.querySelectorAll('.hero .hero-p')];
     show([h1, lede, bar, ...heroPs]);
     if (hasGsap && !reduce) {
-      const h1Split = SplitText.create(h1, { type: 'words,chars' }), chars = h1Split.chars;
-      const words = lede ? SplitText.create(lede, { type: 'words' }).words : [];
+      const h1Split = split(h1, { type: 'words,chars' }), chars = h1Split.chars;
+      const words = lede ? split(lede, { type: 'words' }).words : [];
       const tl = gsap.timeline({ defaults: { ease: 'power2.out' } }).timeScale(TEXT_SPEED)
         .from('.navbar, nav .navcta, .navmenu', { autoAlpha: 0, y: -14, duration: .7, stagger: .07, ease: 'power3.out' }, 0)
         .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0);
@@ -86,7 +88,7 @@
       tl.from(sents, { autoAlpha: 0, filter: 'blur(12px)', duration: 1.1, stagger: .32, ease: 'power2.out', clearProps: 'filter' }, '-=.6');
       if (words.length) tl.from(words, { ...blurIn, duration: 1, stagger: .05 }, '-=.7');
       if (bar) tl.from(bar, { autoAlpha: 0, y: 16, duration: .8 }, '-=.6');
-      tl.add(() => { if (h1.querySelector('.gword')) { h1Split.revert(); requestAnimationFrame(() => requestAnimationFrame(() => h1.querySelector('.gword').classList.add('lit'))); } });
+      tl.add(() => { h1Split.revert(); const gw = h1.querySelector('.gword'); if (gw) requestAnimationFrame(() => requestAnimationFrame(() => gw.classList.add('lit'))); });
     }
 
     if (!hasGsap || reduce) { document.querySelectorAll('.gword').forEach(w => w.classList.add('lit')); return; }
@@ -97,13 +99,13 @@
       const dark = el.closest('.dark'), early = dark && el.closest('.dark-head');
       const st = early ? { trigger: dark, start: 'top 45%', once: true } : { trigger: el, start: 'top 85%', once: true };
       if (kind === 'chars') {
-        const s = SplitText.create(el, { type: 'words,chars' });
-        gsap.from(s.chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out', scrollTrigger: st }).timeScale(TEXT_SPEED);
+        const s = split(el, { type: 'words,chars' });
+        gsap.from(s.chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out', scrollTrigger: st, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
       } else if (kind === 'words') {
-        const s = SplitText.create(el, { type: 'words' });
-        gsap.from(s.words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', scrollTrigger: st }).timeScale(TEXT_SPEED);
+        const s = split(el, { type: 'words' });
+        gsap.from(s.words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', scrollTrigger: st, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
       } else if (kind === 'lines') {
-        const s = SplitText.create(el, { type: 'lines' });
+        const s = split(el, { type: 'lines' });
         gsap.from(s.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out', scrollTrigger: st, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
       } else if (kind === 'items') {
         gsap.from(el.children, { ...blurIn, duration: .8, stagger: .12, ease: 'power2.out', clearProps: 'filter', scrollTrigger: st }).timeScale(TEXT_SPEED);
@@ -114,7 +116,7 @@
 
     // ===== Large statements brighten word by word as they scroll through the view (About v2)
     gsap.utils.toArray('[data-fill]').forEach(el => {
-      const words = SplitText.create(el, { type: 'words', wordsClass: 'word' }).words;
+      const words = split(el, { type: 'words', wordsClass: 'word' }).words;
       gsap.from(words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }).timeScale(TEXT_SPEED);
       gsap.to(words, { color: '#F4F5F3', stagger: .1, ease: 'none',
         scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 45%', scrub: true } });
