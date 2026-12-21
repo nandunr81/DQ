@@ -519,6 +519,23 @@
 <script>
 // text reveals (letters, words, lines, items) play this much faster than their written durations (1.3 = about 23% quicker)
 var TEXT_SPEED = 1.3;
+// reveals play once on the way down and stay done on the way back up; when the visitor is back at the hero (the header
+// shows its full links again) every reveal below is set up afresh, so the next scroll down plays them all again
+// (every reveal is taken down first, then they are all set up again, so no scroll trigger is made while others are going)
+window.DQ_RESETS = new Set();   // entries: { down(), up() }
+window.DQ_replay = function (ctx, build) {   // build() sets the reveal up and returns a function that takes it down again
+  let undo = null;
+  const entry = {
+    down: () => { if (undo) { undo(); undo = null; } },
+    up: () => { if (!ctx.isReverted) ctx.add(() => { undo = build(); }); }
+  };
+  entry.up(); DQ_RESETS.add(entry);
+  ctx.add(() => () => DQ_RESETS.delete(entry));
+};
+window.DQ_resetReveals = function () {
+  DQ_RESETS.forEach(e => { try { e.down(); } catch (err) {} });
+  DQ_RESETS.forEach(e => { try { e.up(); } catch (err) {} });
+};
 </script>
 <script>
 // where services comes to rest: centred on screen, or bottom-aligned when it is taller than the screen (phones)
@@ -793,15 +810,16 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
 (window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
-  gsap.matchMedia().add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
-    const chars = SplitText.create('#contact-title', { type: 'words,chars' }).chars;
+  gsap.matchMedia().add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', ctx => DQ_replay(ctx, () => {
+    const head = SplitText.create('#contact-title', { type: 'words,chars' });
     const sub = SplitText.create('.enq-sub', { type: 'lines' });
     const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
-    gsap.timeline({ scrollTrigger: { trigger: '.enq-copy', start: 'top 80%', once: true }, onComplete: () => sub.revert() }).timeScale(TEXT_SPEED)
-      .from(chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' })
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#contact-title', start: 'top 80%', once: true }, onComplete: () => sub.revert() }).timeScale(TEXT_SPEED)
+      .from(head.chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' })
       .from(sub.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out' }, '-=.7')
       .from('.enq-list li', { ...blurIn, duration: .8, stagger: .2, ease: 'power2.out', clearProps: 'filter' }, '>-.3');
-  });
+    return () => { tl.revert(); sub.revert(); head.revert(); };
+  }));
 });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
@@ -1182,22 +1200,23 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
 (window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', ctx => DQ_replay(ctx, () => {
     const sec = document.getElementById('services');
     // left and right start together: the headline letter by letter (same as the hero copy), then the paragraphs line by
     // line; on the right the services come in one by one, then the button. Lines are put back once shown, so resizing reflows normally
-    const chars = SplitText.create('#services-title', { type: 'words,chars' }).chars;
+    const head = SplitText.create('#services-title', { type: 'words,chars' }), chars = head.chars;
     const body = SplitText.create('.svc2-body', { type: 'lines' });
     const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
     const phoneSvc = matchMedia('(max-width: 767px)').matches;
-    gsap.timeline({ scrollTrigger: { trigger: sec.querySelector('.svc2-grid'), start: 'top 62%', once: true }, onComplete: () => body.revert() }).timeScale(TEXT_SPEED)
+    const tl = gsap.timeline({ scrollTrigger: { trigger: sec.querySelector('.svc2-grid'), start: 'top 62%', once: true }, onComplete: () => body.revert() }).timeScale(TEXT_SPEED)
       .from(chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' }, 0)
       .addLabel('headline')
       .from(body.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out' }, 'headline-=.7')
       // phones: the list waits until the headline and intro are in; larger screens: left and right start together
       .from('.svc2-list li', { ...blurIn, duration: .8, stagger: phoneSvc ? .2 : .3, ease: 'power2.out', clearProps: 'filter' }, phoneSvc ? '>-.3' : 0)
       .from('.svc2-all', { autoAlpha: 0, y: 6, duration: .8, ease: 'power2.out' }, phoneSvc ? '>-.4' : .3 * 4 + .2);
-  });
+    return () => { tl.revert(); body.revert(); head.revert(); };
+  }));
 });
 </script>
 <script>
@@ -1242,7 +1261,7 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
 (window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', ctx => {
     // 1 · services glides to a stop in the middle of the screen (eased, so it slows into place rather than snapping) and holds;
     //     then the dark slides in from the right, slowly, with the "Work" title already inside it
     // phones and tablets (up to 1024px): services never holds or sticks; it scrolls straight on while the dark slides in over it
@@ -1313,18 +1332,20 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
       document.querySelector('.work-intro').classList.add('on');
       // the same blur reveal as the other sections: heading letter by letter, then its line by lines; each project as one piece
       const blurIn = { autoAlpha: 0, filter: 'blur(14px)', y: 6 };
-      const wChars = SplitText.create('#work-title', { type: 'words,chars' }).chars;
-      const wSub = SplitText.create('.work-intro .work-head p', { type: 'lines' });
-      gsap.timeline({ scrollTrigger: { trigger: '.work-intro .work-head', start: 'top 85%', once: true }, onComplete: () => wSub.revert() }).timeScale(TEXT_SPEED)
-        .from(wChars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' })
-        .from(wSub.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out' }, '-=.7');
-      gsap.utils.toArray('.work-card').forEach(el =>
-        gsap.from(el, { ...blurIn, duration: .9, ease: 'power2.out', clearProps: 'filter', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }).timeScale(TEXT_SPEED));
-      const chars = SplitText.create('#stmt', { type: 'words,chars' }).chars;
-      gsap.set(chars, { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
-      const stmtIn = gsap.to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out', paused: true }).timeScale(TEXT_SPEED);
-      window.DQ_STMT_IN = stmtIn;   // the process heading waits for this to finish (see Process)
-      ScrollTrigger.create({ trigger: '.work-end', start: 'top 75%', onEnter: () => stmtIn.play(), onLeaveBack: () => stmtIn.reverse() });
+      DQ_replay(ctx, () => {
+        const head = SplitText.create('#work-title', { type: 'words,chars' });
+        const wSub = SplitText.create('.work-intro .work-head p', { type: 'lines' });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: '.work-intro .work-head', start: 'top 85%', once: true }, onComplete: () => wSub.revert() }).timeScale(TEXT_SPEED)
+          .from(head.chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out' })
+          .from(wSub.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out' }, '-=.7');
+        const cards = gsap.utils.toArray('.work-card').map(el =>
+          gsap.from(el, { ...blurIn, duration: .9, ease: 'power2.out', clearProps: 'filter', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }).timeScale(TEXT_SPEED));
+        const stmt = SplitText.create('#stmt', { type: 'words,chars' });
+        const stmtIn = gsap.fromTo(stmt.chars, { autoAlpha: 0, filter: 'blur(14px)', y: 6 }, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out', paused: true }).timeScale(TEXT_SPEED);
+        window.DQ_STMT_IN = stmtIn;   // the process heading waits for this to finish (see Process)
+        const t = ScrollTrigger.create({ trigger: '.work-end', start: 'top 75%', once: true, onEnter: () => stmtIn.play() });
+        return () => { t.kill(); stmtIn.revert(); stmt.revert(); cards.forEach(c => c.revert()); tl.revert(); wSub.revert(); head.revert(); };
+      });
       return;
     }
 
@@ -1352,11 +1373,12 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
 
     // 3 · statement: arrives straight after the last project; its words brighten one by one as it slides in
     //     it appears the way the hero headline does: letter by letter, from blurred to sharp, rising slightly
-    const chars = SplitText.create('#stmt', { type: 'words,chars' }).chars;
-    gsap.set(chars, { autoAlpha: 0, filter: 'blur(14px)', y: 6 });
-    const stmtIn = gsap.to(chars, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out', paused: true }).timeScale(TEXT_SPEED);
-    ScrollTrigger.create({ trigger: '.work-end', containerAnimation: hz, start: 'left 60%',
-      onEnter: () => stmtIn.play(), onLeaveBack: () => stmtIn.reverse() });
+    DQ_replay(ctx, () => {
+      const stmt = SplitText.create('#stmt', { type: 'words,chars' });
+      const stmtIn = gsap.fromTo(stmt.chars, { autoAlpha: 0, filter: 'blur(14px)', y: 6 }, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.1, stagger: .035, ease: 'power2.out', paused: true }).timeScale(TEXT_SPEED);
+      const t = ScrollTrigger.create({ trigger: '.work-end', containerAnimation: hz, start: 'left 60%', once: true, onEnter: () => stmtIn.play() });
+      return () => { t.kill(); stmtIn.revert(); stmt.revert(); };
+    });
   });
   ScrollTrigger.refresh();
 });
@@ -1561,12 +1583,19 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
   // while the section is on screen the wheel scrolls a little slower, so the whole section feels steady
   ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom bottom', onToggle: self => { window.DQ_IN_PROC = self.isActive; } });
 
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
+  mm.add('(prefers-reduced-motion: no-preference)', ctx => {
     const small = innerWidth < 768, k = small ? .45 : 1;
     sec.classList.add('is-live');
+    // a line that only ever grows: scrolling back up leaves it drawn; it is cleared when the visitor is back at the hero
+    const grow = (apply, vars) => {
+      const d = { p: 0, max: 0 }; apply(0);
+      gsap.to(d, { ...vars, p: 1, onUpdate: () => { if (d.p > d.max) { d.max = d.p; apply(d.max); } } });
+      const r = { down: () => { d.max = d.p; apply(d.p); }, up: () => {} };
+      DQ_RESETS.add(r); ctx.add(() => () => { DQ_RESETS.delete(r); apply(null); });
+    };
 
     // the line grows upwards from the bottom of the screen as the statement starts to leave
-    gsap.fromTo(lead, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', ease: 'sine.inOut',   // draws from the top down
+    grow(v => { lead.style.clipPath = v === null ? '' : 'inset(0 0 ' + (1 - v) * 100 + '% 0)'; }, { ease: 'sine.inOut',   // draws from the top down
       scrollTrigger: { trigger: sec, start: 'top bottom', end: () => '+=' + innerHeight * .35, scrub: 2.5 } });
 
     // particles: the camera pulls back across the whole section
@@ -1578,31 +1607,37 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
       scrollTrigger: { trigger: sec, start: 'top bottom', end: () => '+=' + innerHeight * .3, scrub: .8 } });
 
     // heading: letters, then the subline by lines (lines are put back once shown, so resizing reflows normally)
-    const chars = SplitText.create('#process-title', { type: 'words,chars' }).chars;
-    const sub = SplitText.create('.proc-head p', { type: 'lines' });
-    const headIn = gsap.timeline({ paused: true, onComplete: () => sub.revert() }).timeScale(TEXT_SPEED)
-      .from(chars, { ...blurIn, duration: 1.6, stagger: .05, ease: 'power2.out' })
-      .from(sub.lines, { ...blurIn, duration: 1.6, stagger: .15, ease: 'power2.out' }, .6);
-    // phones: the statement above sits close by, so the heading waits until the statement's last line has appeared
-    ScrollTrigger.create({ trigger: '.proc-head', start: 'top 80%', once: true, onEnter: () => {
-      const st = window.DQ_STMT_IN;
-      if (st && st.progress() < 1) { st.eventCallback('onComplete', () => gsap.delayedCall(.15, () => headIn.play())); if (!st.isActive()) st.play(); }
-      else headIn.play();
-    } });
+    DQ_replay(ctx, () => {
+      const head = SplitText.create('#process-title', { type: 'words,chars' });
+      const sub = SplitText.create('.proc-head p', { type: 'lines' });
+      const headIn = gsap.timeline({ paused: true, onComplete: () => sub.revert() }).timeScale(TEXT_SPEED)
+        .from(head.chars, { ...blurIn, duration: 1.6, stagger: .05, ease: 'power2.out' })
+        .from(sub.lines, { ...blurIn, duration: 1.6, stagger: .15, ease: 'power2.out' }, .6);
+      // phones: the statement above sits close by, so the heading waits until the statement's last line has appeared
+      const t = ScrollTrigger.create({ trigger: '.proc-head', start: 'top 80%', once: true, onEnter: () => {
+        const st = window.DQ_STMT_IN;
+        if (st && st.progress() < 1) { st.eventCallback('onComplete', () => gsap.delayedCall(.15, () => headIn.play())); if (!st.isActive()) st.play(); }
+        else headIn.play();
+      } });
+      return () => { t.kill(); headIn.revert(); sub.revert(); head.revert(); };
+    });
     // the heading drifts slower than the page, so it feels further back
     if (!small) gsap.fromTo('.proc-head', { y: -70 * k }, { y: 90 * k, ease: 'none',   // phones: no drift, so the line meets the heading exactly
       scrollTrigger: { trigger: '.proc-head', start: 'top bottom', end: 'bottom top', scrub: 2 } });
 
     // the line draws down as you scroll: its tip stays about three quarters of the way down the screen
-    gsap.fromTo(flow, { '--draw': 0 }, { '--draw': 1, ease: 'none',
+    grow(v => { if (v === null) flow.style.removeProperty('--draw'); else flow.style.setProperty('--draw', v); }, { ease: 'none',
       scrollTrigger: { trigger: flow, start: () => 'top+=' + lineTop() + ' 75%', end: 'bottom bottom', scrub: .6 } });
 
     steps.forEach(li => {
       const n = li.querySelector('.proc-n'), txt = li.querySelector('.proc-txt');
       // each point appears on the line as the line's tip reaches it, and its text lights up with it (grey and dim until then)
-      gsap.fromTo(li.querySelector('.proc-dot i'), { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .9 / TEXT_SPEED, ease: 'back.out(1.8)',
-        scrollTrigger: { trigger: li.querySelector('.proc-dot'), start: 'center 75%', toggleActions: 'play none none reverse',
-          onEnter: () => li.classList.add('lit'), onLeaveBack: () => li.classList.remove('lit') } });
+      // (once lit, a step stays lit on the way back up; it is dimmed again when the visitor is back at the hero)
+      DQ_replay(ctx, () => {
+        const dot = gsap.fromTo(li.querySelector('.proc-dot i'), { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .9 / TEXT_SPEED, ease: 'back.out(1.8)',
+          scrollTrigger: { trigger: li.querySelector('.proc-dot'), start: 'center 75%', once: true, onEnter: () => li.classList.add('lit') } });
+        return () => { dot.revert(); li.classList.remove('lit'); };
+      });
       // depth while each step passes: the number drifts a little faster than the text, and grows slightly towards the middle
       const st = { trigger: li, start: 'top bottom', end: 'bottom top', scrub: 3 };
       gsap.fromTo(n, { y: 36 * k }, { y: -36 * k, ease: 'none', scrollTrigger: st });
@@ -1734,11 +1769,14 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
     // tone: is the area under the menu button white?
     const svc = document.querySelector('.svc2'), enq = document.getElementById('contact');
     const under = (el, y) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
-    let raf = 0;
+    let raf = 0, wasCompact = false;
     const tone = () => { raf = 0;
       // compact once the hero has mostly scrolled away (the hero is always the top of the page)
       const sy = window.lenis ? lenis.scroll : scrollY;
-      nav.classList.toggle('is-compact', sy > innerHeight * .45);
+      const compact = sy > innerHeight * .45;
+      if (wasCompact && !compact && window.DQ_resetReveals) DQ_resetReveals();   // back at the hero: reveals below are set up again
+      wasCompact = compact;
+      nav.classList.toggle('is-compact', compact);
       const y = nav.getBoundingClientRect().height / 2, live = enq && enq.classList.contains('is-live');
       const openP = window.DQ_OPEN ? window.DQ_OPEN.progress() : 0;
       const light = live ? (under(svc, y) && openP <= .12) || (window.DQ_ENQ_H || 0) > .97   // larger screens: the dark and the white sheet are layers
