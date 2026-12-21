@@ -729,3 +729,11 @@
   .vprin-black .plist h3{color:#F4F5F3}
   .vprin-black .plist p{color:#B9BEC3}
   body.v2-silk .vnums{padding-top:clamp(6rem,14vh,9rem)}
+  /* About hero: a little shorter; headline left and intro right, sitting low, as on the home page */
+  body.v2-silk .hero{min-height:62svh}
+  body.v2-silk .hero .content{justify-content:flex-end;padding-bottom:clamp(2.5rem,6vh,4rem)}
+  body.v2-silk .hero .herorow{margin-block:0;flex-direction:row;align-items:flex-end;justify-content:space-between;text-align:left;gap:2rem 4rem}
+  body.v2-silk .hero .herotitle{flex:1 1 40rem}
+  body.v2-silk .hero h1{max-width:13em;margin-inline:0;white-space:normal}
+  body.v2-silk .hero .lede{flex:0 1 29.375rem;max-width:29.375rem;margin-inline:0;text-wrap:pretty}
+  @media (max-width:999px){body.v2-silk .hero .herorow{flex-direction:column;align-items:flex-start}body.v2-silk .hero .lede{flex:none}}
