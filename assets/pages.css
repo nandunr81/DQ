@@ -271,7 +271,7 @@
   .row p{margin:0;font-size:1.125rem;line-height:1.75rem;color:var(--c-body);max-width:32rem;text-wrap:pretty}
   @media (min-width:1441px){.row h3{font-size:2.25rem;line-height:3rem}}
   @media (max-width:999px){.row{grid-template-columns:3.5rem minmax(0,1fr)}.row p{grid-column:2}.row h3{font-size:1.75rem;line-height:2.25rem}}
-  @media (max-width:767px){.row{grid-template-columns:1fr;padding-block:2rem}.row p{grid-column:auto}.row h3{font-size:1.5rem;line-height:2rem}}
+  @media (max-width:767px){.row{grid-template-columns:1fr;padding-block:2rem}.row p{grid-column:auto}.row h3{font-size:1.5rem;line-height:1.42}}
 
   /* ----- White sheet that rises over the dark with a softly bowed top edge (the way out of the dark on the home page) ----- */
   .rise{position:relative;z-index:3}
@@ -284,7 +284,7 @@
   .places li.home-base .time{color:var(--coral)}
   @media (hover:hover) and (pointer:fine){.places:has(li:hover) li:not(:hover){color:#B9BEC3}}
   @media (min-width:1441px){.place{font-size:2.25rem;line-height:3rem}}
-  @media (max-width:767px){.place{font-size:1.5rem;line-height:2rem}}
+  @media (max-width:767px){.place{font-size:1.5rem;line-height:1.42}}
 
   /* ----- Services · one row per service; the name stays in view while its details scroll past ----- */
   .svc-intro{margin-bottom:clamp(4rem,10vh,7rem)}
@@ -295,7 +295,7 @@
   .svc-name h2{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;text-wrap:balance}
   .svc-name .lead{max-width:26rem}
   .svc-body{display:grid;row-gap:2.5rem;max-width:38rem}
-  .svc-body h3{margin:0 0 1rem;font-size:1.5rem;line-height:2rem;font-weight:600;letter-spacing:-0.01em}
+  .svc-body h3{margin:0 0 1rem;font-size:1.5rem;line-height:1.42;font-weight:600;letter-spacing:-0.01em}
   .ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
   .ticks li{position:relative;padding:.875rem 0 .875rem 1.5rem;border-top:1px solid #E3E5E7;font-size:1rem;line-height:1.5rem;color:#16181B}
   .ticks li::before{content:"";position:absolute;left:0;top:1.5rem;width:.375rem;height:.375rem;border-radius:50%;background:var(--coral)}
@@ -308,10 +308,10 @@
   /* ----- Services · how we work with you (dark) ----- */
   .cols{list-style:none;margin:clamp(4rem,10vh,7rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,3rem);row-gap:3rem}
   .cols li{display:grid;row-gap:1rem;align-content:start;padding-top:1.5rem;border-top:1px solid rgba(244,245,243,.16)}
-  .cols h3{margin:0;font-size:1.5rem;line-height:2rem;font-weight:600;letter-spacing:-0.01em}
+  .cols h3{margin:0;font-size:1.5rem;line-height:1.42;font-weight:600;letter-spacing:-0.01em}
   .cols p{margin:0;font-size:1rem;line-height:1.5rem;color:var(--c-body);text-wrap:pretty}
   .every{margin-top:clamp(4rem,10vh,6rem);display:grid;row-gap:1.25rem;justify-items:center;text-align:center}
-  .every h3{margin:0;font-size:1.5rem;line-height:2rem;font-weight:600;letter-spacing:-0.01em}
+  .every h3{margin:0;font-size:1.5rem;line-height:1.42;font-weight:600;letter-spacing:-0.01em}
   .every .tags{justify-content:center}
   @media (max-width:999px){.cols{grid-template-columns:1fr}.cols h3{font-size:1.25rem;line-height:1.75rem}}
   @media (max-width:767px){.every{justify-items:start;text-align:left}.every .tags{justify-content:flex-start}}
@@ -334,7 +334,7 @@
   .faq .ans{min-height:0;overflow:hidden}
   .faq .ans p{margin:0;padding:0 3.5rem 1.75rem 0;font-size:1rem;line-height:1.5rem;color:#4A5056;max-width:40rem;opacity:0;transform:translateY(-0.5rem);transition:opacity 320ms ease,transform 480ms var(--ease-in-out)}
   .faq li.open .ans p{opacity:1;transform:none;transition-delay:80ms}
-  @media (min-width:1000px){.faq button{font-size:1.5rem;line-height:2rem}}
+  @media (min-width:1000px){.faq button{font-size:1.5rem;line-height:1.42}}
   @media (prefers-reduced-motion:reduce){.faq li,.faq .ans p,.faq .pm::before,.faq .pm::after{transition:none}}
 
   /* ----- Enquiry on inner pages: a plain full white screen with the footer at its foot ----- */
@@ -494,7 +494,7 @@
   .clock .sh{stroke:var(--coral);stroke-width:1.25;stroke-linecap:round}
   .clock .pin{fill:var(--coral)}
   .clock .hand{transform-origin:100px 100px;transform-box:view-box}
-  .clock-city{margin:0;font-size:1.5rem;line-height:2rem;font-weight:600;letter-spacing:-0.01em;color:#16181B}
+  .clock-city{margin:0;font-size:1.5rem;line-height:1.42;font-weight:600;letter-spacing:-0.01em;color:#16181B}
   .clock-meta{display:flex;gap:.75rem;justify-content:center;align-items:center;flex-wrap:wrap}
   .clock-meta .time{color:#4A5056}
   .tag{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.6875rem;line-height:1rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:.25rem .625rem;border:1px solid #D9DCDF;color:#4A5056}
@@ -583,16 +583,16 @@
   .vbig{margin:0;max-width:52rem;font-weight:400;font-size:2rem;line-height:1.3;letter-spacing:-0.012em;color:#F4F5F3;text-wrap:pretty}
   .js .vbig[data-fill] .word{color:#3A3D40}
   .vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2rem,4vw,4rem);padding-bottom:clamp(7rem,16vh,11rem)}
-  .vgrid h2{grid-column:1;margin:0;font-size:1.5rem;line-height:2rem;font-weight:600;color:#F4F5F3;position:sticky;top:8rem;align-self:start}
+  .vgrid h2{grid-column:1;margin:0;font-size:1.5rem;line-height:1.42;font-weight:600;color:#F4F5F3;position:sticky;top:8rem;align-self:start}
   .vgrid ul{grid-column:2 / span 2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,4vw,4rem);row-gap:clamp(3.5rem,8vh,5rem)}
-  .vgrid li h3{margin:0 0 1rem;font-size:1.5rem;line-height:2rem;font-weight:600;color:#F4F5F3}
+  .vgrid li h3{margin:0 0 1rem;font-size:1.5rem;line-height:1.42;font-weight:600;color:#F4F5F3}
   .vgrid li p{margin:0;font-size:1.125rem;line-height:1.75rem;color:#8A9096;max-width:28rem}
   .vnums{border-top:1px solid #222;padding-block:clamp(5rem,12vh,8rem)}
   .vnums .stat-n{color:#F4F5F3}
   .vnums .stat-l{color:#8A9096}
   .vwhere{border-top:1px solid #222;padding-block:clamp(7rem,16vh,11rem)}
   .vwhere .vbig{margin-top:1.5rem}
-  .vwhere h2{margin:0;font-size:1.5rem;line-height:2rem;font-weight:600;color:#F4F5F3}
+  .vwhere h2{margin:0;font-size:1.5rem;line-height:1.42;font-weight:600;color:#F4F5F3}
   .vwhere .clocks{margin-top:clamp(4rem,10vh,6rem)}
   .vwhere .clock .face{fill:#151515}
   .vwhere .clock .tick{stroke:#3A3D40}.vwhere .clock .tick.q{stroke:#F4F5F3}
@@ -619,7 +619,7 @@
   .vfoot .site-foot{position:static;color:#8A9096}
   .vfoot .site-foot a{color:#B9BEC3}
   @media (max-width:999px){.vgrid{grid-template-columns:1fr;row-gap:3rem}.vgrid h2{position:static}.vgrid ul{grid-column:1;grid-template-columns:1fr 1fr}.vbig{font-size:1.75rem}}
-  @media (max-width:767px){.vgrid ul{grid-template-columns:1fr}.vbig{font-size:1.5rem;line-height:1.35}.vband{height:70svh}}
+  @media (max-width:767px){.vgrid ul{grid-template-columns:1fr}.vbig{font-size:1.5rem;line-height:1.42}.vband{height:70svh}}
   /* v2: the gradient fills more of the screen and blends into the hero over a longer, softer fade */
   .hero.vhero{min-height:58svh}
   .vband{height:100svh}
@@ -646,7 +646,7 @@
   body.v2-cover .vblack{z-index:2}
   /* About: "What we hold to" as numbered rows (number, title, copy) with hairlines, on black */
   .vprin{padding-bottom:clamp(7rem,16vh,11rem)}
-  .vprin h2{margin:0;font-size:1.5rem;line-height:2rem;font-weight:600;color:#F4F5F3}
+  .vprin h2{margin:0;font-size:1.5rem;line-height:1.42;font-weight:600;color:#F4F5F3}
 
   .vprin .row h3{color:#F4F5F3}
   .vprin .row p{color:#8A9096}
@@ -654,7 +654,7 @@
   body.v2-cover .hero.vhero{min-height:52svh;background:#fff}
   body.v2-cover .vhero .content{padding:8rem 0 3.5rem}
   body.v2-cover .vhero h1{font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em}
-  body.v2-cover .vhero .vsub{margin-top:1.5rem;max-width:44rem;font-size:1.5rem;line-height:2rem;color:#4A5056}
+  body.v2-cover .vhero .vsub{margin-top:1.5rem;max-width:44rem;font-size:1.5rem;line-height:1.42;color:#4A5056}
   body.v2-cover .vprin h2{font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em}
   @media (max-width:999px){body.v2-cover .vhero h1,body.v2-cover .vprin h2{font-size:2.25rem;line-height:2.5rem}body.v2-cover .vhero .vsub{font-size:1.25rem;line-height:1.75rem}}
   @media (max-width:767px){body.v2-cover .hero.vhero{min-height:44svh}body.v2-cover .vhero .content{padding:7rem 0 2.5rem}}
@@ -668,7 +668,7 @@
   .plist p{margin:0;font-size:1.125rem;line-height:1.75rem;color:#B9BEC3;max-width:36rem}
   @media (min-width:1441px){.plist h3{font-size:2.25rem;line-height:3rem}}
   @media (max-width:999px){.vprin{grid-template-columns:1fr;row-gap:2.5rem}.vprin h2{position:static}.plist h3{font-size:1.75rem;line-height:2.25rem}}
-  @media (max-width:767px){.plist h3{font-size:1.5rem;line-height:2rem}}
+  @media (max-width:767px){.plist h3{font-size:1.5rem;line-height:1.42}}
 
   /* =====================================================================================
      About (current): the home page's silk hero at about two-thirds height, then a white body
@@ -752,7 +752,7 @@
   .ahead-in{padding-top:clamp(3rem,8vh,5rem);padding-bottom:clamp(6rem,14vh,9rem)}
   .ahead-label{margin:0;padding-bottom:1.25rem;border-bottom:2px solid #16181B;font-size:.75rem;line-height:1rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4A5056}
   body.v2-plain .ahead h1{margin:clamp(4rem,10vh,6.5rem) 0 0;max-width:none;color:#16181B;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em}
-  body.v2-plain .ahead .lede{margin:1.5rem 0 0;max-width:44rem;color:#16181B;font-size:1.5rem;line-height:2rem;text-wrap:pretty}
+  body.v2-plain .ahead .lede{margin:1.5rem 0 0;max-width:44rem;color:#16181B;font-size:1.5rem;line-height:1.42;text-wrap:pretty}
   @media (min-width:1100px){body.v2-plain .ahead h1{white-space:nowrap}}
   @media (max-width:999px){body.v2-plain .ahead h1{font-size:2.25rem;line-height:2.5rem}body.v2-plain .ahead .lede{font-size:1.25rem;line-height:1.75rem}}
   .ahead-label{border-bottom:1px solid rgba(22,24,27,.5)}   /* the rule under "About us": 1px, half strength */
