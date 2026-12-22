@@ -189,11 +189,13 @@
   .svc2-all{--ic:2rem;--pr:0.625rem;--cy:0.625rem;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:0.75rem;
     height:3.25rem;padding:0 var(--pr) 0 1.25rem;margin:clamp(2.25rem,5vh,3.5rem) 0 0 -1.25rem;border-radius:999px;background:#fff;
     color:#16181B;text-decoration:none;font-size:1rem;font-weight:400;transition:scale 160ms var(--ease-out)}
-  .svc2-all::before{content:"";position:absolute;inset:0;z-index:-1;background:#121212;border-radius:999px;
-    clip-path:inset(var(--cy) var(--pr) var(--cy) calc(100% - var(--pr) - var(--ic)) round calc(var(--ic) / 2));
+  /* the fill carries its own white copy of the label, so both labels are plain, sharp text (no blend mode). At rest the fill is
+     tucked 3px inside the circle, so the circle has one clean edge */
+  .svc2-all::before{content:attr(data-label);content:attr(data-label) / "";position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding-left:1.25rem;white-space:nowrap;
+    background:#121212;color:#fff;border-radius:999px;
+    clip-path:inset(calc(var(--cy) + 3px) calc(var(--pr) + 3px) calc(var(--cy) + 3px) calc(100% - var(--pr) - var(--ic) + 3px) round calc(var(--ic) / 2));
     transition:clip-path 320ms var(--ease-in-out)}
-  .svc2-all .lbl{color:#fff;mix-blend-mode:difference}
-  .svc2-all .dot-ic{display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#121212;color:#fff;flex:none;
+  .svc2-all .dot-ic{position:relative;z-index:2;display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#121212;color:#fff;flex:none;
     transition:background-color 160ms ease,color 160ms ease}
   .svc2-all:focus-visible::before{clip-path:inset(0 0 0 0 round 1.625rem)}
   .svc2-all:focus-visible .dot-ic{background:#fff;color:#121212}
@@ -509,7 +511,7 @@
   .enq-sub,.proc-head p{text-wrap:balance}   /* centred intro lines break evenly (no single word left on the last line) */
   @media (min-width:1000px){.proc-txt{max-width:24rem}}   /* desktop and larger: process step text about 30% narrower (was 34rem) */
 </style>
-<link rel="stylesheet" href="assets/type.css?v=2">
+<link rel="stylesheet" href="assets/type.css?v=3">
 </head>
 <body>
 <div id="preloader" role="status" aria-live="polite" aria-label="Loading Digi Quarters">
@@ -704,7 +706,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
           <li><a href="services/#mobile-apps"><span class="roll"><span data-text="Mobile Apps">Mobile Apps</span></span></a><p class="svc2-desc"><span>We design and develop iOS and Android apps people open, use and come back to.</span></p></li>
           <li><a href="services/#branding"><span class="roll"><span data-text="Logo &amp; Brand Identity">Logo &amp; Brand Identity</span></span></a><p class="svc2-desc"><span>We shape logos and brand systems that make companies recognisable at a glance.</span></p></li>
       </ul>
-      <a class="svc2-all" href="services/"><span class="lbl">Explore services</span><span class="dot-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="svc2-all" href="services/" data-label="Explore services"><span class="lbl">Explore services</span><span class="dot-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </nav>
   </div>
 </section>

@@ -11,8 +11,7 @@
 /* H1 (inner pages) and H2 */
 .hero h1:not(#headline),body.v2-plain .ahead h1,
 .svc2-statement,.work-head h2,.work-head .h2,.stmt,.proc-head h2,.enq-title,.hl2,.bigline,
-body.v2-silk .vprin h2,body.v2-silk .vwhere h2,.vtrack span{font-size:var(--t-h1);line-height:var(--t-h1-l);font-weight:700;letter-spacing:-0.007em}
-#headline{font-weight:700}   /* home hero: weight only, its size and intro stay as they are */
+body.v2-silk .vprin h2,body.v2-silk .vwhere h2,.vtrack span{font-size:var(--t-h1);line-height:var(--t-h1-l);font-weight:600;letter-spacing:-0.007em}
 .bigline .roll{line-height:1.25;height:1.25em}
 
 /* H3 Bold: titles */
@@ -35,6 +34,7 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 /* Paragraph: body text, navigation, buttons */
 .proc-step p,.svc2-desc span,.work-card p,.idx-item .lead,.idx-item li,.card p,.plist p,.nbox p,.faq .ans p,
 .navbar a,.navcta,.svc2-all{font-size:1rem;line-height:1.5rem;font-weight:400;letter-spacing:0}
+.svc2-all{font-weight:500}   /* a touch heavier, so the label reads clearly on white */
 
 /* Small: supporting details */
 .ways-head p,.card .attrs li,.bubble,.bubble.sm{font-size:.875rem;line-height:1.25rem;font-weight:400;letter-spacing:0}
