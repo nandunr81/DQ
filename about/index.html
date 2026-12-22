@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+
 <link rel="stylesheet" href="../assets/pages.css">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -99,7 +99,7 @@
 }
 </script>
 </head>
-<body class="v2 v2-silk">
+<body class="v2 v2-silk v2-plain">
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
   <div class="mnav-top"><span class="mnav-logo"></span><button class="mnav-close" type="button" aria-label="Close menu"><span></span><span></span></button></div>
   <nav class="mnav-links" aria-label="Main">
@@ -127,23 +127,12 @@
   </nav>
 
 <main>
-<section class="hero" id="hero">
-  <canvas id="orb" aria-hidden="true"></canvas>
+<section class="hero ahead light" id="hero" aria-labelledby="about-title">
   <div class="nav-space" aria-hidden="true"></div>
-  <div class="content wrap">
-    <div class="herorow">
-      <div class="herotitle"><h1>The web, by people who<br class="abr"> grew up with it.</h1></div>
-      <p class="lede">For more than twenty years we've designed and built for the web, from hand-coded pages to AI-assisted builds. Digi Quarters is our base: strategy, design, development and brand under one roof, moving faster with AI and checked by people at every step.</p>
-    </div>
-    <div class="bottombar">
-      <span></span>
-      <a class="scrollcue bb-right" href="#principles" aria-label="Scroll down to what we hold to">
-        <svg class="cue" width="14" height="34" viewBox="0 0 14 34" fill="none" aria-hidden="true">
-          <path class="cue-line" d="M7 1V32" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-          <path class="cue-head" d="M1.5 26.5L7 32l5.5-5.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
+  <div class="wrap ahead-in">
+    <p class="ahead-label">About us</p>
+    <h1 id="about-title">The web, by people who grew up with it.</h1>
+    <p class="lede">For more than twenty years we've designed and built for the web, from hand-coded pages to AI-assisted builds. Digi Quarters is our base: strategy, design, development and brand under one roof, moving faster with AI and checked by people at every step.</p>
   </div>
 </section>
 
@@ -186,7 +175,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
 <script src="../assets/pages.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
-<script type="module" src="../assets/silk.js"></script>
+
 </body>
 </html>

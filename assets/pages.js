@@ -129,7 +129,7 @@
     if (document.body.classList.contains('v2-silk')) {
       // About: the hero (silk and text) lags behind the page, so the white section slides up over it with a sharp edge
       const hero = document.querySelector('.hero');
-      gsap.to(hero.querySelectorAll('#orb, .content'), { y: () => hero.offsetHeight * .4, ease: 'none',
+      gsap.to(hero.querySelectorAll('#orb, .content, .ahead-in'), { y: () => hero.offsetHeight * .4, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
     }
     if (document.body.classList.contains('v2-cover')) {
