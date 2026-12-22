@@ -1,8 +1,8 @@
-/* Digi Quarters · 12-column grid preview. From 1000px: 12 equal columns, 2rem gaps, inside the site's existing outer edges.
+/* Digi Quarters · 12-column grid preview. From 1000px: 12 equal columns, 1.25rem (20px) gaps, inside the site's existing outer edges.
    Two starting points for right-hand content: column 8 (text beside text) and column 7 (even splits and wide content).
    Below 1000px every section stacks, as on the current site. */
 @media (min-width:1000px){
-  .herorow,.svc2-grid,.split,.idx-grid,.incl-grid,.cards,.vprin,.nbox,body.v2-silk .hero .herorow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2rem}
+  .herorow,.svc2-grid,.split,.idx-grid,.incl-grid,.cards,.vprin,.nbox,body.v2-silk .hero .herorow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.25rem}
 
   /* Text beside text: 7 + 5 */
   .herorow>.herotitle,.svc2-grid>:first-child,.split>:first-child{grid-column:1 / span 7}
@@ -16,18 +16,22 @@
 
   /* Three cards: 4 columns each. Four numbers: 3 columns each, with the dividers in the middle of the gaps */
   .cards>.card{grid-column:span 4}
-  .nbox>li{grid-column:span 3;position:relative;padding-inline:1.5rem 0}
-  .nbox>li + li{border-left:0;padding-inline:.5rem 0}
+  .nbox>li{grid-column:span 3;position:relative;padding-inline:1.5rem 1rem}
+  .nbox>li + li{border-left:0;padding-inline:.625rem 1rem}
   .nbox>li:last-child{padding-right:1.5rem}
-  .nbox>li + li::before{content:"";position:absolute;left:-1rem;top:0;bottom:0;width:1px;background:#E3E5E7}
+  .nbox>li + li::before{content:"";position:absolute;left:-.625rem;top:0;bottom:0;width:1px;background:#E3E5E7}
 
   /* Single text blocks end on a column edge */
-  body.v2-plain .ahead .lede{max-width:calc((100% - 22rem) / 12 * 7 + 12rem)}
-  .vwhere .vbig{max-width:calc((100% - 22rem) / 12 * 8 + 14rem)}
+  body.v2-plain .ahead .lede{max-width:calc((100% - 13.75rem) / 12 * 7 + 7.5rem)}
+  .vwhere .vbig{max-width:calc((100% - 13.75rem) / 12 * 8 + 8.75rem)}
+}
+/* Narrow laptops: paragraphs beside a right-hand column stop one column short, so the two texts never crowd each other */
+@media (min-width:1000px) and (max-width:1279px){
+  .svc2-copy,.split>.copy:first-child .lead{max-width:calc((100% - 7.5rem) / 7 * 6 + 6.25rem)}
 }
 /* Review tool: shows the 12 columns over the page */
 .gridview{position:fixed;inset:0;z-index:900;pointer-events:none}
-.gridview .wrap{height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2rem}
+.gridview .wrap{height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.25rem}
 .gridview i{background:rgb(252 50 36 / .1);box-shadow:inset 1px 0 rgb(252 50 36 / .35),inset -1px 0 rgb(252 50 36 / .35)}
 .gridview.off{display:none}
 .gridbtn{position:fixed;right:1rem;top:50%;translate:0 -50%;z-index:901;min-height:2.75rem;padding:0 1.25rem;border:1px solid #fff;border-radius:2rem;background:#16181B;color:#fff;font:500 .875rem/1.25rem 'Inter Tight',system-ui,sans-serif;cursor:pointer}
