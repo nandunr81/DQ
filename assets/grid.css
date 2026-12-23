@@ -40,7 +40,7 @@
   .nbox>li + li::before{content:"";position:absolute;left:-.625rem;top:0;bottom:0;width:1px;background:#E3E5E7}
 
   /* Single text blocks end on a column edge */
-  body.v2-plain .ahead .lede{max-width:calc((100% - 13.75rem) / 12 * 7 + 7.5rem)}
+  body.v2-plain .ahead .lede{max-width:calc((100% - 13.75rem) / 12 * 9 + 10rem);text-wrap:balance}   /* 9 columns, even lines in every browser */
   .vwhere .vbig{max-width:calc((100% - 13.75rem) / 12 * 8 + 8.75rem)}
 }
 /* Narrow laptops: paragraphs beside a right-hand column stop one column short, so the two texts never crowd each other */
