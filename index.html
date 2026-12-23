@@ -511,7 +511,8 @@
   .enq-sub,.proc-head p{text-wrap:balance}   /* centred intro lines break evenly (no single word left on the last line) */
   @media (min-width:1000px){.proc-txt{max-width:24rem}}   /* desktop and larger: process step text about 30% narrower (was 34rem) */
 </style>
-<link rel="stylesheet" href="assets/type.css?v=3">
+<link rel="stylesheet" href="assets/type.css?v=4">
+<link rel="stylesheet" href="assets/grid.css?v=1">
 </head>
 <body>
 <div id="preloader" role="status" aria-live="polite" aria-label="Loading Digi Quarters">
@@ -1522,31 +1523,6 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
     requestAnimationFrame(frame);
   }
 }
-</script>
-
-<script>
-// ===== Keep the hero intro copy and the services list on one left edge (two-column layouts, 1000px and up).
-// Both sit against the right edge of the screen; the copy takes the list's width so their left edges match.
-(() => {
-  const lede = document.querySelector('.lede'), list = document.querySelector('.svc2-list');
-  if (!lede || !list) return;
-  const col = list.closest('.svc2-grid > *');
-  const xOf = el => window.gsap ? gsap.getProperty(el, 'x') : 0;   // ignore any sideways animation in progress
-  const align = () => {
-    lede.style.flexBasis = ''; lede.style.maxWidth = '';
-    if (innerWidth < 1000) return;
-    const lr = lede.getBoundingClientRect();
-    const hRight = Math.max(...[...document.querySelectorAll('#headline .hl')].map(e => e.getBoundingClientRect().right));
-    if (lr.left < hRight) return;                                    // the copy sits under the headline here: nothing to line up
-    const listLeft = list.getBoundingClientRect().left - xOf(col);
-    const x = listLeft, contentRight = lr.right, left = lr.left - xOf(lede);
-    if (x - hRight < 16 || contentRight - x < 320) return;           // would crowd the headline: leave as is
-    const w = (contentRight - x) + 'px'; lede.style.flexBasis = w; lede.style.maxWidth = w;   // both stay on the right edge; the copy takes the list's width
-  };
-  const run = () => { align(); window.ScrollTrigger && ScrollTrigger.refresh(); };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(run));
-  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); });
-})();
 </script>
 
 <script>

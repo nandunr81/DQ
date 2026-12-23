@@ -48,3 +48,8 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 /* Services page: the service name sits above its copy, now that it is a full title */
 .idx-item{grid-template-columns:minmax(0,1fr)}
 @media (max-width:767px){.hero:has(#headline) .bottombar{letter-spacing:0;column-gap:.75rem}.hero:has(#headline) .bb-group{column-gap:1rem}}   /* phones: caps still fit on two lines */
+
+/* Intro text (Intro paragraph and Large intro): the main text colour at 74%. Set on the colour, not the element's opacity,
+   so the reveal animations keep working */
+.lede,.work-head p:not(.h2),.proc-head p{color:rgb(244 245 243 / .74)}
+.enq-sub,.svc2-lead,.svc2-close,.split .lead,.incl-copy .lead,body.v2-plain .ahead .lede{color:rgb(22 24 27 / .74)}
