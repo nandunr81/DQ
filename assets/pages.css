@@ -759,10 +759,8 @@
   .ahead-label{font-weight:300}
   /* About: the header and the black section wait, hidden, for their fade-in, so nothing flashes first */
   .js body.v2-plain .hero h1,.js body.v2-plain .hero .lede,.js .ahead-label,.js .vprin-black [data-reveal]{visibility:hidden}
-  /* About, black section: rising particles behind, the headline stays put beside the points, and the numbers close the section */
+  /* About, black section: the headline stays put beside the points, and the numbers close the section */
   .vprin-black{position:relative;isolation:isolate}
-  .particles{position:absolute;inset:0;z-index:-1;pointer-events:none}
-  .particles canvas{position:sticky;top:0;display:block;width:100%;height:100vh}
   .vprin-black .plist li:last-child{padding-bottom:0;border-bottom:0}
   .vprin-black .nbox{margin-top:clamp(5rem,12vh,7rem);border-color:rgba(244,245,243,.16)}
   .vprin-black .nbox h3{color:#F4F5F3}
@@ -772,7 +770,7 @@
     body.v2-silk .vprin-black .vprin h2{position:sticky;top:8rem}   /* let go where the points end, just above the numbers */
     .vprin-black .nbox li + li::before{background:rgba(244,245,243,.16)}
   }
-  /* the numbers box: frosted glass over the particles; the separators run the full height, from the top line to the bottom line */
+  /* the numbers box: frosted glass; the separators run the full height, from the top line to the bottom line */
   .vprin-black .nbox{padding-block:0;border-color:rgba(244,245,243,.2);
     background:linear-gradient(135deg,rgba(244,245,243,.11),rgba(244,245,243,.035) 45%,rgba(244,245,243,.07));
     -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
