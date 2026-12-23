@@ -53,3 +53,6 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
    so the reveal animations keep working */
 .lede,.work-head p:not(.h2),.proc-head p{color:rgb(244 245 243 / .74)}
 .enq-sub,.svc2-lead,.svc2-close,.split .lead,.incl-copy .lead,body.v2-plain .ahead .lede{color:rgb(22 24 27 / .74)}
+
+/* Process steps: short lines, about 36 characters each, evenly balanced */
+.proc-step p{max-width:17rem;text-wrap:balance}
