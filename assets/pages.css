@@ -783,4 +783,14 @@
   @media (min-width:1000px){.vprin-black .nbox li + li::before{background:rgba(244,245,243,.2)}}
   @media (max-width:999px){.vprin-black .nbox{row-gap:0}}
   @media (min-width:600px) and (max-width:999px){.vprin-black .nbox li:nth-child(n+3){border-top:1px solid rgba(244,245,243,.2)}}
+  /* every number box: the same padding on all four sides, and equal widths. Four across when the titles fit on one line, else 2 x 2, one column on phones */
+  .vprin-black .nbox{--pad:clamp(1.75rem,3vw,2.5rem);column-gap:0;row-gap:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .vprin-black .nbox > li:nth-child(n){grid-column:auto;padding:var(--pad);border:0 solid rgba(244,245,243,.2)}
+  .vprin-black .nbox > li + li::before{content:none}
+  @media (min-width:1320px){.vprin-black .nbox > li:nth-child(n+2){border-left-width:1px}}
+  @media (min-width:600px) and (max-width:1319px){
+    .vprin-black .nbox{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .vprin-black .nbox > li:nth-child(even){border-left-width:1px}.vprin-black .nbox > li:nth-child(n+3){border-top-width:1px}
+  }
+  @media (max-width:599px){.vprin-black .nbox{grid-template-columns:1fr}.vprin-black .nbox > li:nth-child(n+2){border-top-width:1px}}
 
