@@ -2,10 +2,10 @@
    From 1000px: 12 equal columns, 20px gutter (1.25rem), inside .wrap (3.6rem outer margin, 96.25rem maximum width).
    Below 1000px every section stacks in one column.
    Right-hand content starts in one of two places only:
-     column 8  text beside text (heroes, services list, intros)
+     column 9  text beside text (heroes, services list, intros); column 8 on narrow laptops, 1000 to 1279px
      column 7  even splits and wide content (values, What we do, FAQs)
    Cards: three across = 4 columns each, four across = 3 columns each.
-   New sections: put class "grid12" on the .wrap (or a block inside it), then "c-main" + "c-side" (7 + 5) or "c-half" twice (6 + 6);
+   New sections: put class "grid12" on the .wrap (or a block inside it), then "c-main" + "c-side" (7 + 4, column 8 left open) or "c-half" twice (6 + 6);
    "c-third" and "c-quarter" are for cards. */
 :root{--gutter:1.25rem}
 .grid12{display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--gutter);row-gap:2.5rem}
@@ -46,4 +46,9 @@
 /* Narrow laptops: paragraphs beside a right-hand column stop one column short, so the two texts never crowd each other */
 @media (min-width:1000px) and (max-width:1279px){
   .svc2-copy,.split>.copy:first-child .lead{max-width:calc((100% - 7.5rem) / 7 * 6 + 6.25rem)}
+}
+/* From 1280px, text beside text starts at column 9, so it sits against the right edge and column 8 stays open */
+@media (min-width:1280px){
+  .herorow>.lede,.svc2-grid>:last-child,.split:not(:has(.faq))>:last-child,.grid12>.c-side{grid-column:9 / -1}
+  .herorow>.lede{max-width:none}
 }
