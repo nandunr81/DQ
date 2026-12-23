@@ -64,6 +64,11 @@
   const show = els => els.forEach(el => el && (el.style.visibility = 'visible'));
 
   ready.then(() => {
+    // text further down that is already on screen when the page opens: it follows the hero text, or starts at once if the visitor scrolls first
+    const queue = []; let released = false;
+    const release = () => { if (released) return; released = true; removeEventListener('scroll', early); queue.forEach((t, i) => t.delay(.2 * i).restart(true)); };
+    const early = () => { if (scrollY > 24) release(); };
+    let introRuns = false;
     // ===== Hero intro: the nav drops in, the headline resolves letter by letter, then the intro line word by word
     const h1 = document.querySelector('.hero h1'), lede = document.querySelector('.hero .lede'), bar = document.querySelector('.hero .bottombar');
     const heroPs = [...document.querySelectorAll('.hero .hero-p')];
@@ -72,7 +77,7 @@
     if (hasGsap && !reduce && (!document.body.classList.contains('v2-silk') || label)) {
       const h1Split = split(h1, { type: 'words,chars' }), chars = h1Split.chars;
       const words = lede ? split(lede, { type: 'words' }).words : [];
-      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } }).timeScale(TEXT_SPEED)
+      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } })
         .from('.navbar, nav .navcta, .navmenu', { autoAlpha: 0, y: -14, duration: .7, stagger: .07, ease: 'power3.out' }, 0)
         .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0);
       if (label) tl.from(label, { autoAlpha: 0, filter: 'blur(8px)', duration: .9, clearProps: 'filter' }, .1);
@@ -88,16 +93,18 @@
         return parts.map(t => { const sp = document.createElement('span'); sp.className = 'sent'; sp.textContent = t; p.append(sp); return sp; });
       });
       tl.from(sents, { autoAlpha: 0, filter: 'blur(12px)', duration: 1.1, stagger: .32, ease: 'power2.out', clearProps: 'filter' }, '-=.6');
-      if (words.length) tl.from(words, { ...blurIn, duration: 1, stagger: .05 }, '-=.7');
+      // About's intro is about twice as long as the others, so its words follow each other faster and it takes the same time overall
+      if (words.length) tl.from(words, { ...blurIn, duration: 1, stagger: label ? .03 : .05 }, '-=.7');
+      introRuns = true; tl.add(release, '-=.5'); addEventListener('scroll', early, { passive: true });
       if (bar) tl.from(bar, { autoAlpha: 0, y: 16, duration: .8 }, '-=.6');
       tl.add(() => { h1Split.revert(); const gw = h1.querySelector('.gword'); if (gw) requestAnimationFrame(() => requestAnimationFrame(() => gw.classList.add('lit'))); });
+      tl.timeScale(TEXT_SPEED);   // set last: on a still-empty timeline GSAP can drop it, and the headline would never appear
     }
 
     if (!hasGsap || reduce) { document.querySelectorAll('.gword').forEach(w => w.classList.add('lit')); return; }
     // ===== Scroll reveals: headlines letter by letter, paragraphs line by line, lists item by item
-    // text that is already on screen when the page opens fades in straight away, one block after another; the rest waits for its turn
-    let onLoad = 0;
-    const opening = el => !el.closest('.dark') && el.getBoundingClientRect().top < innerHeight ? { delay: .5 + .2 * onLoad++ } : null;
+    const opening = el => introRuns && !el.closest('.dark') && el.getBoundingClientRect().top < innerHeight ? { paused: true } : null;
+    const hold = (now, t) => { if (now) released ? t.play() : queue.push(t); return t; };
     gsap.utils.toArray('[data-reveal]').forEach(el => {
       const kind = el.dataset.reveal, now = opening(el);
       // inside a dark panel, wait until the panel has opened behind the text
@@ -106,24 +113,25 @@
       const when = now || { scrollTrigger: st };
       if (kind === 'chars') {
         const s = split(el, { type: 'words,chars' });
-        gsap.from(s.chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out', ...when, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
+        hold(now, gsap.from(s.chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out', ...when, onComplete: () => s.revert() }).timeScale(TEXT_SPEED));
       } else if (kind === 'words') {
         const s = split(el, { type: 'words' });
-        gsap.from(s.words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', ...when, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
+        hold(now, gsap.from(s.words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', ...when, onComplete: () => s.revert() }).timeScale(TEXT_SPEED));
       } else if (kind === 'lines') {
         const s = split(el, { type: 'lines' });
-        gsap.from(s.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out', ...when, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
+        hold(now, gsap.from(s.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out', ...when, onComplete: () => s.revert() }).timeScale(TEXT_SPEED));
       } else if (kind === 'items') {
-        gsap.from(el.children, { ...blurIn, duration: .8, stagger: .12, ease: 'power2.out', clearProps: 'filter', ...when }).timeScale(TEXT_SPEED);
+        hold(now, gsap.from(el.children, { ...blurIn, duration: .8, stagger: .12, ease: 'power2.out', clearProps: 'filter', ...when }).timeScale(TEXT_SPEED));
       } else {
-        gsap.from(el, { ...blurIn, duration: .9, ease: 'power2.out', clearProps: 'filter', ...when });
+        hold(now, gsap.from(el, { ...blurIn, duration: .9, ease: 'power2.out', clearProps: 'filter', ...when }));
       }
     });
 
     // ===== Large statements brighten word by word as they scroll through the view (About v2)
     gsap.utils.toArray('[data-fill]').forEach(el => {
       const words = split(el, { type: 'words', wordsClass: 'word' }).words;
-      gsap.from(words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', ...(opening(el) || { scrollTrigger: { trigger: el, start: 'top 85%', once: true } }) }).timeScale(TEXT_SPEED);
+      const now = opening(el);
+      hold(now, gsap.from(words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', ...(now || { scrollTrigger: { trigger: el, start: 'top 85%', once: true } }) }).timeScale(TEXT_SPEED));
       gsap.to(words, { color: getComputedStyle(el).getPropertyValue('--fill-to').trim() || '#F4F5F3', stagger: .1, ease: 'none',
         scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 45%', scrub: true } });
     });
