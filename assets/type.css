@@ -56,3 +56,6 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 
 /* Process steps: short lines, about 36 characters each, evenly balanced */
 .proc-step p{max-width:17rem;text-wrap:balance}
+
+/* About label: caps, set like the services line in the home hero */
+.ahead-label{text-transform:uppercase;letter-spacing:.04em}
