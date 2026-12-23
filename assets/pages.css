@@ -772,3 +772,15 @@
     body.v2-silk .vprin-black .vprin h2{position:sticky;top:8rem}   /* let go where the points end, just above the numbers */
     .vprin-black .nbox li + li::before{background:rgba(244,245,243,.16)}
   }
+  /* the numbers box: frosted glass over the particles; the separators run the full height, from the top line to the bottom line */
+  .vprin-black .nbox{padding-block:0;border-color:rgba(244,245,243,.2);
+    background:linear-gradient(135deg,rgba(244,245,243,.11),rgba(244,245,243,.035) 45%,rgba(244,245,243,.07));
+    -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1.5rem 4rem rgba(0,0,0,.35)}
+  .vprin-black .nbox li + li{border-color:rgba(244,245,243,.2)}
+  .vprin-black .nbox p{color:#C6CBCF}
+  @media (min-width:600px){.vprin-black .nbox li{padding-block:clamp(2rem,3vw,2.5rem)}}
+  @media (min-width:1000px){.vprin-black .nbox li + li::before{background:rgba(244,245,243,.2)}}
+  @media (max-width:999px){.vprin-black .nbox{row-gap:0}}
+  @media (min-width:600px) and (max-width:999px){.vprin-black .nbox li:nth-child(n+3){border-top:1px solid rgba(244,245,243,.2)}}
+
