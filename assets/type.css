@@ -11,13 +11,13 @@
 /* H1 (inner pages) and H2 */
 .hero h1:not(#headline),body.v2-plain .ahead h1,
 .svc2-statement,.work-head h2,.work-head .h2,.stmt,.proc-head h2,.enq-title,.hl2,.bigline,
-body.v2-silk .vprin h2,body.v2-silk .vwhere h2,.vtrack span{font-size:var(--t-h1);line-height:var(--t-h1-l);font-weight:600;letter-spacing:-0.007em}
+body.v2-silk .vprin h2,body.v2-silk .vwhere h2,.vtrack span,.mnav-links a{font-size:var(--t-h1);line-height:var(--t-h1-l);font-weight:600;letter-spacing:-0.007em}
 .bigline .roll{line-height:1.25;height:1.25em}
 
 /* H3 Bold: titles */
 .idx-item h3,.card h3,.plist h3,.nbox h3{font-family:inherit;font-size:var(--t-h3);line-height:var(--t-h3-l);font-weight:600;letter-spacing:-0.01em;text-transform:none}
 /* H3 Regular: the home services list, large links and the studio statement */
-.svc2-list a,.enq-list a,.mnav-links a,.vbig{font-size:var(--t-h3);line-height:var(--t-h3-l);font-weight:400;letter-spacing:-0.015em}
+.svc2-list a,.enq-list a,.vbig{font-size:var(--t-h3);line-height:var(--t-h3-l);font-weight:400;letter-spacing:-0.015em}
 .svc2-list .roll,.enq-list .roll{line-height:var(--t-h3-l);height:var(--t-h3-l)}
 @media (min-width:1000px) and (max-width:1199px){.svc2-list a{font-size:2.67vw}}   /* narrow laptops: the list never outgrows its column */
 
@@ -59,3 +59,6 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 
 /* About label: caps, set like the services line in the home hero */
 .ahead-label{text-transform:uppercase;letter-spacing:.04em}
+
+/* The open menu: links in the headline style (54/600); it scrolls if a very short screen cannot fit them */
+.mnav{overflow-y:auto}
