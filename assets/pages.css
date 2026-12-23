@@ -757,3 +757,5 @@
   @media (max-width:999px){body.v2-plain .ahead h1{font-size:2.25rem;line-height:2.5rem}body.v2-plain .ahead .lede{font-size:1.25rem;line-height:1.75rem}}
   .ahead-label{border-bottom:1px solid rgba(22,24,27,.5)}   /* the rule under "About us": 1px, half strength */
   .ahead-label{font-weight:300}
+  /* About: the header and the black section wait, hidden, for their fade-in, so nothing flashes first */
+  .js body.v2-plain .hero h1,.js body.v2-plain .hero .lede,.js .ahead-label,.js .vprin-black [data-reveal]{visibility:hidden}

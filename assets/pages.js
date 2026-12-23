@@ -67,13 +67,15 @@
     // ===== Hero intro: the nav drops in, the headline resolves letter by letter, then the intro line word by word
     const h1 = document.querySelector('.hero h1'), lede = document.querySelector('.hero .lede'), bar = document.querySelector('.hero .bottombar');
     const heroPs = [...document.querySelectorAll('.hero .hero-p')];
-    show([h1, lede, bar, ...heroPs]);
-    if (hasGsap && !reduce && !document.body.classList.contains('v2-silk')) {   // About: the hero text simply sits there, no reveal
+    show([h1, lede, bar, ...heroPs, document.querySelector('.ahead-label'), ...document.querySelectorAll('.vprin-black [data-reveal]')]);
+    const label = document.querySelector('.ahead-label');   // About: the small line above the headline
+    if (hasGsap && !reduce && (!document.body.classList.contains('v2-silk') || label)) {
       const h1Split = split(h1, { type: 'words,chars' }), chars = h1Split.chars;
       const words = lede ? split(lede, { type: 'words' }).words : [];
       const tl = gsap.timeline({ defaults: { ease: 'power2.out' } }).timeScale(TEXT_SPEED)
         .from('.navbar, nav .navcta, .navmenu', { autoAlpha: 0, y: -14, duration: .7, stagger: .07, ease: 'power3.out' }, 0)
         .from('#wordmark path', { autoAlpha: 0, y: 60, duration: .7, stagger: .02, ease: 'power3.out' }, 0);
+      if (label) tl.from(label, { autoAlpha: 0, filter: 'blur(8px)', duration: .9, clearProps: 'filter' }, .1);
       if (document.getElementById('orb')) tl.from('#orb', { autoAlpha: 0, duration: 2.4 }, 0);
       // About: the headline resolves word by word too, so the whole hero reads in one rhythm
       if (heroPs.length || (document.body.classList.contains('v2') && !document.body.classList.contains('v2-cover') && !document.body.classList.contains('v2-silk'))) tl.from(h1Split.words, { ...blurIn, duration: 1.1, stagger: .08 }, .3);
@@ -93,31 +95,35 @@
 
     if (!hasGsap || reduce) { document.querySelectorAll('.gword').forEach(w => w.classList.add('lit')); return; }
     // ===== Scroll reveals: headlines letter by letter, paragraphs line by line, lists item by item
+    // text that is already on screen when the page opens fades in straight away, one block after another; the rest waits for its turn
+    let onLoad = 0;
+    const opening = el => !el.closest('.dark') && el.getBoundingClientRect().top < innerHeight ? { delay: .5 + .2 * onLoad++ } : null;
     gsap.utils.toArray('[data-reveal]').forEach(el => {
-      const kind = el.dataset.reveal;
+      const kind = el.dataset.reveal, now = opening(el);
       // inside a dark panel, wait until the panel has opened behind the text
       const dark = el.closest('.dark'), early = dark && el.closest('.dark-head');
-      const st = early ? { trigger: dark, start: 'top 45%', once: true } : { trigger: el, start: 'top 85%', once: true };
+      const st = early ? { trigger: dark, start: 'top 45%', once: true } : { trigger: el, start: el.closest('.vprin-black') ? 'top 97%' : 'top 85%', once: true };
+      const when = now || { scrollTrigger: st };
       if (kind === 'chars') {
         const s = split(el, { type: 'words,chars' });
-        gsap.from(s.chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out', scrollTrigger: st, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
+        gsap.from(s.chars, { ...blurIn, duration: 1.1, stagger: .035, ease: 'power2.out', ...when, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
       } else if (kind === 'words') {
         const s = split(el, { type: 'words' });
-        gsap.from(s.words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', scrollTrigger: st, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
+        gsap.from(s.words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', ...when, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
       } else if (kind === 'lines') {
         const s = split(el, { type: 'lines' });
-        gsap.from(s.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out', scrollTrigger: st, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
+        gsap.from(s.lines, { ...blurIn, duration: .9, stagger: .12, ease: 'power2.out', ...when, onComplete: () => s.revert() }).timeScale(TEXT_SPEED);
       } else if (kind === 'items') {
-        gsap.from(el.children, { ...blurIn, duration: .8, stagger: .12, ease: 'power2.out', clearProps: 'filter', scrollTrigger: st }).timeScale(TEXT_SPEED);
+        gsap.from(el.children, { ...blurIn, duration: .8, stagger: .12, ease: 'power2.out', clearProps: 'filter', ...when }).timeScale(TEXT_SPEED);
       } else {
-        gsap.from(el, { ...blurIn, duration: .9, ease: 'power2.out', clearProps: 'filter', scrollTrigger: st });
+        gsap.from(el, { ...blurIn, duration: .9, ease: 'power2.out', clearProps: 'filter', ...when });
       }
     });
 
     // ===== Large statements brighten word by word as they scroll through the view (About v2)
     gsap.utils.toArray('[data-fill]').forEach(el => {
       const words = split(el, { type: 'words', wordsClass: 'word' }).words;
-      gsap.from(words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }).timeScale(TEXT_SPEED);
+      gsap.from(words, { ...blurIn, duration: 1, stagger: .03, ease: 'power2.out', ...(opening(el) || { scrollTrigger: { trigger: el, start: 'top 85%', once: true } }) }).timeScale(TEXT_SPEED);
       gsap.to(words, { color: getComputedStyle(el).getPropertyValue('--fill-to').trim() || '#F4F5F3', stagger: .1, ease: 'none',
         scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 45%', scrub: true } });
     });
