@@ -54,8 +54,8 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 .lede,.work-head p:not(.h2),.proc-head p{color:rgb(244 245 243 / .74)}
 .enq-sub,.svc2-lead,.svc2-close,.split .lead,.incl-copy .lead,body.v2-plain .ahead .lede{color:rgb(22 24 27 / .74)}
 
-/* Process steps: short lines, about 36 characters each, evenly balanced */
-.proc-step p{max-width:17rem;text-wrap:balance}
+/* Process steps: short lines, about 36 characters each, evenly balanced, weight 500 */
+.proc-step p{max-width:17.75rem;text-wrap:balance;font-weight:500}
 
 /* About label: caps, set like the services line in the home hero */
 .ahead-label{text-transform:uppercase;letter-spacing:.04em}
