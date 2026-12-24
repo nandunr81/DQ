@@ -449,6 +449,7 @@
   nav.topbar.on-light .navbar a{color:#4A5056}
   nav.topbar.on-light .navbar a[aria-current="page"],
   nav.topbar.on-light .navbar a:hover{color:#16181B}
+  nav.topbar.on-light .navbar .clip span::after{color:#16181B}   /* the copy that rolls in on hover: black over white, not white */
   nav.topbar.on-light #wordmark{fill:#16181B}
   nav.topbar.on-light .cta-ic{background:#16181B;color:#fff}
   nav.topbar.on-light .navcta::before{background:#16181B}
