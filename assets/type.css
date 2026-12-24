@@ -34,7 +34,7 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 /* Paragraph: body text, navigation, buttons */
 .proc-step p,.svc2-desc span,.work-card p,.idx-item .lead,.idx-item li,.card p,.plist p,.nbox p,.faq .ans p,
 .navbar a,.navcta,.svc2-all{font-size:1rem;line-height:1.5rem;font-weight:400;letter-spacing:0}
-.svc2-all{font-weight:500}   /* a touch heavier, so the label reads clearly on white */
+.navbar a,.navcta,.svc2-all{font-weight:500}   /* a touch heavier, so navigation and labels read clearly */
 
 /* Small: supporting details */
 .ways-head p,.card .attrs li,.bubble,.bubble.sm{font-size:.875rem;line-height:1.25rem;font-weight:400;letter-spacing:0}
