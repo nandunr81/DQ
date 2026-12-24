@@ -818,3 +818,13 @@
   .person p{margin:0;font-size:1rem;line-height:1.5rem;font-weight:500}
   .person-role{color:#16181B}
   .person-bio{color:#4A5056;padding-top:.75rem;max-width:26rem}
+
+  /* ===== About: the numbers run edge to edge and close the black section: one line on top, dividers between the boxes, nothing on
+     the outer edges. The outer boxes start and end on the page margin, so the first number lines up with the headline above. */
+  .vprin-black{padding-bottom:0}
+  .vprin-black .nbox{--edge:3.6rem;margin-inline:0;padding-inline:max(0px,calc((100% - 96.25rem) / 2));border-width:1px 0 0;border-radius:0;box-shadow:none}
+  @media (min-width:1320px){.vprin-black .nbox > li:first-child{padding-left:var(--edge)}.vprin-black .nbox > li:last-child{padding-right:var(--edge)}}
+  @media (min-width:600px) and (max-width:1319px){.vprin-black .nbox > li:nth-child(odd){padding-left:var(--edge)}.vprin-black .nbox > li:nth-child(even){padding-right:var(--edge)}}
+  .vprin-black .nbox p{text-wrap:pretty}
+  @media (max-width:767px){.vprin-black .nbox{--edge:1.25rem}}
+  @media (max-width:599px){.vprin-black .nbox > li:nth-child(n){padding-inline:var(--edge)}}
