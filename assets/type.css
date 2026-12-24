@@ -1,6 +1,14 @@
 /* Digi Quarters · type scale (Dec 2026). The one place that sets text sizes for Home, About and Services.
    Inter Tight throughout. Loads after the page styles. Desktop from 1000px; phones and tablets below that.
    Left alone on purpose: the home hero headline size, the loading screen and the oversized process and stat numbers. */
+/* Colours: the one place for text shades, lines and dark backgrounds on every page (Dec 2026).
+   Headlines, footers and small labels on white: ink. Everything you read on white: ink at 74%.
+   Headlines and links on black: off-white. Everything you read on black: off-white at 74%. */
+:root{
+  --on-white:#16181B;  --on-white-text:rgb(22 24 27 / .74);
+  --on-black:#F4F5F3;  --on-black-text:rgb(244 245 243 / .74);
+  --hairline:#E3E5E7;  --soft:#E3E5E7;  --black:#0B0B0B;
+}
 :root{
   --t-h1:clamp(2.25rem,3.75vw,3.375rem); --t-h1-l:1.075;
   --t-h3:2rem;   --t-h3-l:2.5rem;
@@ -51,8 +59,8 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 
 /* Intro text (Intro paragraph and Large intro): the main text colour at 74%. Set on the colour, not the element's opacity,
    so the reveal animations keep working */
-.lede,.work-head p:not(.h2),.proc-head p{color:rgb(244 245 243 / .74)}
-.enq-sub,.svc2-lead,.svc2-close,.split .lead,.incl-copy .lead,body.v2-plain .ahead .lede{color:rgb(22 24 27 / .74)}
+.lede,.work-head p:not(.h2),.proc-head p{color:var(--on-black-text)}
+.enq-sub,.svc2-lead,.svc2-close,.split .lead,.incl-copy .lead,body.v2-plain .ahead .lede{color:var(--on-white-text)}
 
 /* Process steps: short lines, about 36 characters each, evenly balanced, weight 500 */
 .proc-step p{max-width:17.75rem;text-wrap:balance;font-weight:500}

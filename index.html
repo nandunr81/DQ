@@ -36,11 +36,11 @@
     --fs-display:clamp(3rem,6.1vw,5.5rem); --fs-hero:clamp(2.5rem,4.6vw,4.125rem); --fs-h1:clamp(2.125rem,3.5vw,3.125rem);
     --fs-h2:clamp(1.75rem,2.65vw,2.375rem); --fs-h3:clamp(1.375rem,1.95vw,1.75rem); --fs-h4:clamp(1.125rem,1.46vw,1.3125rem);
     --fs-lede:clamp(1.0625rem,1.39vw,1.25rem); --fs-body:1rem; --fs-small:0.8125rem; --fs-label:0.75rem;
-    --c-head:#F4F5F3; --c-lede:#D6DADD; --c-body:#A9B0B6; --c-meta:#7D858C;
+    --c-head:#F4F5F3; --c-lede:var(--on-black-text); --c-body:var(--on-black-text); --c-meta:#7D858C;
     --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#000000;color:var(--paper);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;height:100%;background:var(--black);color:var(--paper);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   .hero{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
 
@@ -56,7 +56,7 @@
   .navcta{border-radius:0;letter-spacing:.035em}
   .navlogo{display:block;height:2rem;width:auto;overflow:visible}
   .navbar{display:flex;align-items:center;gap:2.5rem;height:3.75rem;padding:0 2.25rem}
-  .navbar a{text-decoration:none;color:#D6DADD;display:inline-flex;align-items:center;min-height:2.75rem}
+  .navbar a{text-decoration:none;color:var(--on-black);display:inline-flex;align-items:center;min-height:2.75rem}
   .navbar a{transition:color 150ms ease}
   @media (hover:hover) and (pointer:fine){.navbar a:hover{color:var(--paper)}}
   .navcta{justify-self:end;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:0.875rem;height:3.75rem;padding:0 0.625rem 0 1.5rem;border-radius:0;text-decoration:none;
@@ -92,7 +92,7 @@
   #orb{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;visibility:hidden}
 
   /* preloader */
-  #preloader{position:fixed;inset:0;z-index:100;background:#000000;color:var(--paper);overflow:hidden}
+  #preloader{position:fixed;inset:0;z-index:100;background:var(--black);color:var(--paper);overflow:hidden}
   /* the track runs corner to corner; two fills grow from opposite corners and meet in the centre, where count and label sit */
   #preloader .pl-bar{position:absolute;left:0;bottom:0;height:0.125rem;width:var(--diag,141vmax);transform-origin:0 50%;transform:rotate(var(--ang,-45deg));background:rgba(244,245,243,.12)}
   #preloader .pl-fill{position:absolute;inset:0;clip-path:inset(0 100% 0 0);background:linear-gradient(90deg,#391C48 0%,#5A1740 12.5%,#A7112A 25%,#DF111D 37.5%,#E82529 50%,#DF111D 62.5%,#A7112A 75%,#5A1740 87.5%,#391C48 100%)}   /* mirrored: the top-right end is the same plum as the bottom-left */
@@ -120,14 +120,14 @@
     transition:clip-path 320ms var(--ease-in-out)}
   /* the label inverts pixel by pixel where the white fill passes under it, so it stays readable mid-tween */
   .navcta>span:first-child{color:#F4F5F3;mix-blend-mode:difference}
-  .cta-ic{display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#F4F5F3;color:#121212;flex:none;
+  .cta-ic{display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#F4F5F3;color:var(--black);flex:none;
     transition:background-color 160ms ease,color 160ms ease}
   .navcta:focus-visible::before{clip-path:inset(var(--hi) round 1.875rem)}
-  .navcta:focus-visible .cta-ic{background:#121212;color:#F4F5F3}
+  .navcta:focus-visible .cta-ic{background:var(--black);color:#F4F5F3}
   @media (hover:hover) and (pointer:fine){
     .navcta:hover::before{clip-path:inset(var(--hi) round 1.875rem);   /* the white pill stops a little inside the button: tighter around the label and circle */
      transition:clip-path 520ms var(--ease-in-out)}
-    .navcta:hover .cta-ic{background:#121212;color:#F4F5F3;transition-duration:200ms}
+    .navcta:hover .cta-ic{background:var(--black);color:#F4F5F3;transition-duration:200ms}
   }
   /* press feedback; 'scale' composes with the intro's GSAP transform instead of fighting it */
   .navcta:active{scale:.97}
@@ -160,7 +160,7 @@
     padding-block:calc(var(--overlap) * .62) clamp(7rem,16vh,12.5rem)}
   .svc2-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(max-content,clamp(27rem,38%,48rem));column-gap:clamp(2.5rem,4vw,4rem);row-gap:3.5rem;align-items:start}
   .svc2-statement{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;color:#16181B;text-wrap:balance}  /* same size as every main headline; a beat wraps only on narrow screens */
-  .svc2-body{margin:clamp(2rem,5vh,3.5rem) 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:#4A5056;max-width:38em;text-wrap:pretty}
+  .svc2-body{margin:clamp(2rem,5vh,3.5rem) 0 0;font-size:clamp(1.0625rem,1.15vw,1.1875rem);line-height:1.6;color:var(--on-white-text);max-width:38em;text-wrap:pretty}
   .svc2-list{list-style:none;margin:0;padding:0}
   .svc2-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:min(2.4rem,6.6vw);font-weight:400;letter-spacing:-0.015em;padding-block:0.25rem}
   .roll{display:block;overflow:hidden;line-height:1.25;height:1.25em}
@@ -177,7 +177,7 @@
   /* service descriptions: hidden under each service, they open below it on hover (or keyboard focus) and push the rest of the list down */
   .svc2-list li{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows 480ms var(--ease-in-out)}
   .svc2-desc{margin:0;min-height:0;overflow:hidden;width:0;min-width:100%}   /* width:0 + min-width:100% keeps the copy from widening the list column */
-  .svc2-desc span{display:block;padding:0.375rem 0 1.25rem;font-size:1.0625rem;line-height:1.5;color:#4A5056;max-width:26rem;text-wrap:pretty;
+  .svc2-desc span{display:block;padding:0.375rem 0 1.25rem;font-size:1.0625rem;line-height:1.5;color:var(--on-white-text);max-width:26rem;text-wrap:pretty;
     opacity:0;transform:translateY(-0.5rem);transition:opacity 320ms ease,transform 480ms var(--ease-in-out)}
   @media (hover:hover) and (pointer:fine){.svc2-list li:hover{grid-template-rows:auto 1fr}.svc2-list li:hover .svc2-desc span{opacity:1;transform:none;transition-delay:80ms}}
   .svc2-list li:has(a:focus-visible){grid-template-rows:auto 1fr}.svc2-list li:has(a:focus-visible) .svc2-desc span{opacity:1;transform:none}
@@ -192,16 +192,16 @@
   /* the fill carries its own white copy of the label, so both labels are plain, sharp text (no blend mode). At rest the fill is
      tucked 3px inside the circle, so the circle has one clean edge */
   .svc2-all::before{content:attr(data-label);content:attr(data-label) / "";position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding-left:1.25rem;white-space:nowrap;
-    background:#121212;color:#fff;border-radius:999px;
+    background:var(--black);color:#fff;border-radius:999px;
     clip-path:inset(calc(var(--cy) + 3px) calc(var(--pr) + 3px) calc(var(--cy) + 3px) calc(100% - var(--pr) - var(--ic) + 3px) round calc(var(--ic) / 2));
     transition:clip-path 320ms var(--ease-in-out)}
-  .svc2-all .dot-ic{position:relative;z-index:2;display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:#121212;color:#fff;flex:none;
+  .svc2-all .dot-ic{position:relative;z-index:2;display:inline-grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:var(--black);color:#fff;flex:none;
     transition:background-color 160ms ease,color 160ms ease}
   .svc2-all:focus-visible::before{clip-path:inset(0 0 0 0 round 1.625rem)}
-  .svc2-all:focus-visible .dot-ic{background:#fff;color:#121212}
+  .svc2-all:focus-visible .dot-ic{background:#fff;color:var(--black)}
   @media (hover:hover) and (pointer:fine){
     .svc2-all:hover::before{clip-path:inset(0 0 0 0 round 1.625rem);transition:clip-path 520ms var(--ease-in-out)}
-    .svc2-all:hover .dot-ic{background:#fff;color:#121212;transition-duration:200ms}
+    .svc2-all:hover .dot-ic{background:#fff;color:var(--black);transition-duration:200ms}
   }
   .svc2-all:active{scale:.97}
   @media (prefers-reduced-motion:reduce){.svc2-all:active{scale:1}}
@@ -246,7 +246,7 @@
   .work-card{will-change:transform}.work-card figcaption{will-change:transform}
   .work-card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.25rem}
   .work-card h3{margin:0;font-weight:600;font-size:clamp(1.25rem,1.7vw,1.75rem);line-height:1.1;letter-spacing:-0.01em}
-  .work-card p{margin:0;font-size:1rem;line-height:1.4;color:#A9AEB3;text-align:right}
+  .work-card p{margin:0;font-size:1rem;line-height:1.4;color:var(--on-black-text);text-align:right}
   @media (max-width:767px){
     .work-card{width:80vw}
     .work-card figcaption{flex-direction:column;gap:.375rem}.work-card p{text-align:left;font-size:.9375rem}
@@ -334,7 +334,7 @@
   .enq-copy{display:contents}
   .enq-title{margin:0;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;color:#16181B}   /* same as the Our Work / How We Work headings */
   @media (max-width:767px){.enq-title br{display:none}}
-  .enq-sub{margin:1.25rem auto 0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;color:#4A5056;max-width:34em}   /* same as their sublines */
+  .enq-sub{margin:1.25rem auto 0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;color:var(--on-white-text);max-width:34em}   /* same as their sublines */
   .enq-list{list-style:none;margin:clamp(2.5rem,6vh,4rem) 0 0;padding:0;display:grid;justify-items:center;row-gap:.5rem}
   .enq-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:clamp(1.75rem,2.9vw,2.75rem);font-weight:400;letter-spacing:-0.015em;padding-block:.25rem}
   .enq-list .roll span::after{color:#FF4A39}
@@ -412,7 +412,7 @@
     .mnav-logo .home{display:inline-flex}
     .mnav-logo .wm{visibility:hidden}   /* in the open menu: the logo mark only, in the same place; the nav keeps the full logo */   /* an exact copy of the nav logo, in the same place, so it stays put when the menu opens */   /* --mt is set on open so the × sits exactly over the menu icon */
     .mnav-links{margin-top:1.5rem;display:flex;flex-direction:column;align-items:flex-end;text-align:right}   /* top right, just below the menu icon, right-aligned */
-    .mnav-links a{display:inline-flex;align-items:center;gap:.75rem;color:#D6DADD;text-decoration:none;font-weight:500;font-size:2rem;line-height:2.25rem;letter-spacing:-0.007em;padding-block:.5rem;
+    .mnav-links a{display:inline-flex;align-items:center;gap:.75rem;color:var(--on-black);text-decoration:none;font-weight:500;font-size:2rem;line-height:2.25rem;letter-spacing:-0.007em;padding-block:.5rem;
       opacity:0;transform:translateY(1rem);transition:opacity 450ms ease,transform 600ms var(--ease-in-out)}
     /* the same hover as the hero links: the word rolls up and a brighter copy rolls in */
     .mnav-links .clip{display:block;overflow:hidden;line-height:1.2;height:1.2em}
@@ -510,11 +510,11 @@
   @media (max-width:374px){.lede,.work-head p,.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.proc-step p{font-size:1.0625rem;line-height:1.5rem}}
   /* ===== Footer: one quiet line at the foot of the contact screen, in the same small mono caps as the hero's bottom bar */
   .site-foot{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding-block:1.5rem;
-    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;line-height:1rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#6E757B}
+    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;line-height:1rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--on-white)}
   .foot-place{justify-self:end}
   .foot-links{display:flex;gap:2rem}   /* the page links, centred (no Start a project here) */
   .foot-links a{color:inherit;text-decoration:none;transition:color 200ms ease;display:inline-flex;align-items:center;min-height:2.75rem}
-  @media (hover:hover) and (pointer:fine){.foot-links a:hover{color:#16181B}}
+  @media (hover:hover) and (pointer:fine){.foot-links a:hover{color:var(--on-white-text)}}
   .foot-links a:focus-visible{outline:2px solid #16181B;outline-offset:4px}
   /* phones: links on their own centred row, copyright and place below */
   @media (max-width:767px){.site-foot{padding-block:1rem 1.25rem;grid-template-columns:1fr 1fr;row-gap:.25rem}
@@ -526,7 +526,7 @@
   .enq-sub,.proc-head p{text-wrap:balance}   /* centred intro lines break evenly (no single word left on the last line) */
   @media (min-width:1000px){.proc-txt{max-width:24rem}}   /* desktop and larger: process step text about 30% narrower (was 34rem) */
 </style>
-<link rel="stylesheet" href="assets/type.css?v=10">
+<link rel="stylesheet" href="assets/type.css?v=11">
 <link rel="stylesheet" href="assets/grid.css?v=3">
 </head>
 <body>
@@ -994,7 +994,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false }); }
 catch (e) { window.dispatchEvent(new Event('dq:bg')); throw e; }   // no WebGL: the page still opens straight away
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-renderer.setClearColor(0x000000, 1);   // flat black behind the silk (the dark top band shows this)
+renderer.setClearColor(0x0B0B0B, 1);   // the site black, #0B0B0B, behind the silk (the dark top band shows this)
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
 camera.position.set(0, 2.2, 6.5);
@@ -1082,7 +1082,7 @@ function silkMaterial(seed, dim, fadeNear, fadeFar){
       float keep = smoothstep(.2, 1.05, s.x * .9 + s.y * .4);
       col *= mix(.06, 1., keep * keep);
       col *= smoothstep(.75, .6, s.y);
-      col *= .8;
+      col = col * .8 + .00335;   // the darkest parts of the silk settle on #0B0B0B, not pure black
       float a = smoothstep(0., .08, vUv.x) * smoothstep(1., .92, vUv.x) * smoothstep(1., .9, vUv.y);
       gl_FragColor = vec4(col, a);
       #include <colorspace_fragment>

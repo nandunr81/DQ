@@ -7,7 +7,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false }); }
 catch (e) { window.dispatchEvent(new Event('dq:bg')); throw e; }   // no WebGL: the page still opens straight away
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-renderer.setClearColor(0x000000, 1);   // flat black behind the silk (the dark top band shows this)
+renderer.setClearColor(0x0B0B0B, 1);   // the site black, #0B0B0B, behind the silk (the dark top band shows this)
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
 camera.position.set(0, 2.2, 6.5);
@@ -95,7 +95,7 @@ function silkMaterial(seed, dim, fadeNear, fadeFar){
       float keep = smoothstep(.2, 1.05, s.x * .9 + s.y * .4);
       col *= mix(.06, 1., keep * keep);
       col *= smoothstep(.75, .6, s.y);
-      col *= .8;
+      col = col * .8 + .00335;   // the darkest parts of the silk settle on #0B0B0B, not pure black
       float a = smoothstep(0., .08, vUv.x) * smoothstep(1., .92, vUv.x) * smoothstep(1., .9, vUv.y);
       gl_FragColor = vec4(col, a);
       #include <colorspace_fragment>
