@@ -166,19 +166,34 @@
      the button was. Back at the hero, it all opens out again. */
   nav.topbar{position:fixed;top:0;left:0;right:0;z-index:60}
   .nav-space{flex:none}
-  nav.topbar #wordmark{transition:opacity 450ms ease}
+  nav.topbar #wordmark{transition:fill 300ms ease,opacity 350ms ease,translate 500ms var(--ease-out)}
   nav.topbar.is-compact #wordmark{opacity:0}
   @media (min-width:981px){
-    /* a plain fade: the links and Start a project fade out, the menu icon fades in (and the reverse back at the hero) */
-    nav.topbar .navbar > a,nav.topbar .navcta > *{transition:opacity 400ms ease}
-    nav.topbar .navcta::before{transition:clip-path 320ms var(--ease-in-out),opacity 400ms ease}   /* keeps its hover fill */
+    /* a fade with a slide: past the hero the links and Start a project slide out to the right, towards the menu icon, one after the
+       other from the right; the icon slides in behind them. Back at the hero it all runs the other way, from the left. */
+    nav.topbar .navbar > a,nav.topbar .navcta{--out:0ms;--in:0ms}
+    nav.topbar .navbar > a:nth-child(1){--out:120ms;--in:60ms}nav.topbar .navbar > a:nth-child(2){--out:90ms;--in:90ms}
+    nav.topbar .navbar > a:nth-child(3){--out:60ms;--in:120ms}nav.topbar .navbar > a:nth-child(4){--out:30ms;--in:150ms}
+    nav.topbar .navcta{--in:180ms;overflow:visible}   /* so the circle is not cut off while it slides */
+    nav.topbar .navbar > a,nav.topbar .navcta > *{transition:opacity 350ms ease var(--in),translate 500ms var(--ease-out) var(--in),background-color 200ms ease,color 200ms ease}
+    nav.topbar .navcta::before{transition:clip-path 320ms var(--ease-in-out),opacity 350ms ease var(--in),translate 500ms var(--ease-out) var(--in)}   /* keeps its hover fill */
+    nav.topbar.is-compact .navbar > a,nav.topbar.is-compact .navcta > *{transition:opacity 300ms ease var(--out),translate 420ms var(--ease-in-out) var(--out),background-color 300ms ease,color 300ms ease}
+    nav.topbar.is-compact .navcta::before{transition:clip-path 320ms var(--ease-in-out),opacity 300ms ease var(--out),translate 420ms var(--ease-in-out) var(--out)}
     nav.topbar.is-compact .navbar,nav.topbar.is-compact .navcta{pointer-events:none}
     nav.topbar.is-compact .navbar > a,nav.topbar.is-compact .navcta > *,nav.topbar.is-compact .navcta::before{opacity:0}
-    nav.topbar .navcta,nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1}   /* same cell: the button folds away, the menu icon draws in */
+    nav.topbar .navcta,nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1}   /* same cell: the button slides away, the menu icon slides in */
     nav.topbar .navmenu{justify-self:end;pointer-events:none}
-    nav.topbar .navmenu span{opacity:0;transition:opacity 400ms ease,background-color 300ms ease}
+    nav.topbar .navmenu span{opacity:0;transition:opacity 250ms ease,translate 350ms var(--ease-in-out),background-color 300ms ease}
     nav.topbar.is-compact .navmenu{pointer-events:auto}
-    nav.topbar.is-compact .navmenu span{opacity:1}
+    nav.topbar.is-compact .navmenu span{opacity:1;transition:opacity 350ms ease 200ms,translate 500ms var(--ease-out) 200ms,background-color 300ms ease}
+  }
+  @media (prefers-reduced-motion:no-preference){   /* the slide itself; with reduced motion it stays a plain fade */
+    nav.topbar.is-compact #wordmark{translate:-90px 0}   /* in the logo's own units: about 15px */
+    @media (min-width:981px){
+      nav.topbar.is-compact .navbar > a,nav.topbar.is-compact .navcta > *,nav.topbar.is-compact .navcta::before{translate:2.5rem 0}
+      nav.topbar .navmenu span{translate:2rem 0}
+      nav.topbar.is-compact .navmenu span{translate:0 0}
+    }
   }
   /* over the white sections the menu lines turn dark so they stay visible */
   nav.topbar.on-light .navmenu span{background:#16181B}
@@ -431,13 +446,13 @@
      About · its own character: white typographic hero, editorial story, staggered numbers, analog clocks
      ===================================================================================== */
   /* header over a white page (only the About hero): dark links, dark wordmark, dark CTA circle */
-  nav.topbar.on-light:not(.is-compact) .navbar a{color:#4A5056}
-  nav.topbar.on-light:not(.is-compact) .navbar a[aria-current="page"],
-  nav.topbar.on-light:not(.is-compact) .navbar a:hover{color:#16181B}
-  nav.topbar.on-light:not(.is-compact) #wordmark{fill:#16181B;transition:fill 300ms ease}
-  nav.topbar.on-light:not(.is-compact) .cta-ic{background:#16181B;color:#fff}
-  nav.topbar.on-light:not(.is-compact) .navcta::before{background:#16181B}
-  nav.topbar.on-light:not(.is-compact) .navcta:focus-visible,nav.topbar.on-light:not(.is-compact) .navbar a:focus-visible{outline-color:#16181B}
+  nav.topbar.on-light .navbar a{color:#4A5056}
+  nav.topbar.on-light .navbar a[aria-current="page"],
+  nav.topbar.on-light .navbar a:hover{color:#16181B}
+  nav.topbar.on-light #wordmark{fill:#16181B}
+  nav.topbar.on-light .cta-ic{background:#16181B;color:#fff}
+  nav.topbar.on-light .navcta::before{background:#16181B}
+  nav.topbar.on-light .navcta:focus-visible,nav.topbar.on-light .navbar a:focus-visible{outline-color:#16181B}
 
   .hero.hero-light{background:#fff;color:#16181B;min-height:100svh;padding-bottom:0}
   .hero.hero-light::after{display:none}
@@ -503,8 +518,8 @@
   @media (max-width:999px){.where-head{grid-template-columns:1fr}.clocks{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:479px){.clock{width:min(100%,9.5rem)}.clock-city{font-size:1.25rem;line-height:1.75rem}}
   .hero-light .herotitle{flex:none}
-  nav.topbar.on-light:not(.is-compact) .navcta>span:first-child{color:#16181B;mix-blend-mode:normal;transition:color 300ms ease}
-  @media (hover:hover) and (pointer:fine){nav.topbar.on-light:not(.is-compact) .navcta:hover>span:first-child{color:#fff}}
+  nav.topbar.on-light .navcta>span:first-child{color:#16181B;mix-blend-mode:normal}
+  @media (hover:hover) and (pointer:fine){nav.topbar.on-light .navcta:hover>span:first-child{color:#fff}}
   .hero-light .lede{flex:none}
   .hero-light .herorow{margin-block:auto}
   .hero-light .bottombar{margin-top:0}
@@ -532,17 +547,17 @@
   @media (max-width:767px){.ahero-copy{padding:8rem 1.25rem 3rem}}
 
   /* header on the About page: full logo dark on the white half, links and CTA white over the panel */
-  body.about nav.topbar.on-light:not(.is-compact) .navbar a{color:rgba(255,255,255,.82)}
-  body.about nav.topbar.on-light:not(.is-compact) .navbar a[aria-current="page"],
-  body.about nav.topbar.on-light:not(.is-compact) .navbar a:hover{color:#fff}
-  body.about nav.topbar.on-light:not(.is-compact) .navbar a[aria-current="page"]::after{background:#fff}
-  body.about nav.topbar.on-light:not(.is-compact) .navcta>span:first-child{color:#fff}
-  body.about nav.topbar.on-light:not(.is-compact) .cta-ic{background:#fff;color:#16181B}
-  body.about nav.topbar.on-light:not(.is-compact) .navcta::before{background:#fff}
-  @media (hover:hover) and (pointer:fine){body.about nav.topbar.on-light:not(.is-compact) .navcta:hover>span:first-child{color:#16181B}}
-  body.about nav.topbar.on-light:not(.is-compact) .navcta:focus-visible,body.about nav.topbar.on-light:not(.is-compact) .navbar a:focus-visible{outline-color:#fff}
+  body.about nav.topbar.on-light .navbar a{color:rgba(255,255,255,.82)}
+  body.about nav.topbar.on-light .navbar a[aria-current="page"],
+  body.about nav.topbar.on-light .navbar a:hover{color:#fff}
+  body.about nav.topbar.on-light .navbar a[aria-current="page"]::after{background:#fff}
+  body.about nav.topbar.on-light .navcta>span:first-child{color:#fff}
+  body.about nav.topbar.on-light .cta-ic{background:#fff;color:#16181B}
+  body.about nav.topbar.on-light .navcta::before{background:#fff}
+  @media (hover:hover) and (pointer:fine){body.about nav.topbar.on-light .navcta:hover>span:first-child{color:#16181B}}
+  body.about nav.topbar.on-light .navcta:focus-visible,body.about nav.topbar.on-light .navbar a:focus-visible{outline-color:#fff}
   body.about nav.topbar.over-panel .navmenu span{background:#fff}
-  @media (max-width:999px){body.about nav.topbar.on-light:not(.is-compact) .navbar a{color:#4A5056}}
+  @media (max-width:999px){body.about nav.topbar.on-light .navbar a{color:#4A5056}}
 
   /* numbers in one straight row */
   .stats-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,3rem);align-items:start}
@@ -556,9 +571,8 @@
   nav.topbar.on-light .home:hover #navmark > g > path,nav.topbar.on-light .home:focus-visible #navmark > g > path{fill:#16181B}
   /* About: "Start a project" hover over the panel — the pill fills white, the arrow circle turns black */
   @media (hover:hover) and (pointer:fine){
-    body.about nav.topbar.on-light:not(.is-compact) .navcta:hover .cta-ic{background:#16181B;color:#fff}
+    body.about nav.topbar.on-light .navcta:hover .cta-ic{background:#16181B;color:#fff}
   }
-  body.about nav.topbar.on-light:not(.is-compact) .cta-ic{transition:background-color 300ms ease,color 300ms ease}
   #markfx{opacity:0;transition:opacity 1.2s ease}#markfx.ready{opacity:1}   /* fades in over the CSS gradient once the scene is ready */
   .js .hero .hero-p{visibility:hidden}
 
