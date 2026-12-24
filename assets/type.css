@@ -26,7 +26,7 @@ body.v2-silk .vprin h2,body.v2-silk .vwhere h2,.vtrack span,.mnav-links a{font-s
 .proc-step{--tl:var(--t-h4-l)}
 
 /* Large intro: once per page */
-body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-weight:400;letter-spacing:-0.0042em}
+body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-weight:500;letter-spacing:-0.0042em}
 
 /* Intro paragraph: the text under a headline */
 .lede,.work-head p:not(.h2),.proc-head p,.enq-sub,.svc2-lead,.svc2-close,.split .lead,.incl-copy .lead{font-size:1.125rem;line-height:1.75rem;font-weight:500;letter-spacing:0.0125rem}
