@@ -1193,11 +1193,8 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
   }
   (window.DQ_READY || Promise.resolve()).then(() => lenis && lenis.start());
   // in-page links glide instead of jumping; empty "#" links do nothing for now
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a) return;
-    const id = a.getAttribute('href'); e.preventDefault();
-    if (id.length < 2) return;
-    const el = document.querySelector(id); if (!el) return;
+  const goTo = (id, now) => {
+    const el = document.getElementById(id.slice(1)); if (!el) return;
     const navH = (document.querySelector('nav.topbar') || {}).offsetHeight || 0;
     const top = r => r.getBoundingClientRect().top + (lenis ? lenis.scroll : scrollY);
     let to = el;   // by default the section's top
@@ -1210,9 +1207,26 @@ if (!reduce) tick(); else { uniforms.uTime.value = 12; render(); }
     } else if (id === '#process') {
       to = Math.max(0, top(document.querySelector('.proc-head')) - navH - 16);
     }
+    if (now) {   // arriving from another page: straight there, no glide
+      window.DQ_NAV_SCROLL = true; setTimeout(() => { window.DQ_NAV_SCROLL = false; }, 400);
+      if (lenis) { lenis.resize(); lenis.scrollTo(to, { immediate: true, force: true }); } else if (typeof to === 'number') scrollTo(0, to); else el.scrollIntoView();
+      return;
+    }
     lenis ? (window.DQ_NAV_SCROLL = true, lenis.scrollTo(to, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4), onComplete: () => { window.DQ_NAV_SCROLL = false; } })) : (typeof to === 'number' ? scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
     history.replaceState(null, '', id === '#hero' ? location.pathname : id);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href'); e.preventDefault();
+    if (id.length > 1) goTo(id);
   });
+  // arriving with a #section in the address (Work or Process, clicked on another page): the browser jumps before the sideways Work
+  // section has its full height, so go to the right place once everything is laid out, unless the visitor is already scrolling
+  if (location.hash.length > 1) {
+    let moved = false; const mark = () => { moved = true; };
+    ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, mark, { passive: true, once: true }));
+    (window.DQ_READY || Promise.resolve()).then(() => document.fonts.ready).then(() => setTimeout(() => { if (!moved) goTo(location.hash, true); }, 60));
+  }
 }
 
 // ===== Section 2 · scroll reveal (text lives in the HTML; only the entrance is animated)
