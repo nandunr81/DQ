@@ -380,14 +380,14 @@
   .idx-media{position:relative;margin-left:calc(-3.6rem - max(0px, (100vw - 96.25rem) / 2));aspect-ratio:5/4;overflow:visible}
   .idx-img{position:absolute;inset:0;overflow:hidden;background:var(--black)}
   .idx-img span{position:absolute;inset:-12%;background:url(../img/silk-gradient.jpg) 50% 50%/cover no-repeat;will-change:transform}
-  .idx-media h2{position:absolute;left:58%;top:50%;transform:translateY(-50%);margin:0;white-space:nowrap;color:#fff;z-index:1}
+  .idx-media h2{position:absolute;left:58%;top:50%;transform:translateY(-50%);margin:0;white-space:nowrap;color:var(--on-black);z-index:1}
   .bigline{display:inline-flex;align-items:center;gap:1rem;color:#F4F5F3;text-decoration:none;font-weight:600;font-size:clamp(2rem,3.75vw,3.5rem);line-height:1.08;letter-spacing:-0.007em;width:max-content}
   .bigline .roll{height:1.08em;line-height:1.08}
   .bigline svg{width:.6em;height:.6em;transition:transform 480ms var(--ease-in-out)}
   @media (hover:hover) and (pointer:fine){.bigline:hover svg{transform:translateX(.25em)}}
   .idx-list{list-style:none;margin:0;padding:0;display:grid;row-gap:clamp(4rem,9vh,6rem)}
   .idx-item{display:grid;grid-template-columns:minmax(9rem,13rem) minmax(0,1fr);column-gap:2rem;row-gap:1rem;scroll-margin-top:8rem}
-  .idx-item h3{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.75rem;line-height:1.5rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+  .idx-item h3{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.75rem;line-height:1.5rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--on-black)}
   .idx-item .lead{color:var(--c-lede);max-width:34rem}
   .idx-item ul{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;row-gap:.25rem}
   .idx-item li{font-size:1rem;line-height:1.5rem;color:#F4F5F3}

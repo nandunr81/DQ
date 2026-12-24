@@ -98,7 +98,7 @@
   #preloader .pl-fill{position:absolute;inset:0;clip-path:inset(0 100% 0 0);background:linear-gradient(90deg,#391C48 0%,#5A1740 12.5%,#A7112A 25%,#DF111D 37.5%,#E82529 50%,#DF111D 62.5%,#A7112A 75%,#5A1740 87.5%,#391C48 100%)}   /* mirrored: the top-right end is the same plum as the bottom-left */
   #preloader .pl-count,#preloader .pl-label{position:absolute;left:0;top:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;font-weight:500;letter-spacing:.04em;white-space:nowrap;will-change:transform}
   #preloader .pl-count{color:var(--paper);font-variant-numeric:tabular-nums;min-width:4ch}
-  #preloader .pl-label{text-transform:uppercase;color:#A9B0B6}
+  #preloader .pl-label{text-transform:uppercase;color:var(--on-black-text)}
   html.is-loading,html.is-loading body{overflow:hidden}
   @media (max-width:768px){.hbr{display:none}}
   @media (min-width:769px){#headline{max-width:none;white-space:nowrap}}
@@ -521,7 +521,7 @@
     .foot-links{grid-column:1 / -1;grid-row:2;justify-self:center;gap:1.5rem}
     .enq .enq-stage{padding-bottom:3rem}
     .site-foot{position:static;padding-block:0 2.5rem}   /* footer follows the contact details, below a separator */
-    .site-foot::before{content:"";grid-column:1 / -1;grid-row:1;height:1px;background:#E3E6E8;margin:0 -1.25rem 1.5rem}   /* runs edge to edge */
+    .site-foot::before{content:"";grid-column:1 / -1;grid-row:1;height:1px;background:var(--hairline);margin:0 -1.25rem 1.5rem}   /* runs edge to edge */
     .foot-copy,.foot-place{grid-row:3;margin-top:.5rem}}
   .enq-sub,.proc-head p{text-wrap:balance}   /* centred intro lines break evenly (no single word left on the last line) */
   @media (min-width:1000px){.proc-txt{max-width:24rem}}   /* desktop and larger: process step text about 30% narrower (was 34rem) */
