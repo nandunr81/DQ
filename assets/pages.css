@@ -829,3 +829,6 @@
   .vprin-black .nbox p{text-wrap:pretty}
   @media (max-width:767px){.vprin-black .nbox{--edge:1.25rem}}
   @media (max-width:599px){.vprin-black .nbox > li:nth-child(n){padding-inline:var(--edge)}}
+
+  /* ===== About: the FAQ headline and its text stay put while the questions scroll, at the same height as "What we hold to." */
+  @media (min-width:1000px){body.v2-plain #faq .copy{position:sticky;top:8rem;align-self:start}}
