@@ -62,3 +62,6 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 
 /* The open menu: links in the headline style (54/600); it scrolls if a very short screen cannot fit them */
 .mnav{overflow-y:auto}
+
+/* About: the paragraphs in the black section, weight 500 */
+.plist p,.nbox p{font-weight:500}
