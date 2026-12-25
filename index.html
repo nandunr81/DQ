@@ -460,6 +460,25 @@
       nav.topbar.is-compact .navmenu span{translate:0 0}
     }
   }
+  /* ===== Sound button: thin upright lines riding a slow wave. Still and dimmed when off, moving and bright when on.
+     One sits before the hero's scroll arrow; the other joins the header, before the menu icon, once the page scrolls. */
+  .bb-cues{display:flex;align-items:center;gap:1rem}
+  .snd{display:inline-grid;place-items:center;height:2.75rem;width:3.25rem;padding:0;border:0;background:transparent;color:#F4F5F3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .snd-wave{display:flex;gap:.125rem;height:1.5rem;align-items:center;opacity:.8;transform:scaleY(.85);transition:opacity 300ms ease,transform 600ms var(--ease-out);
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 18%,#000 82%,rgba(0,0,0,.35));mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 18%,#000 82%,rgba(0,0,0,.35))}
+  .snd-wave i{flex:none;width:.125rem;height:.9375rem;border-radius:1px;background:linear-gradient(to bottom,transparent,currentColor 22%,currentColor 55%,transparent);
+    animation:snd-ride 1.3s cubic-bezier(.37,0,.63,1) calc(var(--i) * -.24s - .55s) infinite alternate paused}
+  @keyframes snd-ride{from{transform:translateY(-.375rem)}to{transform:translateY(.375rem)}}
+  .snd[aria-pressed="true"] .snd-wave{opacity:1;transform:none}
+  .snd[aria-pressed="true"] .snd-wave i{animation-play-state:running}
+  @media (hover:hover) and (pointer:fine){.snd:hover .snd-wave{opacity:1}}
+  .snd:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  nav.topbar .snd-nav{grid-column:-2 / -1;grid-row:1;justify-self:end;margin-right:3rem;opacity:0;visibility:hidden;transition:opacity 250ms ease,visibility 0s linear 250ms,color 300ms ease}
+  nav.topbar.is-compact .snd-nav{opacity:1;visibility:visible;transition:opacity 350ms ease 200ms,color 300ms ease}
+  nav.topbar.on-light .snd-nav{color:#16181B}
+  @media (max-width:980px){nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1}}   /* phones and tablets: the menu icon keeps its place, sharing the cell */
+  @media (max-width:767px){.bb-cues{gap:.25rem}}
+  @media (prefers-reduced-motion:reduce){.snd-wave i{animation-play-state:paused!important}.snd-wave{transition:opacity 300ms ease}}
   /* over the white sections the menu lines turn dark so they stay visible */
   nav.topbar.on-light .navmenu span{background:#16181B}
   nav.topbar.on-light .navmenu:focus-visible{outline-color:#16181B}
@@ -665,6 +684,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
       <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#work"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#process"><span class="clip"><span data-text="Process">Process</span></span></a><a href="about/"><span class="clip"><span data-text="About">About</span></span></a>
     </div>
     <a class="navcta" href="#contact"><span>Let's begin</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <button class="snd snd-nav" type="button" aria-pressed="false" aria-label="Background sound" title="Turn sound on"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i></span></button>
     <button class="navmenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </nav>
 <div class="top-stack"><!-- hero + services, held together while services rests in the middle -->
@@ -683,12 +703,13 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     <div class="bb-wrap">
     <div class="bottombar" id="bottombar">
       <div class="bb-group" aria-label="Our services"><span>Web Design &amp; Development</span><span>E-commerce Stores</span><span>Mobile Apps</span><span>Logo &amp; Brand Identity</span></div>
-      <a class="scrollcue bb-right" href="#services" aria-label="Scroll down to services">
+      <div class="bb-right bb-cues"><button class="snd snd-hero" type="button" aria-pressed="false" aria-label="Background sound" title="Turn sound on"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i></span></button>
+      <a class="scrollcue" href="#services" aria-label="Scroll down to services">
         <svg class="cue" width="14" height="34" viewBox="0 0 14 34" fill="none" aria-hidden="true">
           <path class="cue-line" d="M7 1V32" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
           <path class="cue-head" d="M1.5 26.5L7 32l5.5-5.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-      </a>
+      </a></div>
     </div>
     </div>
   </div>
@@ -1805,6 +1826,79 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
     if (window.gsap) gsap.ticker.add(tone); else { addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); } tone();
   };
   (window.DQ_READY || Promise.resolve()).then(() => setTimeout(ready, 0));
+})();
+</script>
+<script>
+// ===== Sound: off until the visitor turns it on, and nothing is downloaded before that. It follows the scroll:
+//  · hero: a soft airy layer, very quiet at first, then building over 14 seconds
+//  · leaving the hero: the deep layer (which drifts from left to right) fades in early, in full once the dark opens,
+//    with one sweep of air from left to right
+//  · the white enquiry screen: fades to silence
+(() => {
+  const btns = [...document.querySelectorAll('.snd')], AC = window.AudioContext || window.webkitAudioContext;
+  if (!btns.length) return;
+  if (!AC) { btns.forEach(b => b.remove()); return; }
+  const LOOP = 64, PAD = 1, VOL = .8, KEY = 'dq-sound';   // the files hold a second of overlap on each side of the loop
+  const clamp = v => Math.min(1, Math.max(0, v)), ss = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+  const work = document.getElementById('work'), enq = document.getElementById('contact');
+  let ctx, out, rise, light, dark, sweep, loading, on = false, timer = 0, swept = false, offT = 0;
+  const remember = v => { try { v ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY); } catch (e) {} };
+  const paint = () => btns.forEach(b => { b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Turn sound off' : 'Turn sound on'; });
+  const gain = (v, to) => { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; };
+  const load = n => fetch('assets/audio/' + n + '.mp3').then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
+    .then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)));
+  const build = () => {
+    ctx = new AC(); out = gain(0, ctx.destination); rise = gain(.16, out); light = gain(0, rise); dark = gain(0, rise);
+    return Promise.all(['hero', 'dark', 'sweep'].map(load)).then(([h, d, s]) => {
+      sweep = s;
+      [[h, light], [d, dark]].forEach(([buf, g]) => {
+        const n = ctx.createBufferSource(); n.buffer = buf; n.loop = true; n.loopStart = PAD / 2; n.loopEnd = PAD / 2 + LOOP; n.connect(g); n.start(0, PAD / 2);
+      });
+    });
+  };
+  // where the visitor is: d = 0 airy → 1 deep, end = 0 → 1 as the white screen covers the dark
+  const place = () => {
+    const vh = innerHeight, sy = window.lenis ? lenis.scroll : scrollY;
+    const open = window.DQ_OPEN ? window.DQ_OPEN.progress() : clamp(1 - work.getBoundingClientRect().top / vh);
+    const end = enq.classList.contains('is-live') ? (window.DQ_ENQ_H || 0) : clamp((vh - enq.getBoundingClientRect().top) / (Math.min(vh, enq.offsetHeight) * .8));
+    return { d: Math.max(.75 * ss((sy / vh - .15) / .85), ss(open)), open, end: ss(end) };
+  };
+  const follow = jump => {
+    const p = place(), t = ctx.currentTime, tau = jump === true ? .01 : .5;
+    light.gain.setTargetAtTime(Math.cos(p.d * Math.PI / 2) * (1 - p.end), t, tau);
+    dark.gain.setTargetAtTime(Math.sin(p.d * Math.PI / 2) * (1 - p.end), t, tau);
+    if (jump === true) swept = p.open > .1;
+    else if (!swept && p.open > .1) { swept = true; const n = ctx.createBufferSource(); n.buffer = sweep; n.connect(rise); n.start(); }
+    else if (swept && p.open < .02) swept = false;   // back above the dark: the sweep can play again
+  };
+  const level = (g, v, tau) => { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v, t, tau); };
+  const start = () => {
+    clearTimeout(offT); on = true; paint(); remember(true);
+    loading = loading || build();
+    ctx.resume();   // inside the click, as phones require
+    loading.then(() => {
+      if (!on) return;
+      const t = ctx.currentTime;
+      rise.gain.cancelScheduledValues(t); rise.gain.setValueAtTime(.16, t); rise.gain.exponentialRampToValueAtTime(1, t + 14);
+      follow(true); level(out, VOL, .6);
+      clearInterval(timer); timer = setInterval(follow, 100);
+    }).catch(() => { loading = null; if (ctx) ctx.close(); ctx = null; on = false; paint(); remember(false); });
+  };
+  const stop = () => {
+    on = false; paint(); remember(false); clearInterval(timer);
+    if (!ctx) return;
+    level(out, 0, .25); offT = setTimeout(() => { if (!on && ctx) ctx.suspend(); }, 1500);
+  };
+  btns.forEach(b => b.addEventListener('click', () => on ? stop() : start()));
+  document.addEventListener('visibilitychange', () => { if (ctx && on) document.hidden ? ctx.suspend() : ctx.resume(); });
+  // turned on earlier in this visit: it comes back with the first click or key press (browsers allow sound only after one)
+  let was = false; try { was = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (was) {
+    const go = e => { removeEventListener('click', go, true); removeEventListener('keydown', go, true);
+      if (!on && !(e.target.closest && e.target.closest('.snd,a[href]:not([href^="#"])'))) start(); };
+    addEventListener('click', go, true); addEventListener('keydown', go, true);
+  }
+  window.DQ_SOUND = () => ({ on, state: ctx && ctx.state, light: light && light.gain.value, dark: dark && dark.gain.value, rise: rise && rise.gain.value, out: out && out.gain.value, swept });
 })();
 </script>
 </body>
