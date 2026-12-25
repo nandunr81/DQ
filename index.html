@@ -460,12 +460,13 @@
       nav.topbar.is-compact .navmenu span{translate:0 0}
     }
   }
-  /* ===== Sound button: four small bars (14px wide). Low and still when off, rising and falling when on.
+  /* ===== Sound button: four small bars (14px wide). Still at uneven heights when off, like a paused equaliser; rising and falling when on.
      One sits before the hero's scroll arrow; the other joins the header, before the menu icon, once the page scrolls. */
   .bb-cues{display:flex;align-items:center;gap:.125rem}
   .snd{display:inline-grid;place-items:center;height:2.75rem;width:2.75rem;padding:0;border:0;background:transparent;color:#F4F5F3;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .snd-wave{display:flex;gap:.125rem;height:.75rem;opacity:.8;transition:opacity 300ms ease}
-  .snd-wave i{flex:none;width:.125rem;height:.75rem;background:currentColor;transform:scaleY(.3);transition:transform 300ms var(--ease-out)}
+  .snd-wave i{flex:none;width:.125rem;height:.75rem;background:currentColor;transform:scaleY(var(--rest));transition:transform 300ms var(--ease-out)}
+  .snd-wave i:nth-child(1){--rest:.5}.snd-wave i:nth-child(2){--rest:1}.snd-wave i:nth-child(3){--rest:.6667}.snd-wave i:nth-child(4){--rest:.3333}   /* off: 6, 12, 8 and 4px, like a paused equaliser */
   @keyframes snd-bar{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
   .snd[aria-pressed="true"] .snd-wave{opacity:1}
   .snd[aria-pressed="true"] .snd-wave i{animation:snd-bar .9s ease-in-out calc(var(--i) * -.37s - .3s) infinite alternate}
