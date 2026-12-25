@@ -600,9 +600,9 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     const dt = Math.min((now - last) / 1000, .1); last = now;
     shown += (target - shown) * (1 - Math.exp(-dt * 7));   // time-based, so slow devices still finish on time
     if (target - shown < .4) shown = target;
-    const v = Math.round(shown);
+    const v = Math.floor(shown);                       // 100 only once the lines have really met
     countEl.textContent = v + '%';
-    const half = 100 - shown / 2;                      // each fill covers half the line at 100%
+    const half = 100 - shown / 2 - (shown >= 100 ? .15 : 0);   // each fill covers half the line at 100%, with a hair of overlap so no seam shows
     fillEl.style.clipPath = 'inset(0 ' + half + '% 0 0)';
     fillEl2.style.clipPath = 'inset(0 0 0 ' + half + '%)';
     place();
