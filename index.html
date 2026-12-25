@@ -76,16 +76,14 @@
   .scrollcue{transition:color 150ms ease}
   @media (hover:hover) and (pointer:fine){.scrollcue:hover{color:var(--paper)!important}}
   /* the arrow hangs from the bar's hairline: same 1px weight, colour and opacity, and it doesn't move.
-     Every few seconds a band of full opacity travels down it, from the hairline to the tip */
+     Every few seconds a long band of full opacity travels down it, from the hairline to the tip; faster on hover */
   .cue{position:absolute;top:1px;right:0;bottom:.3125rem;width:11px;color:#F4F5F3}
   .cue>span{position:absolute;inset:0}
   .cue b{position:absolute;top:0;bottom:1px;left:5px;width:1px;background:currentColor}
   .cue svg{position:absolute;left:0;bottom:0;display:block}
-  .cue-base{opacity:.28;transition:opacity 250ms ease}
-  .cue-glow{-webkit-mask:linear-gradient(transparent,#000 50%,transparent) 0 -100%/100% 60% no-repeat;mask:linear-gradient(transparent,#000 50%,transparent) 0 -100%/100% 60% no-repeat;animation:cue-glow 3.6s cubic-bezier(.45,0,.4,1) infinite}
-  @keyframes cue-glow{0%{-webkit-mask-position:0 -150%;mask-position:0 -150%}65%,100%{-webkit-mask-position:0 250%;mask-position:0 250%}}
-  @media (hover:hover) and (pointer:fine){.scrollcue:hover .cue-base{opacity:1}}
-  .scrollcue:focus-visible .cue-base{opacity:1}
+  .cue-base{opacity:.28}
+  .cue-glow{-webkit-mask:linear-gradient(transparent,#000 38%,#000 62%,transparent) 0 -1000%/100% 90% no-repeat;mask:linear-gradient(transparent,#000 38%,#000 62%,transparent) 0 -1000%/100% 90% no-repeat;animation:cue-glow 3.6s cubic-bezier(.45,0,.4,1) infinite}
+  @keyframes cue-glow{0%{-webkit-mask-position:0 -900%;mask-position:0 -900%}72%,100%{-webkit-mask-position:0 1000%;mask-position:0 1000%}}
   @media (prefers-reduced-motion:reduce){.cue-glow{animation:none;opacity:0}}
   @media (max-width:768px){.bottombar{grid-template-columns:1fr}.bb-right{justify-self:start}
     .navlogo{height:1.75rem}.navcta{height:3rem;padding:0 0.375rem 0 1rem;font-size:0.9375rem}nav.topbar{padding-top:2rem}}
@@ -473,7 +471,7 @@
   }
   /* ===== Sound button: four small bars (14px wide). Still at uneven heights when off, like a paused equaliser; rising and falling when on.
      One sits before the hero's scroll arrow; the other joins the header, before the menu icon, once the page scrolls. */
-  .bb-cues{display:flex;align-items:center;gap:.125rem}
+  .bb-cues{display:flex;align-items:center;gap:.75rem}
   .snd{display:inline-grid;place-items:center;height:2.75rem;width:2.75rem;padding:0;border:0;background:transparent;color:#F4F5F3;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .snd-wave{display:flex;gap:.125rem;height:.75rem;opacity:.8;transition:opacity 300ms ease}
   .snd-wave i{flex:none;width:.125rem;height:.75rem;background:currentColor;transform:scaleY(var(--rest));transition:transform 300ms var(--ease-out)}
@@ -487,7 +485,7 @@
   nav.topbar.is-compact .snd-nav{opacity:1;visibility:visible;transition:opacity 350ms ease 200ms,color 300ms ease}
   nav.topbar.on-light .snd-nav{color:#16181B}
   @media (max-width:980px){nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1}}   /* phones and tablets: the menu icon keeps its place, sharing the cell */
-  @media (max-width:767px){.bb-cues{gap:0}}
+  @media (max-width:767px){.bb-cues{gap:.625rem}}
   @media (prefers-reduced-motion:reduce){.snd-wave i{animation-play-state:paused!important}}
   /* over the white sections the menu lines turn dark so they stay visible */
   nav.topbar.on-light .navmenu span{background:#16181B}
@@ -1829,6 +1827,18 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
     if (window.gsap) gsap.ticker.add(tone); else { addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); } tone();
   };
   (window.DQ_READY || Promise.resolve()).then(() => setTimeout(ready, 0));
+})();
+</script>
+<script>
+// ===== Hero arrow: on hover (or keyboard focus) the glow runs 2.5x faster, changing speed without a jump
+(() => {
+  const link = document.querySelector('.scrollcue'), glow = link && link.querySelector('.cue-glow');
+  if (!glow || !glow.getAnimations) return;
+  const speed = v => glow.getAnimations().forEach(a => a.updatePlaybackRate(v));
+  link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') speed(2.5); });
+  link.addEventListener('pointerleave', () => speed(1));
+  link.addEventListener('focus', () => { if (link.matches(':focus-visible')) speed(2.5); });
+  link.addEventListener('blur', () => speed(1));
 })();
 </script>
 <script>
