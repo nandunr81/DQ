@@ -180,6 +180,20 @@
   /* hover: the hovered service stays black (the roll is a movement cue only) and the other services fade to light grey */
   .svc2-list .roll span::after{color:inherit}
   .svc2-list a{transition:color 420ms ease}
+  /* a gentle magnifier: the active service keeps its size, its neighbours are a little smaller, and those further away smaller still */
+  @media (prefers-reduced-motion:no-preference){
+    .svc2-list .roll{scale:var(--mag,1);transform-origin:0 50%;transition:scale 520ms var(--ease-out)}   /* on the text, not the link: the entrance animation owns the link's transform */
+    @media (hover:hover) and (pointer:fine){
+      .svc2-list:has(li:hover) li{--mag:.85}
+      .svc2-list:has(li:hover) li:has(+ li + li:hover),.svc2-list:has(li:hover) li:hover + li + li{--mag:.89}
+      .svc2-list:has(li:hover) li:has(+ li:hover),.svc2-list:has(li:hover) li:hover + li{--mag:.94}
+      .svc2-list:has(li:hover) li:hover{--mag:1}
+    }
+    .svc2-list:has(a:focus-visible) li{--mag:.85}
+    .svc2-list:has(a:focus-visible) li:has(+ li + li a:focus-visible),.svc2-list:has(a:focus-visible) li:has(a:focus-visible) + li + li{--mag:.89}
+    .svc2-list:has(a:focus-visible) li:has(+ li a:focus-visible),.svc2-list:has(a:focus-visible) li:has(a:focus-visible) + li{--mag:.94}
+    .svc2-list:has(a:focus-visible) li:has(a:focus-visible){--mag:1}
+  }
   @media (hover:hover) and (pointer:fine){.svc2-list:has(li:hover) li:not(:hover) > a{color:#B9BEC3}}
   .svc2-list:has(a:focus-visible) li:not(:has(a:focus-visible)) > a{color:#B9BEC3}
   .svc2-list a:focus-visible,.svc2-all:focus-visible{outline:2px solid #16181B;outline-offset:4px}
@@ -487,7 +501,7 @@
   /* logomark on hover: white over the dark, black over the white screens. This shape sits under the gradient; it goes back to white
      only after the gradient has returned, so nothing flashes and no dark edge shows around the coloured mark */
   nav.topbar #navmark g > path{transition:fill 0s linear 750ms}
-  nav.topbar.on-white .home:is(:hover,:focus-visible) #navmark g > path{fill:#16181B;transition-delay:0s}
+  nav.topbar.on-light .home:is(:hover,:focus-visible) #navmark g > path{fill:#16181B;transition-delay:0s}
   @media (max-width:980px){nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1}}   /* phones and tablets: the menu icon keeps its place, sharing the cell */
   @media (max-width:767px){.bb-cues{gap:.625rem}}
   @media (prefers-reduced-motion:reduce){.snd-wave i{animation-play-state:paused!important}}
@@ -1824,9 +1838,8 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
       const openP = window.DQ_OPEN ? window.DQ_OPEN.progress() : 0;
       const light = live ? (under(svc, y) && openP <= .12) || (window.DQ_ENQ_H || 0) > .97   // larger screens: the dark and the white sheet are layers
                          : under(svc, y) || under(enq, y);                                  // phones: plain sections
-      nav.classList.toggle('on-light', light);
-      // for the logo: white enough behind it for a black mark, so not yet in the dark part of the hero-to-services fade
-      nav.classList.toggle('on-white', light && hero.getBoundingClientRect().bottom - y < innerHeight * (innerWidth < 768 ? .08 : .15));
+      // white enough for dark icons and a black logo: not yet in the dark part of the hero-to-services fade
+      nav.classList.toggle('on-light', light && hero.getBoundingClientRect().bottom - y < innerHeight * (innerWidth < 768 ? .08 : .15));
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tone); };
     // checked every frame (cheap: a few measurements), so it also follows the scroll-linked animations as they settle
