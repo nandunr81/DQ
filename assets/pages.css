@@ -122,7 +122,7 @@
   .enq-sub{margin:1.25rem auto 0;font-size:clamp(1.125rem,1.25vw,1.5rem);line-height:1.4;letter-spacing:0.03rem;color:var(--on-white-text);max-width:34em}   /* same as their sublines */
   .enq-list{list-style:none;margin:clamp(2.5rem,6vh,4rem) 0 0;padding:0;display:grid;justify-items:center;row-gap:.5rem}
   .enq-list a{display:inline-flex;white-space:nowrap;color:#16181B;text-decoration:none;font-size:clamp(1.75rem,2.9vw,2.75rem);font-weight:400;letter-spacing:-0.015em;padding-block:.25rem}
-  .enq-list .roll span::after{color:#FF4A39}
+  .enq-list .roll span::after{color:#FC3224}
   @media (hover:hover) and (pointer:fine){.enq-list a:hover .roll span{transform:translateY(-100%)}}
   .enq-list a:focus-visible .roll span{transform:translateY(-100%)}
   .enq-list a:focus-visible{outline:2px solid #16181B;outline-offset:4px}
@@ -677,7 +677,7 @@
   .vprin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2.5rem,6vw,7rem);align-items:start}
   .vprin h2{position:sticky;top:8rem}
   .plist{list-style:none;margin:0;padding:0}
-  .plist li{padding:0 0 clamp(2.5rem,5vh,3.5rem);margin-bottom:clamp(2.5rem,5vh,3.5rem);border-bottom:1px solid rgba(244,245,243,.16)}
+  .plist li{padding:0 0 clamp(2.5rem,5vh,3.5rem);margin-bottom:clamp(2.5rem,5vh,3.5rem);border-bottom:1px solid rgba(244,245,243,.2)}
   .plist li:last-child{margin-bottom:0}
   .plist h3{margin:0 0 1.25rem;font-weight:400;font-size:2rem;line-height:2.5rem;letter-spacing:-0.015em;color:#F4F5F3}
   .plist p{margin:0;font-size:1.125rem;line-height:1.75rem;color:var(--on-black-text);max-width:36rem}
@@ -740,7 +740,7 @@
   .vprin-black{background:#0B0B0B;color:#F4F5F3;padding-block:clamp(7rem,16vh,11rem)}
   .vprin-black .vprin{padding-bottom:0}
   body.v2-silk .vprin-black .vprin h2{position:static;color:#F4F5F3}
-  .vprin-black .plist li{border-bottom-color:rgba(244,245,243,.16)}
+  .vprin-black .plist li{border-bottom-color:rgba(244,245,243,.2)}
   .vprin-black .plist h3{color:#F4F5F3}
   .vprin-black .plist p{color:var(--on-black-text)}
   body.v2-silk .vnums{padding-top:clamp(6rem,14vh,9rem)}
@@ -777,13 +777,13 @@
   /* About, black section: the headline stays put beside the points, and the numbers close the section */
   .vprin-black{position:relative;isolation:isolate}
   .vprin-black .plist li:last-child{padding-bottom:0;border-bottom:0}
-  .vprin-black .nbox{margin-top:clamp(5rem,12vh,7rem);border-color:rgba(244,245,243,.16)}
+  .vprin-black .nbox{margin-top:clamp(5rem,12vh,7rem);border-color:rgba(244,245,243,.2)}
   .vprin-black .nbox h3{color:#F4F5F3}
   .vprin-black .nbox p{color:var(--on-black-text)}
-  .vprin-black .nbox li + li,.vprin-black .nbox li + li::before{border-color:rgba(244,245,243,.16)}
+  .vprin-black .nbox li + li,.vprin-black .nbox li + li::before{border-color:rgba(244,245,243,.2)}
   @media (min-width:1000px){
     body.v2-silk .vprin-black .vprin h2{position:sticky;top:8rem}   /* let go where the points end, just above the numbers */
-    .vprin-black .nbox li + li::before{background:rgba(244,245,243,.16)}
+    .vprin-black .nbox li + li::before{background:rgba(244,245,243,.2)}
   }
   /* the numbers box: frosted glass; the separators run the full height, from the top line to the bottom line */
   .vprin-black .nbox{padding-block:0;border-color:rgba(244,245,243,.2);
