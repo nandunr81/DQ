@@ -72,10 +72,21 @@
   .bottombar::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;transform:translateX(-50%);background:rgba(244,245,243,.28)}
   .bb-group{display:flex;gap:0.625rem clamp(1.5rem,5vw,7.5rem);align-items:center;flex-wrap:wrap;opacity:.8}
   .bb-right{justify-self:end}
-  .scrollcue{display:inline-flex;align-items:center;gap:0.875rem;min-height:2.75rem;color:var(--c-lede)!important}
+  .scrollcue{display:inline-flex;align-items:center;gap:0.875rem;min-width:.875rem;min-height:2.75rem;color:var(--c-lede)!important}
   .scrollcue{transition:color 150ms ease}
   @media (hover:hover) and (pointer:fine){.scrollcue:hover{color:var(--paper)!important}}
-  .cue{overflow:visible}
+  /* the arrow hangs from the bar's hairline: same 1px weight, colour and opacity, and it doesn't move.
+     Every few seconds a band of full opacity travels down it, from the hairline to the tip */
+  .cue{position:absolute;top:1px;right:0;bottom:.3125rem;width:11px;color:#F4F5F3}
+  .cue>span{position:absolute;inset:0}
+  .cue b{position:absolute;top:0;bottom:1px;left:5px;width:1px;background:currentColor}
+  .cue svg{position:absolute;left:0;bottom:0;display:block}
+  .cue-base{opacity:.28;transition:opacity 250ms ease}
+  .cue-glow{-webkit-mask:linear-gradient(transparent,#000 50%,transparent) 0 -100%/100% 60% no-repeat;mask:linear-gradient(transparent,#000 50%,transparent) 0 -100%/100% 60% no-repeat;animation:cue-glow 3.6s cubic-bezier(.45,0,.4,1) infinite}
+  @keyframes cue-glow{0%{-webkit-mask-position:0 -150%;mask-position:0 -150%}65%,100%{-webkit-mask-position:0 250%;mask-position:0 250%}}
+  @media (hover:hover) and (pointer:fine){.scrollcue:hover .cue-base{opacity:1}}
+  .scrollcue:focus-visible .cue-base{opacity:1}
+  @media (prefers-reduced-motion:reduce){.cue-glow{animation:none;opacity:0}}
   @media (max-width:768px){.bottombar{grid-template-columns:1fr}.bb-right{justify-self:start}
     .navlogo{height:1.75rem}.navcta{height:3rem;padding:0 0.375rem 0 1rem;font-size:0.9375rem}nav.topbar{padding-top:2rem}}
   .bottombar a{color:var(--paper);text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem}
@@ -492,7 +503,7 @@
     /* phones: the scroll arrow sits in the bottom-right corner of the hero, beside the service tags, at about 70% size */
     .bottombar{grid-template-columns:1fr auto;align-items:end}
     .bottombar .bb-right{justify-self:end;align-self:end}
-    .bottombar .cue{width:10px;height:24px}
+    .bottombar .cue{bottom:.625rem}
     /* hero: sized to the visible screen (svh, which leaves out the browser's address bar and toolbar), so the headline, intro
        and bottom bar all sit at the bottom of the first screen, readable without scrolling */
     .hero{min-height:calc(100svh + var(--fade))}
@@ -704,10 +715,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
       <div class="bb-group" aria-label="Our services"><span>Web Design &amp; Development</span><span>E-commerce Stores</span><span>Mobile Apps</span><span>Logo &amp; Brand Identity</span></div>
       <div class="bb-right bb-cues"><button class="snd snd-hero" type="button" aria-pressed="false" aria-label="Background sound" title="Turn sound on"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></button>
       <a class="scrollcue" href="#services" aria-label="Scroll down to services">
-        <svg class="cue" width="14" height="34" viewBox="0 0 14 34" fill="none" aria-hidden="true">
-          <path class="cue-line" d="M7 1V32" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-          <path class="cue-head" d="M1.5 26.5L7 32l5.5-5.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <span class="cue" aria-hidden="true"><span class="cue-base"><b></b><svg width="11" height="6" viewBox="0 0 11 6" fill="none" stroke="currentColor"><path d="M.5 .5L5.5 5.5L10.5 .5"/></svg></span><span class="cue-glow"><b></b><svg width="11" height="6" viewBox="0 0 11 6" fill="none" stroke="currentColor"><path d="M.5 .5L5.5 5.5L10.5 .5"/></svg></span></span>
       </a></div>
     </div>
     </div>
@@ -901,10 +909,6 @@ function init(){
       gsap.fromTo('.qgrad', { attr: { x: -39 } }, { attr: { x: -4 }, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 }).progress(.5),
       gsap.fromTo('.qgrad', { attr: { y: -51 } }, { attr: { y: -7 }, duration: 4.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }).progress(.99)
     );
-    gsap.to('.cue', { y: 5, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    gsap.timeline({ repeat: -1, repeatDelay: .3 })
-      .fromTo('.cue-line', { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', duration: 1.2, ease: 'power2.inOut' })
-      .to('.cue-line', { drawSVG: '100% 100%', duration: 1.0, ease: 'power2.inOut' }, '+=.5');
     playIntro();
 
     // logo: the gradient mark flows on its own; on hover it turns plain white
