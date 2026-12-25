@@ -78,4 +78,5 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 .site-foot .foot-copy,.site-foot .foot-place{color:var(--on-white-text)}
 
 /* About: a line across the page above the footer */
-body.v2-plain .vfoot{border-top:1px solid var(--hairline);padding-block:1.5rem}
+body.v2-plain .enq{overflow-x:clip}
+body.v2-plain .site-foot::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;transform:translateX(-50%);background:var(--hairline)}

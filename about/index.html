@@ -27,7 +27,7 @@
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
 
 <link rel="stylesheet" href="../assets/pages.css?v=13">
-<link rel="stylesheet" href="../assets/type.css?v=13">
+<link rel="stylesheet" href="../assets/type.css?v=14">
 <link rel="stylesheet" href="../assets/grid.css?v=3">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -177,15 +177,26 @@
 
 </main>
 
-<div class="vwhite light" id="contact">
-<div class="vfoot">
+<!-- ===== Enquiry ===== -->
+<section class="enq" id="contact" aria-labelledby="contact-title">
+  <div class="enq-stage">
+    <div class="wrap enq-grid">
+      <div class="enq-copy">
+        <h2 class="enq-title" id="contact-title" data-reveal="chars">Have a vision worth building?</h2>
+        <p class="enq-sub" data-reveal="lines">Tell us what you're planning. We'll get back to you within one working day.</p>
+      </div>
+      <ul class="enq-list" data-reveal="items">
+        <li><a href="mailto:hello@digiquarters.com"><span class="roll"><span data-text="hello@digiquarters.com">hello@digiquarters.com</span></span></a></li>
+        <li><a href="tel:+94000000000"><span class="roll"><span data-text="+94 00 000 0000">+94 00 000 0000</span></span></a></li>
+      </ul>
+    </div>
+  </div>
   <footer class="wrap site-foot">
-    <span class="foot-copy">&copy; <span id="foot-year">2026</span> Digi Quarters &middot; hello@digiquarters.com</span>
+    <span class="foot-copy">&copy; <span id="foot-year">2026</span> Digi Quarters</span>
     <nav class="foot-links" aria-label="Footer"><a href="../services/">Services</a><a href="../#work">Work</a><a href="../#process">Process</a><a href="../about/">About</a></nav>
     <span class="foot-place">Colombo, Sri Lanka</span>
   </footer>
-</div>
-</div>
+</section>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
