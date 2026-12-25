@@ -460,25 +460,23 @@
       nav.topbar.is-compact .navmenu span{translate:0 0}
     }
   }
-  /* ===== Sound button: thin upright lines riding a slow wave. Still and dimmed when off, moving and bright when on.
+  /* ===== Sound button: four small bars (14px wide). Low and still when off, rising and falling when on.
      One sits before the hero's scroll arrow; the other joins the header, before the menu icon, once the page scrolls. */
-  .bb-cues{display:flex;align-items:center;gap:1rem}
-  .snd{display:inline-grid;place-items:center;height:2.75rem;width:3.25rem;padding:0;border:0;background:transparent;color:#F4F5F3;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .snd-wave{display:flex;gap:.125rem;height:1.5rem;align-items:center;opacity:.8;transform:scaleY(.85);transition:opacity 300ms ease,transform 600ms var(--ease-out);
-    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 18%,#000 82%,rgba(0,0,0,.35));mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 18%,#000 82%,rgba(0,0,0,.35))}
-  .snd-wave i{flex:none;width:.125rem;height:.9375rem;border-radius:1px;background:linear-gradient(to bottom,transparent,currentColor 22%,currentColor 55%,transparent);
-    animation:snd-ride 1.3s cubic-bezier(.37,0,.63,1) calc(var(--i) * -.24s - .55s) infinite alternate paused}
-  @keyframes snd-ride{from{transform:translateY(-.375rem)}to{transform:translateY(.375rem)}}
-  .snd[aria-pressed="true"] .snd-wave{opacity:1;transform:none}
-  .snd[aria-pressed="true"] .snd-wave i{animation-play-state:running}
+  .bb-cues{display:flex;align-items:center;gap:.125rem}
+  .snd{display:inline-grid;place-items:center;height:2.75rem;width:2.75rem;padding:0;border:0;background:transparent;color:#F4F5F3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .snd-wave{display:flex;gap:.125rem;height:.75rem;opacity:.8;transition:opacity 300ms ease}
+  .snd-wave i{flex:none;width:.125rem;height:.75rem;background:currentColor;transform:scaleY(.3);transition:transform 300ms var(--ease-out)}
+  @keyframes snd-bar{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+  .snd[aria-pressed="true"] .snd-wave{opacity:1}
+  .snd[aria-pressed="true"] .snd-wave i{animation:snd-bar .9s ease-in-out calc(var(--i) * -.37s - .3s) infinite alternate}
   @media (hover:hover) and (pointer:fine){.snd:hover .snd-wave{opacity:1}}
   .snd:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-  nav.topbar .snd-nav{grid-column:-2 / -1;grid-row:1;justify-self:end;margin-right:3rem;opacity:0;visibility:hidden;transition:opacity 250ms ease,visibility 0s linear 250ms,color 300ms ease}
+  nav.topbar .snd-nav{grid-column:-2 / -1;grid-row:1;justify-self:end;margin-right:2.5rem;opacity:0;visibility:hidden;transition:opacity 250ms ease,visibility 0s linear 250ms,color 300ms ease}
   nav.topbar.is-compact .snd-nav{opacity:1;visibility:visible;transition:opacity 350ms ease 200ms,color 300ms ease}
   nav.topbar.on-light .snd-nav{color:#16181B}
   @media (max-width:980px){nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1}}   /* phones and tablets: the menu icon keeps its place, sharing the cell */
-  @media (max-width:767px){.bb-cues{gap:.25rem}}
-  @media (prefers-reduced-motion:reduce){.snd-wave i{animation-play-state:paused!important}.snd-wave{transition:opacity 300ms ease}}
+  @media (max-width:767px){.bb-cues{gap:0}}
+  @media (prefers-reduced-motion:reduce){.snd-wave i{animation-play-state:paused!important}}
   /* over the white sections the menu lines turn dark so they stay visible */
   nav.topbar.on-light .navmenu span{background:#16181B}
   nav.topbar.on-light .navmenu:focus-visible{outline-color:#16181B}
@@ -684,7 +682,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
       <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#work"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#process"><span class="clip"><span data-text="Process">Process</span></span></a><a href="about/"><span class="clip"><span data-text="About">About</span></span></a>
     </div>
     <a class="navcta" href="#contact"><span>Let's begin</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <button class="snd snd-nav" type="button" aria-pressed="false" aria-label="Background sound" title="Turn sound on"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i></span></button>
+    <button class="snd snd-nav" type="button" aria-pressed="false" aria-label="Background sound" title="Turn sound on"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></button>
     <button class="navmenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </nav>
 <div class="top-stack"><!-- hero + services, held together while services rests in the middle -->
@@ -703,7 +701,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     <div class="bb-wrap">
     <div class="bottombar" id="bottombar">
       <div class="bb-group" aria-label="Our services"><span>Web Design &amp; Development</span><span>E-commerce Stores</span><span>Mobile Apps</span><span>Logo &amp; Brand Identity</span></div>
-      <div class="bb-right bb-cues"><button class="snd snd-hero" type="button" aria-pressed="false" aria-label="Background sound" title="Turn sound on"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i></span></button>
+      <div class="bb-right bb-cues"><button class="snd snd-hero" type="button" aria-pressed="false" aria-label="Background sound" title="Turn sound on"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></button>
       <a class="scrollcue" href="#services" aria-label="Scroll down to services">
         <svg class="cue" width="14" height="34" viewBox="0 0 14 34" fill="none" aria-hidden="true">
           <path class="cue-line" d="M7 1V32" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
