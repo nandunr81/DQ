@@ -73,3 +73,6 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 
 /* About: the paragraphs in the black section, weight 500 */
 .plist p,.nbox p{font-weight:500}
+
+/* Footer: copyright and place in the reduced-opacity text colour; the page links stay in the main colour */
+.site-foot .foot-copy,.site-foot .foot-place{color:var(--on-white-text)}
