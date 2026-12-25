@@ -76,3 +76,6 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 
 /* Footer: copyright and place in the reduced-opacity text colour; the page links stay in the main colour */
 .site-foot .foot-copy,.site-foot .foot-place{color:var(--on-white-text)}
+
+/* About: a line across the page above the footer */
+body.v2-plain .vfoot{border-top:1px solid var(--hairline);padding-block:1.5rem}
