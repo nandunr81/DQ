@@ -1843,9 +1843,7 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
   const remember = v => { try { v ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY); } catch (e) {} };
   const paint = () => btns.forEach(b => { b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Turn sound off' : 'Turn sound on'; });
   const gain = (v, to) => { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; };
-  // temporary, while the music is being chosen: ?music=original, piano, cinema, pulse or 80s plays that option
-  const pick = new URLSearchParams(location.search).get('music'), set = ['original', 'piano', 'cinema', 'pulse', '80s'].includes(pick) ? pick + '/' : '';
-  const load = n => fetch('assets/audio/' + (n === 'sweep' || (n === 'hero' && pick === 'original') ? '' : set) + n + '.mp3').then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
+  const load = n => fetch('assets/audio/' + n + '.mp3').then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
     .then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)));
   const build = () => {
     ctx = new AC(); out = gain(0, ctx.destination); rise = gain(.16, out); light = gain(0, rise); dark = gain(0, rise);
