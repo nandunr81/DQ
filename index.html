@@ -495,21 +495,6 @@
   .snd[aria-pressed="true"] .snd-wave i{animation:snd-bar .9s ease-in-out calc(var(--i) * -.37s - .3s) infinite alternate}
   @media (hover:hover) and (pointer:fine){.snd:hover .snd-wave{opacity:1}}
   .snd:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-  /* tooltip: black, small white text, the same light 1px line as the hero's hairline. Left of the hero icon (clear of the hairline and arrow), below the header one.
-     Mouse and keyboard only; the button's own label already covers screen readers */
-  .snd{position:relative}
-  .snd::after{content:attr(data-tip);content:attr(data-tip) / "";position:absolute;z-index:5;right:100%;top:50%;padding:.1875rem .5rem;border:1px solid rgba(244,245,243,.28);border-radius:.1875rem;
-    background:#0B0B0B;color:#F4F5F3;font-family:'Inter Tight',sans-serif;font-size:.625rem;font-weight:400;line-height:.875rem;letter-spacing:.02em;text-transform:none;white-space:nowrap;
-    pointer-events:none;opacity:0;visibility:hidden;transform:translate(.375rem,-50%) scale(.96);transform-origin:100% 50%;transition:opacity 160ms ease,transform 260ms var(--ease-out),visibility 0s linear 160ms}
-  .snd-nav::after{right:auto;left:50%;top:calc(100% + .125rem);transform:translate(-50%,-.375rem) scale(.96);transform-origin:50% 0}
-  .snd:focus-visible::after{opacity:1;visibility:visible;transform:var(--tip);transition-delay:0s}
-  .snd{--tip:translate(0,-50%)}.snd-nav{--tip:translate(-50%,0)}
-  @media (max-width:1199px){   /* no free space beside the service tags: the hero tooltip sits above the hairline */
-    .snd-hero{--tip:translate(-50%,0)}
-    .snd-hero::after{right:auto;left:50%;top:auto;bottom:calc(100% + 1.75rem);transform:translate(-50%,.375rem) scale(.96);transform-origin:50% 100%}
-  }
-  @media (hover:hover) and (pointer:fine){.snd:hover::after{opacity:1;visibility:visible;transform:var(--tip);transition-delay:80ms,80ms,80ms}}
-  @media (prefers-reduced-motion:reduce){.snd::after{transition:opacity 160ms ease,visibility 0s linear 160ms;transform:var(--tip)}}
   nav.topbar .snd-nav{grid-column:-2 / -1;grid-row:1;justify-self:end;margin-right:2.5rem;opacity:0;visibility:hidden;transition:opacity 250ms ease,visibility 0s linear 250ms,color 300ms ease}
   nav.topbar.is-compact .snd-nav{opacity:1;visibility:visible;transition:opacity 350ms ease 200ms,color 300ms ease}
   nav.topbar.on-light .snd-nav{color:#16181B}
@@ -725,7 +710,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
       <a href="#services"><span class="clip"><span data-text="Services">Services</span></span></a><a href="#work"><span class="clip"><span data-text="Work">Work</span></span></a><a href="#process"><span class="clip"><span data-text="Process">Process</span></span></a><a href="about/"><span class="clip"><span data-text="About">About</span></span></a>
     </div>
     <a class="navcta" href="#contact"><span>Let's begin</span><span class="cta-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <button class="snd snd-nav" type="button" aria-pressed="false" aria-label="Background sound" data-tip="Click to turn the sound on"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></button>
+    <button class="snd snd-nav" type="button" aria-pressed="false" aria-label="Background sound"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></button>
     <button class="navmenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </nav>
 <div class="top-stack"><!-- hero + services, held together while services rests in the middle -->
@@ -744,7 +729,7 @@ window.DQ_SVC_HOLD = (f = 0) => () => { const off = f * innerHeight, g = documen
     <div class="bb-wrap">
     <div class="bottombar" id="bottombar">
       <div class="bb-group" aria-label="Our services"><span>Web Design &amp; Development</span><span>E-commerce Stores</span><span>Mobile Apps</span><span>Logo &amp; Brand Identity</span></div>
-      <div class="bb-right bb-cues"><button class="snd snd-hero" type="button" aria-pressed="false" aria-label="Background sound" data-tip="Click to turn the sound on"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></button>
+      <div class="bb-right bb-cues"><button class="snd snd-hero" type="button" aria-pressed="false" aria-label="Background sound"><span class="snd-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></button>
       <a class="scrollcue" href="#services" aria-label="Scroll down to services">
         <span class="cue" aria-hidden="true"><span class="cue-base"><b></b><svg width="11" height="6" viewBox="0 0 11 6" fill="none" stroke="currentColor"><path d="M.5 .5L5.5 5.5L10.5 .5"/></svg></span><span class="cue-glow"><b></b><svg width="11" height="6" viewBox="0 0 11 6" fill="none" stroke="currentColor"><path d="M.5 .5L5.5 5.5L10.5 .5"/></svg></span></span>
       </a></div>
@@ -1891,7 +1876,7 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
   const work = document.getElementById('work'), enq = document.getElementById('contact');
   let ctx, out, rise, light, dark, sweep, loading, on = false, timer = 0, swept = false, offT = 0;
   const remember = v => { try { v ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY); } catch (e) {} };
-  const paint = () => btns.forEach(b => { b.setAttribute('aria-pressed', String(on)); b.dataset.tip = on ? 'Click to turn the sound off' : 'Click to turn the sound on'; });
+  const paint = () => btns.forEach(b => { b.setAttribute('aria-pressed', String(on)); });
   const gain = (v, to) => { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; };
   const load = n => fetch('assets/audio/' + n + '.mp3').then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
     .then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)));
