@@ -1832,11 +1832,12 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
 //  · hero: a soft airy layer, very quiet at first, then building over 14 seconds
 //  · leaving the hero: the deep layer (slow string-like chords, which drift from left to right) fades in early, in full once the dark opens,
 //    with one sweep of air from left to right
-//  · the white enquiry screen: fades to silence
+//  · the white enquiry screen: settles to a low, steady level and stays there (REST)
 (() => {
   const btns = [...document.querySelectorAll('.snd')], AC = window.AudioContext || window.webkitAudioContext;
   if (!btns.length) return;
   if (!AC) { btns.forEach(b => b.remove()); return; }
+  const REST = { light: .14, dark: .2 };   // the level held on the enquiry screen: a little of the airy layer keeps it even between the chords
   const LOOP = 64, PAD = 1, VOL = .8, KEY = 'dq-sound';   // the files hold a second of overlap on each side of the loop
   const clamp = v => Math.min(1, Math.max(0, v)), ss = v => { v = clamp(v); return v * v * (3 - 2 * v); };
   const work = document.getElementById('work'), enq = document.getElementById('contact');
@@ -1864,8 +1865,8 @@ if (veil && innerWidth >= 768) {   // phones: no particle field (Work and Proces
   };
   const follow = jump => {
     const p = place(), t = ctx.currentTime, tau = jump === true ? .01 : .5;
-    light.gain.setTargetAtTime(Math.cos(p.d * Math.PI / 2) * (1 - p.end), t, tau);
-    dark.gain.setTargetAtTime(Math.sin(p.d * Math.PI / 2) * (1 - p.end), t, tau);
+    light.gain.setTargetAtTime(Math.cos(p.d * Math.PI / 2) * (1 - p.end) + REST.light * p.end, t, tau);
+    dark.gain.setTargetAtTime(Math.sin(p.d * Math.PI / 2) * (1 - p.end) + REST.dark * p.end, t, tau);
     if (jump === true) swept = p.open > .1;
     else if (!swept && p.open > .1) { swept = true; const n = ctx.createBufferSource(); n.buffer = sweep; n.connect(rise); n.start(); }
     else if (swept && p.open < .02) swept = false;   // back above the dark: the sweep can play again
