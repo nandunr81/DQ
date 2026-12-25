@@ -503,6 +503,14 @@
   nav.topbar #navmark g > path{transition:fill 0s linear 750ms}
   nav.topbar.on-light .home:is(:hover,:focus-visible) #navmark g > path{fill:#16181B;transition-delay:0s}
   @media (max-width:980px){nav.topbar .navmenu{grid-column:-2 / -1;grid-row:1}}   /* phones and tablets: the menu icon keeps its place, sharing the cell */
+  /* phones: past the hero, a soft fade in the section's own colour sits behind the header, so text and images melt away
+     before they reach the logo and icons. Two layers (dark, white) that crossfade as the section behind changes */
+  @media (max-width:767px){
+    nav.topbar::before,nav.topbar::after{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:calc(100% + 1rem);pointer-events:none;opacity:0;transition:opacity 300ms ease}
+    nav.topbar::before{background:linear-gradient(to bottom,rgba(11,11,11,1) 0%,rgba(11,11,11,1) 54%,rgba(11,11,11,0.94) 62%,rgba(11,11,11,0.8) 70%,rgba(11,11,11,0.56) 78%,rgba(11,11,11,0.3) 86%,rgba(11,11,11,0.1) 94%,rgba(11,11,11,0) 100%)}
+    nav.topbar::after{background:linear-gradient(to bottom,rgba(255,255,255,1) 0%,rgba(255,255,255,1) 54%,rgba(255,255,255,0.94) 62%,rgba(255,255,255,0.8) 70%,rgba(255,255,255,0.56) 78%,rgba(255,255,255,0.3) 86%,rgba(255,255,255,0.1) 94%,rgba(255,255,255,0) 100%)}
+    nav.topbar.is-compact:not(.on-light)::before,nav.topbar.is-compact.on-light::after{opacity:1}
+  }
   @media (max-width:767px){.bb-cues{gap:.625rem}}
   @media (prefers-reduced-motion:reduce){.snd-wave i{animation-play-state:paused!important}}
   /* over the white sections the menu lines turn dark so they stay visible */
