@@ -168,6 +168,17 @@
     if (document.body.classList.contains('v2')) gsap.utils.toArray('.vnums .stat-n').forEach((n, i) => gsap.fromTo(n, { y: 40 + i * 18 }, { y: -20 - i * 10, ease: 'none',
       scrollTrigger: { trigger: n.closest('.vnums'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 
+    // ===== Services: the header (label, line, headline, intro) fades out as you scroll down and back in on the way up
+    const svcHead = document.querySelector('.svc-page .ahead-in');
+    if (svcHead) gsap.fromTo(svcHead, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', immediateRender: false,
+      scrollTrigger: { trigger: '.hero', start: 'top top-=40', end: () => '+=' + document.querySelector('.hero').offsetHeight * .55, scrub: true, invalidateOnRefresh: true } });
+    // the label and its line go first, before they reach the logo
+    if (svcHead) gsap.fromTo('.svc-page .ahead-label', { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', immediateRender: false,
+      scrollTrigger: { trigger: '.hero', start: 'top top-=10', end: '+=100', scrub: true } });
+    // "Every project includes": the items brighten one after the other
+    gsap.utils.toArray('.incl-run').forEach(ul => gsap.fromTo(ul.children, { opacity: .15 }, { opacity: 1, stagger: .5, ease: 'none',
+      scrollTrigger: { trigger: ul, start: 'top 85%', end: 'bottom 60%', scrub: true } }));
+
     // ===== Services: the index beside the list marks the service being read
     const idx = [...document.querySelectorAll('.svc-index a')];
     const mark = i => idx.forEach((a, k) => { a.classList.toggle('on', k === i); k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });

@@ -843,7 +843,7 @@
   .svc-page .vprin-black{padding-bottom:clamp(7rem,16vh,11rem)}   /* the section now ends with the services, so it keeps its own space below */
   .svc-index{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;justify-items:start}
   .svc-index a{display:flex;align-items:center;min-height:2.5rem;color:var(--on-black-text);text-decoration:none;font-size:1rem;line-height:1.5rem;font-weight:500;transition:color 420ms ease}
-  .svc-index a::before{content:"";flex:none;width:0;height:1px;margin-right:0;background:currentColor;transition:width 480ms var(--ease-in-out),margin-right 480ms var(--ease-in-out)}
+  .svc-index a::before{content:"";flex:none;width:0;height:1px;margin-right:0;background:var(--coral);transition:width 480ms var(--ease-in-out),margin-right 480ms var(--ease-in-out)}
   .svc-index a.on{color:var(--on-black)}
   .svc-index a.on::before{width:2rem;margin-right:.75rem}
   .svc-index a:focus-visible{outline:2px solid var(--on-black);outline-offset:4px}
@@ -856,9 +856,9 @@
   .plist .svc-parts li::before{content:"";position:absolute;left:0;top:.25rem;width:1rem;height:1rem;border-radius:50%;border:1px solid rgb(244 245 243 / .4);
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6.2l2.1 2.1 4.3-4.6' fill='none' stroke='%23F4F5F3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/.625rem no-repeat}
   @media (max-width:479px){.plist .svc-parts{grid-template-columns:1fr}}
-  /* ways to work: three open columns under a line */
+  /* ways to work: three boxes in a very light grey */
   .way-list{list-style:none;margin:clamp(3rem,7vh,5rem) 0 0;padding:0}
-  .way{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid rgba(22,24,27,.5);padding-top:2rem}
+  .way{display:flex;flex-direction:column;align-items:flex-start;background:#F5F6F7;padding:clamp(1.75rem,3vw,2.5rem)}
   .way h3{margin:0 0 1.25rem;font-size:var(--t-h3);line-height:var(--t-h3-l);font-weight:600;letter-spacing:-0.01em}
   .way p{margin:0;max-width:24rem;font-size:1rem;line-height:1.5rem;font-weight:500;color:var(--on-white-text);text-wrap:pretty}
   .way ul{list-style:none;align-self:stretch;margin:2rem 0;padding:0}
@@ -869,7 +869,12 @@
   @media (hover:hover) and (pointer:fine){.way a:hover svg{transform:translateX(.375rem)}}
   /* every project includes: the light grey section */
   .svc-incl{background:var(--soft)}
-  .grid12.incl-list{list-style:none;margin:clamp(3rem,7vh,5rem) 0 0;padding:0;row-gap:0}
-  .incl-list li{padding:1.25rem 1rem 1.25rem 0;border-top:1px solid rgba(22,24,27,.2);font-size:1rem;line-height:1.5rem;font-weight:500;text-wrap:balance}
-  @media (min-width:1000px){.incl-list li{min-height:7rem}}
-  @media (min-width:600px) and (max-width:999px){.incl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:1000px){.way p{min-height:4.5rem}}   /* so the lines in the three boxes sit level */
+  .incl-head{display:grid;row-gap:1.5rem;max-width:36rem}
+  .svc-incl .incl-head .lead{font-size:1.125rem;line-height:1.75rem;font-weight:500;letter-spacing:.0125rem;color:var(--on-white-text)}
+  /* the list as one large running text, each item led by a circled tick; items brighten one by one on scroll */
+  .incl-run{list-style:none;margin:clamp(3rem,7vh,5rem) 0 0;padding:0;display:flex;flex-wrap:wrap;column-gap:3rem;row-gap:1.25rem;color:var(--on-white)}
+  .incl-run li{position:relative;padding-left:2.75rem;font-size:var(--t-h3);line-height:var(--t-h3-l);font-weight:600;letter-spacing:-0.01em}
+  .incl-run li::before{content:"";position:absolute;left:0;top:calc((var(--t-h3-l) - 1.75rem) / 2);width:1.75rem;height:1.75rem;box-sizing:border-box;border-radius:50%;border:1px solid rgb(22 24 27 / .4);
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6.2l2.1 2.1 4.3-4.6' fill='none' stroke='%2316181B' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/1.125rem no-repeat}
+  @media (max-width:767px){.incl-run{flex-direction:column;row-gap:1rem}.incl-run li{padding-left:2.5rem;font-size:var(--t-h4);line-height:var(--t-h4-l)}.incl-run li::before{top:0}}
