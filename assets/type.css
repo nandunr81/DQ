@@ -83,3 +83,17 @@ body.v2-plain .vfoot{border-top:1px solid var(--hairline);padding-block:1.5rem}
 /* About numbers: the figure at headline size in a light weight, its label in bold on the line below */
 .nbox .n-num,.nbox .n-lab{display:block}
 .nbox .n-num{font-size:var(--t-h1);line-height:var(--t-h1-l);font-weight:300;letter-spacing:-0.02em;font-variant-numeric:proportional-nums;margin-bottom:.5rem}
+.nbox .n-lab{font-size:var(--t-h4);line-height:var(--t-h4-l)}
+/* three boxes: side by side from 768px, stacked below */
+@media (min-width:768px){
+  .vprin-black .nbox{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vprin-black .nbox > li:nth-child(n){border-width:0;padding-inline:var(--pad)}
+  .vprin-black .nbox > li:nth-child(n+2){border-left-width:1px}
+  .vprin-black .nbox > li:first-child{padding-left:var(--edge)}
+  .vprin-black .nbox > li:last-child{padding-right:var(--edge)}
+}
+@media (max-width:767px){
+  .vprin-black .nbox{grid-template-columns:1fr}
+  .vprin-black .nbox > li:nth-child(n){border-width:0;padding-inline:var(--edge)}
+  .vprin-black .nbox > li:nth-child(n+2){border-top-width:1px}
+}
