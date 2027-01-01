@@ -872,12 +872,12 @@
   @media (min-width:1000px){.way p{min-height:4.5rem}}   /* so the lines in the three boxes sit level */
   .incl-head{display:grid;row-gap:1.5rem;max-width:36rem}
   .svc-incl .incl-head .lead{font-size:1.125rem;line-height:1.75rem;font-weight:500;letter-spacing:.0125rem;color:var(--on-white-text)}
-  /* the list as one large running text, each item led by a circled tick; items brighten one by one on scroll */
+  /* the list as one running text in the size of the FAQ questions, each item led by a circled tick; items brighten one by one on scroll */
   .incl-run{list-style:none;margin:clamp(3rem,7vh,5rem) 0 0;padding:0;display:flex;flex-wrap:wrap;column-gap:3rem;row-gap:1.25rem;color:var(--on-white)}
-  .incl-run li{position:relative;padding-left:2.75rem;font-size:var(--t-h3);line-height:var(--t-h3-l);font-weight:600;letter-spacing:-0.01em}
-  .incl-run li::before{content:"";position:absolute;left:0;top:calc((var(--t-h3-l) - 1.75rem) / 2);width:1.75rem;height:1.75rem;box-sizing:border-box;border-radius:50%;border:1px solid rgb(22 24 27 / .4);
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6.2l2.1 2.1 4.3-4.6' fill='none' stroke='%2316181B' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/1.125rem no-repeat}
-  @media (max-width:767px){.incl-run{flex-direction:column;row-gap:1rem}.incl-run li{padding-left:2.5rem;font-size:var(--t-h4);line-height:var(--t-h4-l)}.incl-run li::before{top:0}}
+  .incl-run li{position:relative;padding-left:2.25rem;font-size:var(--t-h4);line-height:var(--t-h4-l);font-weight:600;letter-spacing:-0.01em}
+  .incl-run li::before{content:"";position:absolute;left:0;top:calc((var(--t-h4-l) - 1.5rem) / 2);width:1.5rem;height:1.5rem;box-sizing:border-box;border-radius:50%;border:1px solid rgb(22 24 27 / .4);
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6.2l2.1 2.1 4.3-4.6' fill='none' stroke='%2316181B' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/1rem no-repeat}
+  @media (max-width:767px){.incl-run{flex-direction:column;row-gap:1rem}}
   /* the service being read is at full strength, the others at half; once the section is set up by the script */
   .svc-page .plist.reading > li{opacity:.5;transition:opacity 600ms ease}
   .svc-page .plist.reading > li.on,.svc-page .plist.reading > li:focus-within{opacity:1}
