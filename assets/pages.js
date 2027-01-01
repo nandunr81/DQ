@@ -179,10 +179,10 @@
     gsap.utils.toArray('.incl-run').forEach(ul => gsap.fromTo(ul.children, { opacity: .15 }, { opacity: 1, stagger: .5, ease: 'none',
       scrollTrigger: { trigger: ul, start: 'top 85%', end: 'bottom 60%', scrub: true } }));
 
-    // ===== Services: the index beside the list marks the service being read
+    // ===== Services: the index beside the list marks the service being read; the other services drop to half strength
     const idx = [...document.querySelectorAll('.svc-index a')];
-    const mark = i => idx.forEach((a, k) => { a.classList.toggle('on', k === i); k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
-    if (idx.length) mark(0);
+    const mark = i => idx.forEach((a, k) => { a.classList.toggle('on', k === i); document.querySelector(a.getAttribute('href')).classList.toggle('on', k === i); k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+    if (idx.length) { mark(0); document.querySelector('.svc-page .plist').classList.add('reading'); }
     idx.forEach((a, i) => i && ScrollTrigger.create({ trigger: a.getAttribute('href'), start: 'top 45%', onEnter: () => mark(i), onLeaveBack: () => mark(i - 1) }));
 
     // ===== Numbers count up as they come into view

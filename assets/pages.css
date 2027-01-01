@@ -847,7 +847,7 @@
   .svc-index a.on{color:var(--on-black)}
   .svc-index a.on::before{width:2rem;margin-right:.75rem}
   .svc-index a:focus-visible{outline:2px solid var(--on-black);outline-offset:4px}
-  @media (hover:hover) and (pointer:fine){.svc-index a:hover{color:var(--on-black)}}
+  @media (hover:hover) and (pointer:fine){.svc-index a:hover{color:var(--coral)}}
   @media (min-width:1000px){.svc-side{position:sticky;top:8rem}}
   @media (max-width:999px){.svc-index{display:none}}
   .plist .svc-parts{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);row-gap:.5rem}
@@ -878,3 +878,9 @@
   .incl-run li::before{content:"";position:absolute;left:0;top:calc((var(--t-h3-l) - 1.75rem) / 2);width:1.75rem;height:1.75rem;box-sizing:border-box;border-radius:50%;border:1px solid rgb(22 24 27 / .4);
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6.2l2.1 2.1 4.3-4.6' fill='none' stroke='%2316181B' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/1.125rem no-repeat}
   @media (max-width:767px){.incl-run{flex-direction:column;row-gap:1rem}.incl-run li{padding-left:2.5rem;font-size:var(--t-h4);line-height:var(--t-h4-l)}.incl-run li::before{top:0}}
+  /* the service being read is at full strength, the others at half; once the section is set up by the script */
+  .svc-page .plist.reading > li{opacity:.5;transition:opacity 600ms ease}
+  .svc-page .plist.reading > li.on,.svc-page .plist.reading > li:focus-within{opacity:1}
+  /* text links and questions turn the brand red on hover */
+  .way a,.svc-page .lead a{transition:color 300ms ease}
+  @media (hover:hover) and (pointer:fine){.way a:hover,.svc-page .lead a:hover,.svc-page .faq button:hover{color:var(--coral)}}
