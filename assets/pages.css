@@ -881,6 +881,6 @@
   /* the service being read is at full strength, the others at half; once the section is set up by the script */
   .svc-page .plist.reading > li{opacity:.5;transition:opacity 600ms ease}
   .svc-page .plist.reading > li.on,.svc-page .plist.reading > li:focus-within{opacity:1}
-  /* text links and questions turn the brand red on hover */
+  /* text links turn the brand red on hover */
   .way a,.svc-page .lead a{transition:color 300ms ease}
-  @media (hover:hover) and (pointer:fine){.way a:hover,.svc-page .lead a:hover,.svc-page .faq button:hover{color:var(--coral)}}
+  @media (hover:hover) and (pointer:fine){.way a:hover,.svc-page .lead a:hover{color:var(--coral)}}
