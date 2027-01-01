@@ -832,3 +832,40 @@
 
   /* ===== About: the FAQ headline and its text stay put while the questions scroll, at the same height as "What we hold to." */
   @media (min-width:1000px){body.v2-plain #faq .copy{position:sticky;top:8rem;align-self:start}}
+
+  /* =====================================================================================
+     Services (Jan 2027): built from the About page's parts. White header, black section with a fixed headline, white body.
+     ===================================================================================== */
+  /* header: two sentences, one per line on larger screens */
+  @media (min-width:768px){.svc-page .ahead h1 > span{display:block}}
+  /* black section: the headline and a small index stay in view; the service being read is bright in the index */
+  body.v2-silk.svc-page .vprin-black .vprin h2{position:static}
+  .svc-index{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;justify-items:start}
+  .svc-index a{display:flex;align-items:center;min-height:2.5rem;color:var(--on-black-text);text-decoration:none;font-size:1rem;line-height:1.5rem;font-weight:500;transition:color 420ms ease}
+  .svc-index a::before{content:"";flex:none;width:0;height:1px;margin-right:0;background:currentColor;transition:width 480ms var(--ease-in-out),margin-right 480ms var(--ease-in-out)}
+  .svc-index a.on{color:var(--on-black)}
+  .svc-index a.on::before{width:2rem;margin-right:.75rem}
+  .svc-index a:focus-visible{outline:2px solid var(--on-black);outline-offset:4px}
+  @media (hover:hover) and (pointer:fine){.svc-index a:hover{color:var(--on-black)}}
+  @media (min-width:1000px){.svc-side{position:sticky;top:8rem}}
+  @media (max-width:999px){.svc-index{display:none}}
+  .plist .svc-parts{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);row-gap:.5rem}
+  .plist .svc-parts li,.vprin-black .plist .svc-parts li:last-child{margin:0;padding:0;border:0;font-size:1rem;line-height:1.5rem;font-weight:500;color:var(--on-black)}
+  @media (max-width:479px){.plist .svc-parts{grid-template-columns:1fr}}
+  /* ways to work: three open columns under a line */
+  .way-list{list-style:none;margin:clamp(3rem,7vh,5rem) 0 0;padding:0}
+  .way{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid rgba(22,24,27,.5);padding-top:2rem}
+  .way h3{margin:0 0 1.25rem;font-size:var(--t-h3);line-height:var(--t-h3-l);font-weight:600;letter-spacing:-0.01em}
+  .way p{margin:0;max-width:24rem;font-size:1rem;line-height:1.5rem;font-weight:500;color:var(--on-white-text);text-wrap:pretty}
+  .way ul{list-style:none;align-self:stretch;margin:2rem 0;padding:0}
+  .way li{padding-block:.75rem;border-top:1px solid var(--hairline);font-size:1rem;line-height:1.5rem;font-weight:500}
+  .way a{display:inline-flex;align-items:center;gap:.625rem;min-height:2.75rem;margin-top:auto;color:var(--on-white);text-decoration:none;font-size:1rem;line-height:1.5rem;font-weight:600}
+  .way a svg{transition:transform 480ms var(--ease-in-out)}
+  .way a:focus-visible{outline:2px solid var(--on-white);outline-offset:4px}
+  @media (hover:hover) and (pointer:fine){.way a:hover svg{transform:translateX(.375rem)}}
+  /* every project includes: the light grey section */
+  .svc-incl{background:var(--soft)}
+  .grid12.incl-list{list-style:none;margin:clamp(3rem,7vh,5rem) 0 0;padding:0;row-gap:0}
+  .incl-list li{padding:1.25rem 1rem 1.25rem 0;border-top:1px solid rgba(22,24,27,.2);font-size:1rem;line-height:1.5rem;font-weight:500;text-wrap:balance}
+  @media (min-width:1000px){.incl-list li{min-height:7rem}}
+  @media (min-width:600px) and (max-width:999px){.incl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -168,6 +168,12 @@
     if (document.body.classList.contains('v2')) gsap.utils.toArray('.vnums .stat-n').forEach((n, i) => gsap.fromTo(n, { y: 40 + i * 18 }, { y: -20 - i * 10, ease: 'none',
       scrollTrigger: { trigger: n.closest('.vnums'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 
+    // ===== Services: the index beside the list marks the service being read
+    const idx = [...document.querySelectorAll('.svc-index a')];
+    const mark = i => idx.forEach((a, k) => { a.classList.toggle('on', k === i); k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+    if (idx.length) mark(0);
+    idx.forEach((a, i) => i && ScrollTrigger.create({ trigger: a.getAttribute('href'), start: 'top 45%', onEnter: () => mark(i), onLeaveBack: () => mark(i - 1) }));
+
     // ===== Numbers count up as they come into view
     gsap.utils.toArray('[data-count]').forEach(el => {
       const end = parseFloat(el.dataset.count), suffix = el.dataset.suffix || '', o = { v: 0 };
