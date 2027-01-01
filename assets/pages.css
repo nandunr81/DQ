@@ -869,6 +869,7 @@
   @media (hover:hover) and (pointer:fine){.way a:hover svg{transform:translateX(.375rem)}}
   /* every project includes: the light grey section */
   .svc-incl{background:var(--soft)}
+  @media (min-width:1000px) and (max-width:1279px){.way h3{font-size:2.5vw}}   /* small laptops: each title stays on one line */
   @media (min-width:1000px){.way p{min-height:4.5rem}}   /* so the lines in the three boxes sit level */
   .incl-head{display:grid;row-gap:1.5rem;max-width:36rem}
   .svc-incl .incl-head .lead{font-size:1.125rem;line-height:1.75rem;font-weight:500;letter-spacing:.0125rem;color:var(--on-white-text)}
