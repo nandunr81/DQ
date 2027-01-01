@@ -840,6 +840,7 @@
   @media (min-width:768px){.svc-page .ahead h1 > span{display:block}}
   /* black section: the headline and a small index stay in view; the service being read is bright in the index */
   body.v2-silk.svc-page .vprin-black .vprin h2{position:static}
+  .svc-page .vprin-black{padding-bottom:clamp(7rem,16vh,11rem)}   /* the section now ends with the services, so it keeps its own space below */
   .svc-index{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;justify-items:start}
   .svc-index a{display:flex;align-items:center;min-height:2.5rem;color:var(--on-black-text);text-decoration:none;font-size:1rem;line-height:1.5rem;font-weight:500;transition:color 420ms ease}
   .svc-index a::before{content:"";flex:none;width:0;height:1px;margin-right:0;background:currentColor;transition:width 480ms var(--ease-in-out),margin-right 480ms var(--ease-in-out)}
@@ -851,6 +852,9 @@
   @media (max-width:999px){.svc-index{display:none}}
   .plist .svc-parts{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);row-gap:.5rem}
   .plist .svc-parts li,.vprin-black .plist .svc-parts li:last-child{margin:0;padding:0;border:0;font-size:1rem;line-height:1.5rem;font-weight:500;color:var(--on-black)}
+  .plist .svc-parts li,.vprin-black .plist .svc-parts li:last-child{position:relative;padding-left:1.625rem}
+  .plist .svc-parts li::before{content:"";position:absolute;left:0;top:.25rem;width:1rem;height:1rem;border-radius:50%;border:1px solid rgb(244 245 243 / .4);
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6.2l2.1 2.1 4.3-4.6' fill='none' stroke='%23F4F5F3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/.625rem no-repeat}
   @media (max-width:479px){.plist .svc-parts{grid-template-columns:1fr}}
   /* ways to work: three open columns under a line */
   .way-list{list-style:none;margin:clamp(3rem,7vh,5rem) 0 0;padding:0}
