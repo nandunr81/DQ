@@ -79,3 +79,7 @@ body.v2-plain .ahead .lede{font-size:var(--t-h4);line-height:var(--t-h4-l);font-
 
 /* About: a line across the page above the footer */
 body.v2-plain .vfoot{border-top:1px solid var(--hairline);padding-block:1.5rem}
+
+/* About numbers: the figure at headline size in a light weight, its label in bold on the line below */
+.nbox .n-num,.nbox .n-lab{display:block}
+.nbox .n-num{font-size:var(--t-h1);line-height:var(--t-h1-l);font-weight:300;letter-spacing:-0.02em;font-variant-numeric:proportional-nums;margin-bottom:.5rem}
