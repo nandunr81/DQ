@@ -858,7 +858,7 @@
   @media (max-width:479px){.plist .svc-parts{grid-template-columns:1fr}}
   /* ways to work: three boxes in a very light grey */
   .way-list{list-style:none;margin:clamp(3rem,7vh,5rem) 0 0;padding:0}
-  .way{display:flex;flex-direction:column;align-items:flex-start;background:#F5F6F7;padding:clamp(1.75rem,3vw,2.5rem)}
+  .way{display:flex;flex-direction:column;align-items:flex-start;background:#F5F6F7;border-top:1px solid #4A4E52;padding:clamp(1.75rem,3vw,2.5rem)}
   .way h3{margin:0 0 1.25rem;font-size:var(--t-h3);line-height:var(--t-h3-l);font-weight:600;letter-spacing:-0.01em}
   .way p{margin:0;max-width:24rem;font-size:1rem;line-height:1.5rem;font-weight:500;color:var(--on-white-text);text-wrap:pretty}
   .way ul{list-style:none;align-self:stretch;margin:2rem 0;padding:0}
