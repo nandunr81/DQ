@@ -282,8 +282,12 @@
 
   /* without motion: the projects simply stack, full screen each, no pinning */
   @media (prefers-reduced-motion:reduce){
-    .work-veil{display:none}.work-pin{height:auto;overflow-x:auto}.work-track{height:100vh}
+    .work-veil,.work-dim{display:none}
+    .work-pin{height:auto;overflow:visible}
+    .work-track{flex-direction:column;width:auto;height:auto;gap:6rem;padding-block:10rem;transform:none}
+    .work-intro,.work-end{width:100%;margin-right:0}
     .work-intro .work-head{visibility:visible}   /* nothing animates the heading in here, so show it straight away */
+    .work-card{width:min(66vw,calc(76vh * 1.7778))}   /* a whole project, caption included, fits on one screen */
   }
 
   /* ===== Section 4 · Process (dark) =====
